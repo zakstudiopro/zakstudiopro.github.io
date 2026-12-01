@@ -47,9 +47,9 @@ for lang,kind,t,ta,gid in groups:
 </ul>
 </section>
 '''
-clients=[('Fawry','fawry.png'),('Bosta','bosta.png'),('Mars','mars.png'),('Schneider Electric','se.png'),('MetLife','metlife.png'),('Odoo','odoo.png'),('HANIMEX','hanimex.png'),('Waffarha','wafferha.png'),('Ariston','ariston.png'),('Farm Frites','farmfrites.png'),('PSchola','pschola.png'),('Haty Ahmed Nada','hayati.png'),('ariika','arica.png'),('AROMA','aroma.png'),('Sawa Parking','sawaparking.png')]
-BIGLOGO={'Fawry':'logos/c-fawry.png','Bosta':'logos/c-bosta.png','Mars':'logos/c-mars.png','MetLife':'logos/c-metlife.png','Ariston':'logos/c-ariston.png','Farm Frites':'logos/c-farmfrites.png','ariika':'logos/c-ariika.png'}
-cl='\n'.join(('<li class="client"><img src="%s" alt="%s" loading="lazy"></li>'%(BIGLOGO[n],e(n)) if n in BIGLOGO else '<li class="client client-text"><span>%s</span></li>'%e(n)) for n,f in clients)
+clients=[('Fawry','fawry.png'),('Bosta','bosta.png'),('Mars','mars.png'),('Schneider Electric','se.png'),('MetLife','metlife.png'),('Odoo','odoo.png'),('HANIMEX','hanimex.png'),('Waffarha','wafferha.png'),('Ariston','ariston.png'),('Farm Frites','farmfrites.png'),('PSchola','pschola.png'),('Haty Ahmed Nada','hayati.png'),('ariika','arica.png'),('AROMA','aroma.png'),('Sawa Parking','sawaparking.png'),('Pfizer','pfizer.png'),('Future University in Egypt','fue.png'),('Moko','moko.png')]
+BIGLOGO={'Fawry':'logos/c-fawry.png','Bosta':'logos/c-bosta.png','Mars':'logos/c-mars.png','MetLife':'logos/c-metlife.png','Ariston':'logos/c-ariston.png','Farm Frites':'logos/c-farmfrites.png','ariika':'logos/c-ariika.png','Pfizer':'logos/c-pfizer.png','Future University in Egypt':'logos/c-fue.png','Moko':'logos/c-moko.png'}
+cl='\n'.join(('<li class="a%d"><img class="client-logo" src="%s" alt="%s" loading="lazy"></li>'%((k%4)+1,BIGLOGO[n],e(n)) if n in BIGLOGO else '<li class="a%d">%s</li>'%((k%4)+1,e(n))) for k,(n,f) in enumerate(clients))
 foot_acts=''.join(f'<span>{n}{STAR if k<5 else ""}</span>' for k,n in enumerate(['Fawry','Bosta','Mars','Schneider Electric','MetLife','Odoo']))
 ldtags='\n'.join('<script type="application/ld+json">%s</script>'%x.strip() for x in ld if x.strip())
 page=f'''<!doctype html>

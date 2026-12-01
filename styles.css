@@ -362,11 +362,5 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .tap-hint { font-family: var(--slab); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
 .bill-tools > .tap-hint { flex-basis: 100%; margin-bottom: -4px; }
 
-/* client logo grid */
-.client-grid { list-style: none; margin: clamp(18px, 2.4vw, 32px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: var(--rule) solid var(--ink); padding-top: 14px; }
-.client { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; padding: 12px; border: 2px solid var(--ink); background: #f6f0e1; }
-.client img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-.client-text span { font-family: var(--gothic); text-transform: uppercase; text-align: center; line-height: 1; font-size: clamp(1rem, 4.6vw, 1.5rem); }
-@media (min-width: 700px) { .client-grid { grid-template-columns: repeat(5, 1fr); gap: 14px; } .client { padding: 16px; } .client-text span { font-size: 1.5rem; } }
-/* client grid: no boxes */
-.client { border: 0; background: transparent; }
+/* client logos replace names in the poster list */
+.acts .client-logo { height: 0.85em; width: auto; max-width: none; vertical-align: -0.08em; }
