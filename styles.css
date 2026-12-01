@@ -362,5 +362,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .tap-hint { font-family: var(--slab); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
 .bill-tools > .tap-hint { flex-basis: 100%; margin-bottom: -4px; }
 
-/* client logos replace names in the poster list */
-.acts .client-logo { height: calc(var(--h, 1) * 1em); width: auto; max-width: none; vertical-align: -0.08em; }
+/* client logos replace names in the poster list: one consistent height */
+.acts .client-logo { height: 46px !important; width: auto; max-width: 64vw; object-fit: contain; object-position: left center; vertical-align: middle; }
+@media (min-width: 700px) { .acts .client-logo { height: 76px !important; max-width: 40vw; object-position: center; } }
