@@ -28,7 +28,14 @@
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   window.addEventListener('load', fit);
-  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 80); });
+  var rt, lastW = window.innerWidth;
+  // Only refit when the width changes. Opening the phone keyboard only changes the height,
+  // and refitting then reflowed the whole page and made it jump while typing.
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    clearTimeout(rt); rt = setTimeout(function () { var y = window.scrollY; fit(); window.scrollTo(0, y); }, 80);
+  });
 
   /* ---- headliner demo: English / Arabic cut ---- */
   var demo = $('#demo-video');
