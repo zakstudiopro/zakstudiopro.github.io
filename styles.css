@@ -78,7 +78,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border-right: 2px solid var(--ink);
   font-family: var(--slab); font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
 }
-.mast-brand img { height: 46px; width: auto; background: var(--ink); padding: 4px 9px; border-radius: 2px; }
+.mast-brand img { height: 46px; width: auto; }
 .mast-links { display: flex; align-items: center; gap: clamp(10px, 1.6vw, 22px); flex: 1; justify-content: center; overflow-x: auto; scrollbar-width: none; padding: 0 12px; }
 .mast-links::-webkit-scrollbar { display: none; }
 .mast-links a {
