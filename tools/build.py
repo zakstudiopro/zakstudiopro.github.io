@@ -168,6 +168,7 @@ page=f'''<!doctype html>
 <label><input type="radio" name="kind" value="Commercial"><span>Commercial</span></label>
 <label><input type="radio" name="kind" value="Narration"><span>Narration</span></label>
 <label><input type="radio" name="kind" value="Explainer"><span>Explainer</span></label>
+<label><input type="radio" name="kind" value="Natural speaking"><span>Natural speaking</span></label>
 <label><input type="radio" name="kind" value="Other"><span>Other</span></label>
 </div></fieldset>
 <div class="field"><label for="f-length">Script length</label><input id="f-length" name="length" type="text" placeholder="30 seconds, or 120 words"></div>
