@@ -363,4 +363,4 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .bill-tools > .tap-hint { flex-basis: 100%; margin-bottom: -4px; }
 
 /* client logos replace names in the poster list */
-.acts .client-logo { height: 0.85em; width: auto; max-width: none; vertical-align: -0.08em; }
+.acts .client-logo { height: calc(var(--h, 1) * 1em); width: auto; max-width: none; vertical-align: -0.08em; }
