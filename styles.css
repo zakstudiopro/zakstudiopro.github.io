@@ -365,3 +365,10 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* client logos replace names in the poster list: one consistent height */
 .acts .client-logo { height: 46px !important; width: auto; max-width: 64vw; object-fit: contain; object-position: left center; vertical-align: middle; }
 @media (min-width: 700px) { .acts .client-logo { height: 76px !important; max-width: 40vw; object-position: center; } }
+
+/* clients: tidy centered grid, optical sizing, no boxes */
+#clients .acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;text-transform:none;padding:clamp(10px,2vw,24px) 0;gap:0}
+#clients .acts li{display:flex;align-items:center;justify-content:center;flex:0 0 33.333%;height:68px;margin:0;padding:0 8px;box-sizing:border-box;white-space:normal}
+#clients .acts .client-logo{height:auto!important;width:calc(var(--w)*1%);max-width:100%;max-height:48px;object-fit:contain;object-position:center;vertical-align:middle}
+#clients .acts .client-name{font-family:var(--slab);font-weight:800;font-size:1.3rem;letter-spacing:.04em;color:var(--ink)}
+@media (min-width:700px){#clients .acts li{flex-basis:20%;height:96px;padding:0 18px}#clients .acts .client-logo{max-height:64px}#clients .acts .client-name{font-size:1.9rem}}
