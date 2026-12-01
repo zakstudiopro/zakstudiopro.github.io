@@ -345,6 +345,10 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 @media (max-width: 520px) {
   .mast .btn { padding: 0 12px; font-size: 0.78rem; }
+  /* smaller chips so Kind of work fits on two rows on phones */
+  .choices { gap: 4px; }
+  .choices label { font-size: 0.64rem; letter-spacing: 0.02em; }
+  .choices span { min-height: 40px; padding: 0 6px; border-width: 2px; }
   .band-voice { border-width: 5px; }
   .band-acts { justify-content: center; }
 }
