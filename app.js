@@ -258,7 +258,8 @@
     if (f.company.value.trim()) lines.push('Company: ' + f.company.value.trim());
     lines.push('Language: ' + lang.value);
     if (kind) lines.push('Type: ' + kind.value);
-    if (f.length.value.trim()) lines.push('Script length: ' + f.length.value.trim());
+    var len = f.namedItem('length'); /* f.length is the element count, not the field */
+    if (len && len.value.trim()) lines.push('Script length: ' + len.value.trim());
     if (f.deadline.value) lines.push('Deadline: ' + f.deadline.value);
     if (f.notes.value.trim()) lines.push('', f.notes.value.trim());
     return lines.join('\n');
@@ -266,7 +267,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var text = brief(); if (!text) return;
-    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    location.href = 'https://api.whatsapp.com/send?phone=' + WHATSAPP + '&text=' + encodeURIComponent(text);
   });
   emailBtn.addEventListener('click', function () {
     var text = brief(); if (!text) return;
