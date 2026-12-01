@@ -249,6 +249,8 @@
     var f = form.elements, ok = true, first = null;
     var name = f.name.value.trim();
     if (!name) { setErr(f.name, 'Add your name so Zak knows who is writing.'); ok = false; first = first || f.name; } else setErr(f.name, '');
+    var phone = f.phone.value.trim();
+    if (!/\d{6,}/.test(phone.replace(/[\s()+.-]/g, ''))) { setErr(f.phone, 'Add a phone number so Zak can reach you.'); ok = false; first = first || f.phone; } else setErr(f.phone, '');
     var lang = form.querySelector('input[name="language"]:checked');
     var anyLang = form.querySelector('input[name="language"]');
     if (!lang) { setErr(anyLang, 'Pick a language for the session.'); ok = false; first = first || anyLang; } else setErr(anyLang, '');
@@ -256,6 +258,7 @@
     var kind = form.querySelector('input[name="kind"]:checked');
     var lines = ['Hi Zak, I would like to book a session.', '', 'Name: ' + name];
     if (f.company.value.trim()) lines.push('Company: ' + f.company.value.trim());
+    lines.push('Phone: ' + f.phone.value.trim());
     lines.push('Language: ' + lang.value);
     if (kind) lines.push('Type: ' + kind.value);
     var len = f.namedItem('length'); /* f.length is the element count, not the field */
@@ -264,10 +267,41 @@
     if (f.notes.value.trim()) lines.push('', f.notes.value.trim());
     return lines.join('\n');
   }
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/e2e61dd7e7fc0de8e4ce5c2f4ff02f22';
+  var sendBtn = $('#book-send'), statusEl = $('#book-status');
+  function say(kind, msg) {
+    statusEl.hidden = false; statusEl.className = 'coupon-status ' + kind; statusEl.textContent = msg;
+    statusEl.focus({ preventScroll: true });
+    if (statusEl.scrollIntoView) statusEl.scrollIntoView({ block: 'nearest' });
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var text = brief(); if (!text) return;
-    location.href = 'https://api.whatsapp.com/send?phone=' + WHATSAPP + '&text=' + encodeURIComponent(text);
+    if (sendBtn.disabled) return;
+    var f = form.elements, kind = form.querySelector('input[name="kind"]:checked'), lang = form.querySelector('input[name="language"]:checked');
+    var len = f.namedItem('length');
+    var data = {
+      Name: f.name.value.trim(), Company: f.company.value.trim(), Phone: f.phone.value.trim(),
+      Language: lang ? lang.value : '', 'Kind of work': kind ? kind.value : '',
+      'Script length': len ? len.value.trim() : '', Deadline: f.deadline.value, Notes: f.notes.value.trim(),
+      _subject: 'New booking brief from ' + f.name.value.trim() + ' (zakstudiopro.github.io)',
+      _template: 'table', _captcha: 'false'
+    };
+    var label = sendBtn.textContent;
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
+    statusEl.hidden = true;
+    fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && String(res.j.success) === 'true') {
+          say('ok', 'Sent successfully. Zak has your brief and will write to you on ' + data.Phone + '.');
+          form.reset();
+        } else { throw new Error('send failed'); }
+      })
+      .catch(function () {
+        say('bad', 'Could not send your brief. Please try again, or use Send by email or Just chat on WhatsApp.');
+      })
+      .then(function () { sendBtn.disabled = false; sendBtn.textContent = label; });
   });
   emailBtn.addEventListener('click', function () {
     var text = brief(); if (!text) return;
