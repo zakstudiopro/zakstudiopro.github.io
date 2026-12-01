@@ -372,3 +372,5 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 #clients .acts .client-logo{height:auto!important;width:calc(var(--w)*1%);max-width:100%;max-height:48px;object-fit:contain;object-position:center;vertical-align:middle}
 #clients .acts .client-name{font-family:var(--slab);font-weight:800;font-size:1.3rem;letter-spacing:.04em;color:var(--ink)}
 @media (min-width:700px){#clients .acts li{flex-basis:20%;height:96px;padding:0 18px}#clients .acts .client-logo{max-height:64px}#clients .acts .client-name{font-size:1.9rem}}
+/* client logos sit above the speckle overlay (clean, no grain over them) */
+#clients .acts .client-logo{position:relative;z-index:6}
