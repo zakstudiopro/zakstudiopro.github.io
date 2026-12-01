@@ -4,7 +4,7 @@
 
   /* ---- contact settings ---- */
   var WHATSAPP = '201016081474';
-  var EMAIL = ''; // TODO: add the booking email address; the email button stays hidden while this is empty.
+  var EMAIL = 'zakstudioassistant@gmail.com';
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
