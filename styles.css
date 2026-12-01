@@ -352,3 +352,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .band-voice { border-width: 5px; }
   .band-acts { justify-content: center; }
 }
+
+/* clearly clickable language / filter buttons */
+.seg button { background: var(--stock); box-shadow: 0 3px 0 var(--ink); position: relative; top: 0; transition: transform 140ms var(--ease-out), box-shadow 140ms, background 140ms; }
+.seg button:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); }
+.seg button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--stock); box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+.seg button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.tap-hint { font-family: var(--slab); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.bill-tools > .tap-hint { flex-basis: 100%; margin-bottom: -4px; }

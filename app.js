@@ -43,12 +43,17 @@
     en: { src: 'demo-video.mp4', poster: 'demo-video-poster.jpg' },
     ar: { src: 'demo-video-ar.mp4', poster: 'demo-video-ar-poster.jpg' }
   };
+  function setDemo(l) {
+    var cut = demoCuts[l];
+    if (!cut) return;
+    $$('[data-demo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.demo === l)); });
+    if (demo.getAttribute('src') === cut.src) return;
+    demo.pause(); demo.poster = cut.poster; demo.src = cut.src; demo.load();
+  }
   $$('[data-demo]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var cut = demoCuts[b.dataset.demo];
-      if (!cut || demo.getAttribute('src') === cut.src) return;
-      $$('[data-demo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      demo.pause(); demo.poster = cut.poster; demo.src = cut.src; demo.load();
+      setDemo(b.dataset.demo);
+      var fb = $('[data-filter="lang"][data-value="' + b.dataset.demo + '"]'); if (fb) fb.click();
     });
   });
   $$('[data-play-demo]').forEach(function (b) {
@@ -206,6 +211,7 @@
     b.addEventListener('click', function () {
       var k = b.dataset.filter, v = b.dataset.value;
       filt[k] = v;
+      if (k === 'lang' && demoCuts[v]) setDemo(v);
       $$('[data-filter="' + k + '"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       applyFilter();
     });
@@ -216,6 +222,7 @@
     });
   });
   applyFilter();
+  if (/^#(ar|en)$/.test(location.hash)) { var hb = $('[data-filter="lang"][data-value="' + location.hash.slice(1) + '"]'); if (hb) hb.click(); }
 
   /* ---- deep link: index.html#act-26 opens that act ---- */
   var linked = /^#act-/.test(location.hash) && document.getElementById(location.hash.slice(1));
