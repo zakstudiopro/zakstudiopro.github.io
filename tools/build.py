@@ -47,7 +47,7 @@ for lang,kind,t,ta,gid in groups:
 </ul>
 </section>
 '''
-clients=[('Fawry','fawry.png'),('Bosta','bosta.png'),('Mars','mars.png'),('Schneider Electric','se.png'),('MetLife','metlife.png'),('Odoo','odoo.png'),('HANIMEX','hanimex.png'),('Wafferha','wafferha.png'),('Ariston','ariston.png'),('Farm Frites','farmfrites.png'),('PSchola','pschola.png'),('Hayati Ahmed Nada','hayati.png'),('ariika','arica.png'),('AROMA','aroma.png'),('Sawa Parking','sawaparking.png')]
+clients=[('Fawry','fawry.png'),('Bosta','bosta.png'),('Mars','mars.png'),('Schneider Electric','se.png'),('MetLife','metlife.png'),('Odoo','odoo.png'),('HANIMEX','hanimex.png'),('Waffarha','wafferha.png'),('Ariston','ariston.png'),('Farm Frites','farmfrites.png'),('PSchola','pschola.png'),('Hayati Ahmed Nada','hayati.png'),('ariika','arica.png'),('AROMA','aroma.png'),('Sawa Parking','sawaparking.png')]
 cl='\n'.join(f'<li class="a{(k%4)+1}">{e(n)}</li>' for k,(n,f) in enumerate(clients))
 foot_acts=''.join(f'<span>{n}{STAR if k<5 else ""}</span>' for k,n in enumerate(['Fawry','Bosta','Mars','Schneider Electric','MetLife','Odoo']))
 ldtags='\n'.join('<script type="application/ld+json">%s</script>'%x.strip() for x in ld if x.strip())
