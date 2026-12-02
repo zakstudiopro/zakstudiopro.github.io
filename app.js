@@ -53,7 +53,6 @@
   $$('[data-demo]').forEach(function (b) {
     b.addEventListener('click', function () {
       setDemo(b.dataset.demo);
-      var fb = $('[data-filter="lang"][data-value="' + b.dataset.demo + '"]'); if (fb) fb.click();
     });
   });
   $$('[data-play-demo]').forEach(function (b) {
@@ -211,7 +210,6 @@
     b.addEventListener('click', function () {
       var k = b.dataset.filter, v = b.dataset.value;
       filt[k] = v;
-      if (k === 'lang' && demoCuts[v]) setDemo(v);
       $$('[data-filter="' + k + '"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       applyFilter();
     });
