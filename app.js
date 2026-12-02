@@ -69,7 +69,7 @@
 
   /* ---- the bill: one act on stage at a time ---- */
   var IG_RATIO = { DJHWj2TN3BQ: 1.25, DJJxirhNwAm: 0.5625, DJj5vxdt1I2: 0.5625, DR8QenGDd4p: 1, DTqd1r1DSDQ: 0.5625, DZpg5oJtBTg: 1.25, DZqSMrCzXY4: 0.5625, Dfrfv4htGsg: 1.25 };
-  var FB_RATIO = { '904160188903078': 0.5625, '1473520836958609': 1.3333, '1333381635379383': 1.3333 };
+  var FB_RATIO = { '904160188903078': 0.5625, '1473520836958609': 1.3333, '1333381635379383': 1.3333, '4567077016942580': 0.5625 };
   var open = null;
   var audio = null;
 
@@ -110,7 +110,7 @@
         f.style.top = '-54px'; f.style.height = (h + 54 + 220) + 'px';
         f.src = 'https://www.instagram.com/reel/' + ig[1] + '/embed/';
       } else {
-        var id = (href.match(/reel\/(\d+)/) || [])[1];
+        var id = (href.match(/(?:reel|videos)\/(\d+)/) || [])[1];
         var fr = FB_RATIO[id] || 1.7778;
         if (fr < 1) box.classList.add('wide');
         w = box.clientWidth;
