@@ -65,6 +65,13 @@
     });
   });
   demo.addEventListener('play', closeAct);
+  var demoWrap = demo.parentNode, demoLoad = document.createElement('div');
+  demoLoad.className = 'demo-load'; demoLoad.hidden = true;
+  demoLoad.innerHTML = '<img class="zk-load" src="5-loading-mark.png" alt="" width="120" height="62">';
+  demoWrap.appendChild(demoLoad);
+  function demoBusy(on) { demoLoad.hidden = !on; }
+  ['loadstart','waiting','seeking'].forEach(function (n) { demo.addEventListener(n, function () { if (n === 'loadstart' && demo.paused) return; demoBusy(true); }); });
+  ['canplay','playing','pause','error','seeked','emptied'].forEach(function (n) { demo.addEventListener(n, function () { demoBusy(false); }); });
 
   /* ---- the bill: one act on stage at a time ---- */
   var IG_RATIO = { DJHWj2TN3BQ: 1.25, DJJxirhNwAm: 0.5625, DJj5vxdt1I2: 0.5625, DR8QenGDd4p: 1, DTqd1r1DSDQ: 0.5625, DZpg5oJtBTg: 1.25, DZqSMrCzXY4: 0.5625, Dfrfv4htGsg: 1.25 };
@@ -88,7 +95,7 @@
     var box = document.createElement('div'); box.className = 'embed';
     var f = document.createElement('iframe');
     var ig = href.match(/instagram\.com\/(?:[^\/]+\/)?reel\/([^\/?#]+)/);
-    var wait = document.createElement('div'); wait.className = 'embed-wait'; wait.textContent = 'Loading the reel…';
+    var wait = document.createElement('div'); wait.className = 'embed-wait'; wait.innerHTML = '<img class="zk-load" src="5-loading-mark.png" alt="" width="120" height="62"><span class="vh">Loading the reel</span>';
     box.appendChild(wait);
     f.title = 'Reel player';
     f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
@@ -127,10 +134,14 @@
     p.innerHTML =
       '<button type="button" class="player-btn" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>' +
       '<input type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">' +
+      '<img class="zk-load zk-load-sm" src="5-loading-mark.png" alt="" width="56" height="29">' +
       '<span class="player-time"><span data-cur>0:00</span> / <span data-dur>0:00</span></span>';
     var btn = $('.player-btn', p), seek = $('input', p), cur = $('[data-cur]', p), dur = $('[data-dur]', p);
     audio = new Audio(); audio.preload = 'metadata'; audio.src = src;
     var a = audio;
+    p.classList.add('is-loading');
+    ['loadstart','waiting','seeking'].forEach(function (n) { a.addEventListener(n, function () { p.classList.add('is-loading'); }); });
+    ['canplay','playing','error','seeked'].forEach(function (n) { a.addEventListener(n, function () { p.classList.remove('is-loading'); }); });
     function sync() {
       var d = a.duration || 0;
       cur.textContent = fmt(a.currentTime); dur.textContent = fmt(d);
