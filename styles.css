@@ -374,3 +374,18 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (min-width:700px){#clients .acts li{flex-basis:20%;height:96px;padding:0 18px}#clients .acts .client-logo{max-height:64px}#clients .acts .client-name{font-size:1.9rem}}
 /* client logos sit above the speckle overlay (clean, no grain over them) */
 #clients .acts .client-logo{position:relative;z-index:6}
+
+/* loading mark: shows wherever something loads */
+.zk-load { display: block; width: 120px; height: auto; animation: zk-pulse 1.3s ease-in-out infinite; transform-origin: center; }
+.zk-load-sm { display: none; width: 56px; }
+.player.is-loading .zk-load-sm { display: block; }
+.player.is-loading .player-time { display: none; }
+.embed-wait .zk-load { margin: 0 auto; }
+.plate { position: relative; }
+.demo-load { position: absolute; inset: 6px; display: grid; place-items: center; background: rgba(0,0,0,0.35); pointer-events: none; z-index: 7; }
+.demo-load[hidden] { display: none; }
+@keyframes zk-pulse { 0%, 100% { transform: scaleX(0.9) scaleY(0.75); opacity: 0.75; } 50% { transform: scaleX(1.05) scaleY(1.15); opacity: 1; } }
+/* header and footer logo: a small move every few seconds */
+.mast-brand img, .foot img { animation: zk-nudge 9s ease-in-out infinite; transform-origin: center; }
+@keyframes zk-nudge { 0%, 88%, 100% { transform: none; } 91% { transform: scale(1.12) rotate(-5deg); } 94% { transform: scale(1.08) rotate(4deg); } 97% { transform: scale(1.02) rotate(-1deg); } }
+@media (prefers-reduced-motion: reduce) { .zk-load, .mast-brand img, .foot img { animation: none; } }
