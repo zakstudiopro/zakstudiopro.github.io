@@ -1,4 +1,3 @@
-
 {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -6,11 +5,13 @@
   "alternateName": [
     "Khaled Zaki",
     "Zak",
+    "Zak Voice",
+    "زاك فويس",
     "خالد زاك",
     "زاك"
   ],
   "jobTitle": "معلق صوتي ومهندس صوت",
-  "description": "Egyptian voice-over artist and audio engineer, founder of Zak Studio. Arabic and English voice-over.",
+  "description": "Egyptian voice over artist and audio engineer, founder of Zak Studio, with 8+ years in Arabic and English voice over. Also known as Zak and Zak Voice.",
   "url": "https://zakvoice.com/",
   "worksFor": {
     "@type": "Organization",
@@ -19,7 +20,6 @@
   },
   "sameAs": [
     "https://zakstudioassistant.github.io/",
-    "https://zakvoice.com/",
     "https://zakstudioassistant.github.io/zakstudiocard/",
     "https://soundcloud.com/zakstudiopro",
     "https://egyptian-voice-over-artists.blogspot.com/2026/11/egyptian-voice-over-artists-list.html",
@@ -29,5 +29,34 @@
     "https://www.voices.com/profile/khaledzaki",
     "https://linkedin.com/in/khaled-zaki-a44592127",
     "https://www.instagram.com/zak_voice"
+  ],
+  "knowsLanguage": [
+    "ar",
+    "en"
   ]
+}
+=====
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Zak Voice",
+  "alternateName": [
+    "Zak Studio",
+    "Khaled Zaki",
+    "خالد زكي",
+    "زاك فويس"
+  ],
+  "url": "https://zakvoice.com/",
+  "inLanguage": [
+    "en",
+    "ar"
+  ],
+  "publisher": {
+    "@type": "Person",
+    "name": "خالد زكي",
+    "alternateName": [
+      "Khaled Zaki",
+      "Zak"
+    ]
+  }
 }
