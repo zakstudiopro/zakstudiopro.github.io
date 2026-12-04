@@ -57,14 +57,14 @@ page=f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Khaled Zaki (خالد زكي) | Zak Voice — Arabic &amp; English Voice Over Artist</title>
-<meta name="description" content="Khaled Zaki (خالد زكي), known as Zak: Zak Voice, Egyptian voice over artist and audio engineer with 8+ years in Arabic and English. خالد زكي (زاك فويس) معلق صوتي ومهندس صوت مصري: تعليق صوتي لإعلانات وتنويهات وفيديوهات تعريفية.">
+<title>Khaled Zaki (خالد زكي) | Zak Voice — Voice Over, Audio Production &amp; Sound Engineering</title>
+<meta name="description" content="Khaled Zaki (خالد زكي), known as Zak: Zak Voice, Egyptian voice over artist, audio production and sound engineering in Arabic and English, 8+ years. خالد زكي (زاك فويس): تعليق صوتي، إنتاج صوتي، هندسة صوتية لإعلانات وتنويهات وفيديوهات تعريفية.">
 <meta name="google-site-verification" content="RCohIz3Qs6N8Vb9ovESL4dVozqrJ73utgqimEw5GLwE">
 <meta name="theme-color" content="#e9e1cf">
 <link rel="canonical" href="https://zakvoice.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Zak Voice | Khaled Zaki (خالد زكي) — Voice Over Artist">
-<meta property="og:description" content="Zak Voice: Arabic and English voice over by Khaled Zaki (Zak), Egyptian voice over artist and audio engineer. خالد زكي (زاك فويس) معلق صوتي مصري.">
+<meta property="og:title" content="Zak Voice | Khaled Zaki (خالد زكي) — Voice Over, Audio Production, Sound Engineering">
+<meta property="og:description" content="Zak Voice: Arabic and English voice over, audio production and sound engineering by Khaled Zaki (Zak). تعليق صوتي، إنتاج صوتي، هندسة صوتية — خالد زكي (زاك فويس).">
 <meta property="og:url" content="https://zakvoice.com/">
 <meta property="og:site_name" content="Zak Studio">
 <meta property="og:image" content="https://zakvoice.com/share-card.jpg">
@@ -74,8 +74,8 @@ page=f'''<!doctype html>
 <meta property="og:image:alt" content="Khaled Zaki (Zak), Zak Voice">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zak Voice | Khaled Zaki (خالد زكي) — Voice Over Artist">
-<meta name="twitter:description" content="Zak Voice: Arabic and English voice over by Khaled Zaki (Zak), Egyptian voice over artist and audio engineer. خالد زكي (زاك فويس) معلق صوتي مصري.">
+<meta name="twitter:title" content="Zak Voice | Khaled Zaki (خالد زكي) — Voice Over, Audio Production, Sound Engineering">
+<meta name="twitter:description" content="Zak Voice: Arabic and English voice over, audio production and sound engineering by Khaled Zaki (Zak). تعليق صوتي، إنتاج صوتي، هندسة صوتية — خالد زكي (زاك فويس).">
 <meta name="twitter:image" content="https://zakvoice.com/share-card.jpg">
 <link rel="icon" href="logo.png">
 <link rel="preload" href="assets/fonts/league-gothic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -101,7 +101,7 @@ page=f'''<!doctype html>
 
 <main id="top">
 <section class="sheet bill-head" aria-label="Zak Studio">
-<h1 class="vh">Zak Voice — Khaled Zaki (Zak), Arabic and English voice over artist and audio engineer</h1>
+<h1 class="vh">Zak Voice — Khaled Zaki (Zak), Arabic and English voice over artist, audio production and sound engineering. تعليق صوتي، إنتاج صوتي، هندسة صوتية</h1>
 <span class="fit band-name pass" data-fit aria-hidden="true">Zak Studio</span>
 <span class="fit band-voice pass pass-blue" data-fit aria-hidden="true">Arabic &amp; English Voice</span>
 <p class="band-ar pass pass-black" lang="ar" dir="rtl">{STAR}<span>خالد زكي — معلق صوتي ومهندس صوت</span>{STAR}</p>

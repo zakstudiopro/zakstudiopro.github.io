@@ -60,3 +60,47 @@
     ]
   }
 }
+=====
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Zak Voice",
+  "alternateName": [
+    "Zak Studio",
+    "Khaled Zaki",
+    "خالد زكي",
+    "زاك فويس"
+  ],
+  "url": "https://zakvoice.com/",
+  "description": "Arabic and English voice over, audio production and sound engineering by Khaled Zaki (Zak), with 8+ years of experience. Commercials, documentary narration, character voices and sound design. تعليق صوتي، إنتاج صوتي، هندسة صوتية.",
+  "serviceType": [
+    "Voice over",
+    "Audio production",
+    "Sound engineering",
+    "تعليق صوتي",
+    "إنتاج صوتي",
+    "هندسة صوتية"
+  ],
+  "knowsLanguage": [
+    "ar",
+    "en"
+  ],
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "Egypt"
+    },
+    {
+      "@type": "Place",
+      "name": "Arabic-speaking markets"
+    }
+  ],
+  "founder": {
+    "@type": "Person",
+    "name": "خالد زكي",
+    "alternateName": [
+      "Khaled Zaki",
+      "Zak"
+    ]
+  }
+}
