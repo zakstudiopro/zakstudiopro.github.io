@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://zakvoice.com/share-card.jpg">
 <link rel="icon" href="../logo.png">
 <link rel="preload" href="../assets/fonts/league-gothic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=1796300121">
+<link rel="stylesheet" href="../styles.css?v=1796300200">
 <style>
 /* fonts: styles.css points at assets/fonts relative to the root, so redeclare for this folder */
 @font-face { font-family: "League Gothic"; font-weight: 400; font-display: swap; src: url("../assets/fonts/league-gothic-400-latin.woff2") format("woff2"); }
@@ -96,10 +96,29 @@ html[data-lang="en"] .pr-badge[data-l="en"],html[data-lang="ar"] .pr-badge[data-
 .pr-facts,.pr-card .pr-facts,.ap-card .pr-facts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin:14px 0}
 .pr-facts li,[dir="rtl"] .pr-facts li,.pr-card [data-l="ar"] .pr-facts li,.ap-facts li[data-l="ar"],.ap-facts li[data-l="en"]{border:0;background:none;padding:0;display:block;white-space:nowrap;font-size:.85rem;line-height:1.7}
 html[data-lang="ar"] .ap-facts li[data-l="en"],html[data-lang="en"] .ap-facts li[data-l="ar"]{display:none}
-.pr-facts li:not(:last-child)::after{content:"\2605";color:var(--blue);font-size:.7em;margin:0 .6em;letter-spacing:0;font-family:var(--slab)}
+.pr-facts:not(.ap-facts) li+li::before,.ap-facts li[data-l="ar"]~li[data-l="ar"]::before,.ap-facts li[data-l="en"]~li[data-l="en"]::before{content:"\2605";color:var(--blue);font-size:.7em;margin:0 .6em;letter-spacing:0;font-family:var(--slab)}
 [dir="rtl"] .pr-facts li,.pr-card [data-l="ar"] .pr-facts li,.ap-facts li[data-l="ar"]{font-size:.92rem}
 /* keep each Latin/number run in one piece */
 bdi[dir="ltr"]{white-space:nowrap}
+/* Apps: phone-style tiles, tap opens a small sheet */
+.ap-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px;max-width:520px;margin-inline:auto}
+.ap-grid .ap-card{border:0;background:none;padding:0;gap:0;align-items:center;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ap-grid .ap-card>:not(.ap-head){display:none}
+.ap-grid .ap-head{flex-direction:column;gap:7px;align-items:center;justify-content:flex-start}
+.ap-grid .ap-head>div{display:block;width:100%}
+.ap-grid .ap-icon{width:64px;height:64px;border-width:2px;border-radius:15px}
+.ap-grid .ap-name{font-size:.82rem;line-height:1.15;letter-spacing:.02em}
+.ap-grid .ap-ver{display:none}
+.ap-grid .ap-card:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.ap-grid .ap-card:active .ap-icon{transform:scale(.94)}
+#ap-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(20,16,12,.62)}
+#ap-modal.open{display:flex}
+#ap-sheet{position:relative;width:min(100%,420px);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;-webkit-overflow-scrolling:touch}
+#ap-sheet .ap-card{margin:0;box-shadow:6px 6px 0 var(--ink)}
+#ap-x{position:absolute;top:8px;inset-inline-end:8px;z-index:3;width:40px;height:40px;border:3px solid var(--ink);background:var(--stock);color:var(--ink);font:700 1.3rem/1 var(--slab);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#ap-sheet .ap-head{padding-inline-end:48px}
+body.ap-lock{overflow:hidden}
+html[data-lang="ar"] .ap-facts li[data-l="en"],html[data-lang="en"] .ap-facts li[data-l="ar"]{display:none}
 </style>
 </head>
 <body>
@@ -227,6 +246,22 @@ bdi[dir="ltr"]{white-space:nowrap}
 </div>
 </div>
 </footer>
+<div id="ap-modal" role="dialog" aria-modal="true" aria-label="App details"><div id="ap-sheet"><button id="ap-x" type="button" aria-label="Close">&times;</button><div id="ap-body"></div></div></div>
+<script>
+(function(){
+  var m=document.getElementById('ap-modal'),b=document.getElementById('ap-body'),last=null;
+  function open(card){last=card;b.innerHTML='';var c=card.cloneNode(true);c.removeAttribute('tabindex');c.removeAttribute('role');c.removeAttribute('aria-haspopup');b.appendChild(c);m.classList.add('open');document.body.classList.add('ap-lock');document.getElementById('ap-sheet').scrollTop=0;document.getElementById('ap-x').focus()}
+  function close(){m.classList.remove('open');document.body.classList.remove('ap-lock');if(last)last.focus()}
+  document.querySelectorAll('.ap-grid .ap-card').forEach(function(c){
+    c.setAttribute('tabindex','0');c.setAttribute('role','button');c.setAttribute('aria-haspopup','dialog');
+    c.addEventListener('click',function(){open(c)});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c)}});
+  });
+  document.getElementById('ap-x').addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close()});
+})();
+</script>
 <script>
 (function(){
   var h=document.documentElement,bs=document.querySelectorAll('[data-set]');

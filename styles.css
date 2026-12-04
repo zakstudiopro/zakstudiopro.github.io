@@ -392,3 +392,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (prefers-reduced-motion: reduce) { .zk-load, .mast-brand img, .foot img { animation: none; } }
 /* nav: keep every section link on one line on phones */
 @media (max-width:820px){ .mast-links{ flex-wrap:nowrap; justify-content:space-between; overflow-x:visible; gap:2px } .mast-links a{ font-size:clamp(0.46rem,2.45vw,0.72rem); letter-spacing:0.02em; white-space:nowrap; min-width:0 } .mast-links .star{ width:clamp(0.4rem,1.9vw,0.7rem); height:clamp(0.4rem,1.9vw,0.7rem); flex:none } }
+/* nav: never clip links at desktop-site widths on phones */
+.mast-links{justify-content:safe center}
+@media (min-width:821px) and (max-width:1180px){ .mast-links{gap:8px;padding:0 6px} .mast-links a{font-size:.72rem;letter-spacing:.05em} .mast-brand span{display:none} .mast .btn{font-size:.78rem;padding:0 12px} }
