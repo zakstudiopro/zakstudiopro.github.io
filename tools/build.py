@@ -55,6 +55,9 @@ ldtags='\n'.join('<script type="application/ld+json">%s</script>'%x.strip() for 
 page=f'''<!doctype html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LZ5T4M88YC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-LZ5T4M88YC");</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khaled Zaki (خالد زكي) | Zak Voice — Voice Over, Audio Production &amp; Sound Engineering</title>
