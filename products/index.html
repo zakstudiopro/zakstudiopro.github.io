@@ -95,6 +95,7 @@ html[data-lang="en"] .pr-badge[data-l="en"],html[data-lang="ar"] .pr-badge[data-
 /* Facts line: no boxes, items separated by small stars */
 .pr-facts,.pr-card .pr-facts,.ap-card .pr-facts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin:14px 0}
 .pr-facts li,[dir="rtl"] .pr-facts li,.pr-card [data-l="ar"] .pr-facts li,.ap-facts li[data-l="ar"],.ap-facts li[data-l="en"]{border:0;background:none;padding:0;display:block;white-space:nowrap;font-size:.85rem;line-height:1.7}
+html[data-lang="ar"] .ap-facts li[data-l="en"],html[data-lang="en"] .ap-facts li[data-l="ar"]{display:none}
 .pr-facts li:not(:last-child)::after{content:"\2605";color:var(--blue);font-size:.7em;margin:0 .6em;letter-spacing:0;font-family:var(--slab)}
 [dir="rtl"] .pr-facts li,.pr-card [data-l="ar"] .pr-facts li,.ap-facts li[data-l="ar"]{font-size:.92rem}
 /* keep each Latin/number run in one piece */
