@@ -300,7 +300,7 @@
       Name: f.name.value.trim(), Company: f.company.value.trim(), Phone: f.phone.value.trim(),
       Language: lang ? lang.value : '', 'Kind of work': kind ? kind.value : '',
       'Script length': len ? len.value.trim() : '', Deadline: f.deadline.value, Notes: f.notes.value.trim(),
-      _subject: 'New booking brief from ' + f.name.value.trim() + ' (zakstudiopro.github.io)',
+      _subject: 'New booking brief from ' + f.name.value.trim() + ' (zakvoice.com)',
       _template: 'table', _captcha: 'false'
     };
     var label = sendBtn.textContent;

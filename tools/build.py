@@ -61,14 +61,14 @@ page=f'''<!doctype html>
 <meta name="description" content="خالد زكي (Khaled Zaki / Zak) — Egyptian voice-over artist and audio engineer at Zak Studio. معلق صوتي ومهندس صوت مصري: إعلانات وتنويهات وفيديوهات تعريفية بالعربية والإنجليزية.">
 <meta name="google-site-verification" content="RCohIz3Qs6N8Vb9ovESL4dVozqrJ73utgqimEw5GLwE">
 <meta name="theme-color" content="#e9e1cf">
-<link rel="canonical" href="https://zakstudiopro.github.io/">
+<link rel="canonical" href="https://zakvoice.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Premium Quality Audio Services &amp; Voiceovers by Zak Studio">
 <meta property="og:description" content="At Zak Studios, we specialize in creating immersive sound experiences that bring your project to life.  our expert sound design and voice-over services by Khaled Zaki &amp; the team will elevate your vision.">
-<meta property="og:url" content="https://zakstudiopro.github.io/">
+<meta property="og:url" content="https://zakvoice.com/">
 <meta property="og:site_name" content="Zak Studio">
-<meta property="og:image" content="https://zakstudiopro.github.io/share-card.jpg">
-<meta property="og:image:secure_url" content="https://zakstudiopro.github.io/share-card.jpg">
+<meta property="og:image" content="https://zakvoice.com/share-card.jpg">
+<meta property="og:image:secure_url" content="https://zakvoice.com/share-card.jpg">
 <meta property="og:image:width" content="844">
 <meta property="og:image:height" content="781">
 <meta property="og:image:alt" content="Zak">
@@ -76,7 +76,7 @@ page=f'''<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Premium Quality Audio Services &amp; Voiceovers by Zak Studio">
 <meta name="twitter:description" content="At Zak Studios, we specialize in creating immersive sound experiences that bring your project to life.  our expert sound design and voice-over services by Khaled Zaki &amp; the team will elevate your vision.">
-<meta name="twitter:image" content="https://zakstudiopro.github.io/share-card.jpg">
+<meta name="twitter:image" content="https://zakvoice.com/share-card.jpg">
 <link rel="icon" href="logo.png">
 <link rel="preload" href="assets/fonts/league-gothic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/alfa-slab-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
