@@ -390,5 +390,5 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mast-brand img, .foot img { animation: zk-flip 9s linear infinite; transform-origin: center; }
 @keyframes zk-flip { 0% { transform: perspective(700px) rotateY(0deg); } 22.2% { transform: perspective(700px) rotateY(360deg); } 22.3%, 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .zk-load, .mast-brand img, .foot img { animation: none; } }
-/* nav: let the section links wrap on phones so every tab shows */
-@media (max-width:820px){ .mast-links{ flex-wrap:wrap; justify-content:center; overflow-x:visible; padding:4px 0; row-gap:0; gap:2px 8px } .mast-links a{ min-height:34px; display:inline-flex; align-items:center } }
+/* nav: keep every section link on one line on phones */
+@media (max-width:820px){ .mast-links{ flex-wrap:nowrap; justify-content:space-between; overflow-x:visible; gap:2px } .mast-links a{ font-size:clamp(0.46rem,2.45vw,0.72rem); letter-spacing:0.02em; white-space:nowrap; min-width:0 } .mast-links .star{ width:clamp(0.4rem,1.9vw,0.7rem); height:clamp(0.4rem,1.9vw,0.7rem); flex:none } }
