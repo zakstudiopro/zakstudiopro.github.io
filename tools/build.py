@@ -118,7 +118,7 @@ page=f'''<!doctype html>
 </section>
 
 <section class="sheet sec" id="headliner" aria-labelledby="headliner-h">
-<h2 class="sec-head" id="headliner-h">Zak Voice</h2>
+<h2 class="sec-head" id="headliner-h">Zak&rsquo;s Demo</h2>
 <div class="headliner">
 <div class="headliner-copy">
 <p class="lede">The voice <em>and</em> the engineer, on one bill.</p>
