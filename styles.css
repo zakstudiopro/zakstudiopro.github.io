@@ -392,13 +392,19 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (prefers-reduced-motion: reduce) { .zk-load, .mast-brand img, .foot img { animation: none; } }
 /* nav: the full menu from 768px up. Real gaps, and it wraps instead of colliding */
 @media (min-width:768px){
-  .mast-links{ flex-wrap:wrap; overflow-x:visible; justify-content:center; gap:4px clamp(12px,1.5vw,20px); padding:0 10px }
-  .mast-links a{ white-space:nowrap; letter-spacing:0.06em }
+  .mast-links{ flex-wrap:wrap; overflow-x:visible; justify-content:center; gap:4px clamp(10px,1.4vw,20px); padding:0 10px }
+  .mast-links a{ white-space:nowrap }
   .mast-links .star{ flex:none }
+}
+/* nav: narrower screens keep the full menu on one row where it fits */
+@media (min-width:768px) and (max-width:1180px){
+  .mast-links{ gap:4px 12px; padding:0 6px }
+  .mast-links a{ font-size:0.76rem; letter-spacing:0.04em }
+  .mast-brand span{ display:none }
+  .mast .btn{ font-size:.78rem; padding:0 12px }
 }
 /* nav: never clip links at desktop-site widths on phones */
 .mast-links{justify-content:safe center}
-@media (min-width:821px) and (max-width:1180px){ .mast-links{gap:8px;padding:0 6px} .mast-links a{font-size:0.75rem;letter-spacing:.05em} .mast-brand span{display:none} .mast .btn{font-size:.78rem;padding:0 12px} }
 /* home: sticky booking bar on phones */
 .sticky-book{display:none}
 @media (max-width:820px){ body{padding-bottom:60px} .sticky-book{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:960;align-items:center;justify-content:center;gap:8px;min-height:54px;background:var(--red);color:var(--stock);font-family:var(--slab);font-size:1rem;letter-spacing:.08em;text-transform:uppercase;border-top:2px solid var(--ink);text-decoration:none} .sticky-book span[lang="ar"]{font-family:var(--ar-display);letter-spacing:0;text-transform:none} }
