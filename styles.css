@@ -396,6 +396,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .mast-links a{ white-space:nowrap }
   .mast-links .star{ flex:none }
 }
+/* nav: between 861 and 1023px the menu gets its own full-width row so it stays on one line */
+@media (min-width:861px) and (max-width:1023px){
+  .mast-in{ flex-wrap:wrap; justify-content:space-between }
+  .mast-links{ order:3; flex:0 0 100%; border-top:2px solid var(--ink); padding:0; justify-content:center }
+  html{ scroll-padding-top:112px }
+}
 /* nav: narrower screens keep the full menu on one row where it fits */
 @media (min-width:768px) and (max-width:1180px){
   .mast-links{ gap:4px 6px; padding:0 4px }
