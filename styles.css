@@ -319,7 +319,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (max-width: 860px) {
   .mast-in { flex-wrap: wrap; justify-content: space-between; }
   .mast-links { order: 3; flex: 0 0 100%; justify-content: space-between; border-top: 2px solid var(--ink); padding: 0; gap: 8px; }
-  .mast-links a { min-height: 40px; font-size: 0.72rem; letter-spacing: 0.08em; }
+  .mast-links a { min-height: 40px; font-size:0.75rem; letter-spacing: 0.08em; }
   .mast-brand { border-right: 0; }
   html { scroll-padding-top: 116px; }
   .mast-brand span { display: none; }
@@ -348,7 +348,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .mast .btn { padding: 0 12px; font-size: 0.78rem; }
   /* smaller chips so Kind of work fits on two rows on phones */
   .choices { gap: 4px; }
-  .choices label { font-size: 0.64rem; letter-spacing: 0.02em; }
+  .choices label { font-size:0.75rem; letter-spacing: 0.02em; }
   .choices span { min-height: 40px; padding: 0 6px; border-width: 2px; }
   .band-voice { border-width: 5px; }
   .band-acts { justify-content: center; }
@@ -360,7 +360,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .seg button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--stock); box-shadow: 0 3px 0 rgba(0,0,0,.35); }
 .seg button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.tap-hint { font-family: var(--slab); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.tap-hint { font-family: var(--slab); font-size:0.75rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
 .bill-tools > .tap-hint { flex-basis: 100%; margin-bottom: -4px; }
 
 /* client logos replace names in the poster list: one consistent height */
@@ -391,9 +391,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 @keyframes zk-flip { 0% { transform: perspective(700px) rotateY(0deg); } 22.2% { transform: perspective(700px) rotateY(360deg); } 22.3%, 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .zk-load, .mast-brand img, .foot img { animation: none; } }
 /* nav: keep every section link on one line on phones */
-@media (max-width:820px){ .mast-links{ flex-wrap:nowrap; justify-content:space-between; overflow-x:visible; gap:2px } .mast-links a{ font-size:clamp(0.46rem,2.45vw,0.72rem); letter-spacing:0.02em; white-space:nowrap; min-width:0 } .mast-links .star{ width:clamp(0.4rem,1.9vw,0.7rem); height:clamp(0.4rem,1.9vw,0.7rem); flex:none } }
+@media (max-width:820px){ .mast-links{ flex-wrap:nowrap; justify-content:space-between; overflow-x:visible; gap:2px } .mast-links a{ font-size:clamp(0.75rem,2.45vw,0.72rem); letter-spacing:0.02em; white-space:nowrap; min-width:0 } .mast-links .star{ width:clamp(0.4rem,1.9vw,0.7rem); height:clamp(0.4rem,1.9vw,0.7rem); flex:none } }
 /* nav: never clip links at desktop-site widths on phones */
 .mast-links{justify-content:safe center}
-@media (min-width:821px) and (max-width:1180px){ .mast-links{gap:8px;padding:0 6px} .mast-links a{font-size:.72rem;letter-spacing:.05em} .mast-brand span{display:none} .mast .btn{font-size:.78rem;padding:0 12px} }
+@media (min-width:821px) and (max-width:1180px){ .mast-links{gap:8px;padding:0 6px} .mast-links a{font-size:0.75rem;letter-spacing:.05em} .mast-brand span{display:none} .mast .btn{font-size:.78rem;padding:0 12px} }
 /* nav: fit the About link on 360px phones without wrapping */
-@media (max-width:470px){ .mast-links{gap:1px} .mast-links a{font-size:clamp(0.48rem,2.28vw,0.66rem);letter-spacing:0.01em} .mast-links .star{width:clamp(0.4rem,2.2vw,0.62rem);height:clamp(0.4rem,2.2vw,0.62rem)} }
+@media (max-width:470px){ .mast-links{gap:1px} .mast-links a{font-size:clamp(0.75rem,2.28vw,0.66rem);letter-spacing:0.01em} .mast-links .star{width:clamp(0.4rem,2.2vw,0.62rem);height:clamp(0.4rem,2.2vw,0.62rem)} }
