@@ -136,7 +136,7 @@
 }</script>
 </head>
 <body>
-<a class="vh" href="#bill">Skip to the work</a>
+<a class="vh" href="#headliner">Skip to content</a>
 
 <header class="mast">
 <div class="sheet mast-in">
@@ -152,6 +152,7 @@
 <a class="btn" href="#book">Book a session</a>
 </div>
 </header>
+<a class="sticky-book" href="#book">BOOK A SESSION<span lang="ar" dir="rtl">احجز جلسة</span></a>
 
 <main id="top">
 <section class="sheet bill-head" aria-label="Zak Studio">
@@ -186,6 +187,43 @@
 </div>
 </section>
 
+<section class="book on-red" id="book" aria-labelledby="book-h">
+<div class="sheet">
+<h2 class="fit" id="book-h" data-fit>Book a session</h2>
+<p class="book-sub"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"/></svg><span>Arabic. English. Recorded and mixed.</span><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"/></svg></p>
+<form class="coupon" id="book-form" novalidate>
+<h3>Send the brief</h3>
+<p>Fill in what you know and send it. Zak gets your brief by email and writes back to you on the number you give.</p>
+<div class="fields">
+<div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="f-company">Company or agency</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
+<div class="field full"><label for="f-phone">Your phone number (WhatsApp if you can)</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 10 1234 5678" required></div>
+<fieldset class="field"><legend>Language</legend><div class="choices">
+<label><input type="radio" name="language" value="Arabic"><span>Arabic</span></label>
+<label><input type="radio" name="language" value="English"><span>English</span></label>
+<label><input type="radio" name="language" value="Arabic and English"><span>Both</span></label>
+</div></fieldset>
+<fieldset class="field"><legend>Kind of work</legend><div class="choices">
+<label><input type="radio" name="kind" value="Commercial"><span>Commercial</span></label>
+<label><input type="radio" name="kind" value="Narration"><span>Narration</span></label>
+<label><input type="radio" name="kind" value="Explainer"><span>Explainer</span></label>
+<label><input type="radio" name="kind" value="Natural speaking"><span>Natural speaking</span></label>
+<label><input type="radio" name="kind" value="Other"><span>Other</span></label>
+</div></fieldset>
+<div class="field"><label for="f-length">Script length</label><input id="f-length" name="length" type="text" placeholder="30 seconds, or 120 words"></div>
+<div class="field"><label for="f-deadline">Deadline</label><input id="f-deadline" name="deadline" type="date"></div>
+<div class="field full"><label for="f-notes">Anything else</label><textarea id="f-notes" name="notes" placeholder="Tone, dialect, where it will run"></textarea></div>
+</div>
+<div class="coupon-actions">
+<button class="btn" type="submit" id="book-send">Send the brief</button>
+<button class="btn line" type="button" id="book-email" hidden>Send by email</button>
+<a class="btn line" href="https://api.whatsapp.com/send?phone=201016081474" target="_blank" rel="noreferrer">Just chat on WhatsApp</a>
+</div>
+<p class="coupon-status" id="book-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+<p class="coupon-note">This site stores nothing. When you send, your brief goes by email to Zak through FormSubmit, a free form service. The email and WhatsApp buttons use your own apps instead.</p>
+</form>
+</div>
+</section>
 <section class="sheet sec" id="clients" aria-labelledby="clients-h">
 <h2 class="sec-head blue ornate" id="clients-h">Also appearing for</h2>
 <ul class="acts">
@@ -674,43 +712,7 @@
 <p class="bill-empty" id="bill-empty" hidden>Nothing on the bill matches. Clear a filter to see every act.</p>
 </section>
 
-<section class="book on-red" id="book" aria-labelledby="book-h">
-<div class="sheet">
-<h2 class="fit" id="book-h" data-fit>Book a session</h2>
-<p class="book-sub"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"/></svg><span>Arabic. English. Recorded and mixed.</span><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"/></svg></p>
-<form class="coupon" id="book-form" novalidate>
-<h3>Send the brief</h3>
-<p>Fill in what you know and send it. Zak gets your brief by email and writes back to you on the number you give.</p>
-<div class="fields">
-<div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-<div class="field"><label for="f-company">Company or agency</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
-<div class="field full"><label for="f-phone">Your phone number (WhatsApp if you can)</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 10 1234 5678" required></div>
-<fieldset class="field"><legend>Language</legend><div class="choices">
-<label><input type="radio" name="language" value="Arabic"><span>Arabic</span></label>
-<label><input type="radio" name="language" value="English"><span>English</span></label>
-<label><input type="radio" name="language" value="Arabic and English"><span>Both</span></label>
-</div></fieldset>
-<fieldset class="field"><legend>Kind of work</legend><div class="choices">
-<label><input type="radio" name="kind" value="Commercial"><span>Commercial</span></label>
-<label><input type="radio" name="kind" value="Narration"><span>Narration</span></label>
-<label><input type="radio" name="kind" value="Explainer"><span>Explainer</span></label>
-<label><input type="radio" name="kind" value="Natural speaking"><span>Natural speaking</span></label>
-<label><input type="radio" name="kind" value="Other"><span>Other</span></label>
-</div></fieldset>
-<div class="field"><label for="f-length">Script length</label><input id="f-length" name="length" type="text" placeholder="30 seconds, or 120 words"></div>
-<div class="field"><label for="f-deadline">Deadline</label><input id="f-deadline" name="deadline" type="date"></div>
-<div class="field full"><label for="f-notes">Anything else</label><textarea id="f-notes" name="notes" placeholder="Tone, dialect, where it will run"></textarea></div>
-</div>
-<div class="coupon-actions">
-<button class="btn" type="submit" id="book-send">Send the brief</button>
-<button class="btn line" type="button" id="book-email" hidden>Send by email</button>
-<a class="btn line" href="https://api.whatsapp.com/send?phone=201016081474" target="_blank" rel="noreferrer">Just chat on WhatsApp</a>
-</div>
-<p class="coupon-status" id="book-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
-<p class="coupon-note">This site stores nothing. When you send, your brief goes by email to Zak through FormSubmit, a free form service. The email and WhatsApp buttons use your own apps instead.</p>
-</form>
-</div>
-</section>
+
 </main>
 
 <footer class="foot on-ink">
