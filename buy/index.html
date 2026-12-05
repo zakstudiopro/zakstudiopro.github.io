@@ -184,7 +184,7 @@ html[data-lang="ar"] .ap-facts{direction:rtl}
   set(s==='ar'?'ar':'en');
   bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
   /* Ordering is OFF until the fake-order test passes. Flip to true only on Khaled's go-ahead. */
-  var ORDERING_ENABLED=false;
+  var ORDERING_ENABLED=true;
   var ENDPOINT='https://formsubmit.co/ajax/e2e61dd7e7fc0de8e4ce5c2f4ff02f22';
   var f=document.getElementById('buy-form'),st=document.getElementById('buy-status');
   function say(en,ar){st.hidden=false;st.innerHTML='<span data-l="en">'+en+'</span><span data-l="ar" lang="ar" dir="rtl">'+ar+'</span>'}
