@@ -110,17 +110,12 @@ html[data-lang="ar"] [data-l="ar"]{display:revert}
 </footer>
 <script>
 (function(){
-  var m=document.getElementById('ap-modal'),b=document.getElementById('ap-body'),last=null;
-  function open(card){last=card;b.innerHTML='';var c=card.cloneNode(true);c.removeAttribute('tabindex');c.removeAttribute('role');c.removeAttribute('aria-haspopup');b.appendChild(c);m.classList.add('open');document.body.classList.add('ap-lock');document.getElementById('ap-sheet').scrollTop=0;document.getElementById('ap-x').focus()}
-  function close(){m.classList.remove('open');document.body.classList.remove('ap-lock');if(last)last.focus()}
-  document.querySelectorAll('.ap-grid .ap-card').forEach(function(c){
-    c.setAttribute('tabindex','0');c.setAttribute('role','button');c.setAttribute('aria-haspopup','dialog');
-    c.addEventListener('click',function(){open(c)});
-    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c)}});
-  });
-  document.getElementById('ap-x').addEventListener('click',close);
-  m.addEventListener('click',function(e){if(e.target===m)close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close()});
+  var h=document.documentElement,bs=document.querySelectorAll('[data-set]');
+  function set(l){h.setAttribute('data-lang',l);h.lang=l;bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false')});try{localStorage.setItem('zs-lang',l)}catch(e){}}
+  var s='en';try{s=localStorage.getItem('zs-lang')||'en'}catch(e){}
+  if(location.hash==='#ar')s='ar';
+  set(s==='ar'?'ar':'en');
+  bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
 })();
 </script>
 </body>
