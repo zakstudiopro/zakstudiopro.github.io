@@ -427,8 +427,11 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 html:not([data-lang]) [data-l="en"],html[data-lang="en"] [data-l="en"]{display:revert}
 html[data-lang="ar"] [data-l="ar"]{display:revert}
 /* home: show all control */
-.show-all{margin:12px 0 0;min-height:44px;font-family:var(--slab);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;background:var(--stock-deep);border:2px solid var(--ink);padding:0 14px;cursor:pointer;color:var(--ink)}
-.show-all:hover{background:var(--stock);box-shadow:3px 3px 0 var(--ink)}
+.show-all{display:flex;align-items:center;justify-content:center;gap:.6em;margin:24px auto 0;max-width:100%;min-height:88px;padding:.4em clamp(18px,4vw,40px);font-family:var(--slab);font-size:clamp(1.05rem,4.6vw,1.6rem);line-height:1.2;letter-spacing:.06em;text-transform:uppercase;text-align:center;background:var(--red);color:var(--stock);border:4px solid var(--ink);border-radius:3px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform 140ms var(--ease-out),box-shadow 140ms var(--ease-out),background 140ms}
+.show-all::after{content:"\25BE";font-size:1.1em;line-height:1}
+.show-all:hover{background:var(--ink);color:var(--stock);transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--red)}
+.show-all:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.show-all:focus-visible{outline:4px solid var(--blue,#1f3f8a);outline-offset:4px}
 .act.is-hidden{display:none!important}
 
 /* bigger header logo: the sticky filter bar sits under the taller header */
