@@ -196,7 +196,6 @@
 <p>Fill in what you know and send it. Zak gets your brief by email and writes back to you on the number you give.</p>
 <div class="fields">
 <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-<div class="field"><label for="f-company">Company or agency</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
 <div class="field full"><label for="f-phone">Your phone number (WhatsApp if you can)</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 10 1234 5678" required></div>
 <fieldset class="field"><legend>Language</legend><div class="choices">
 <label><input type="radio" name="language" value="Arabic"><span>Arabic</span></label>
@@ -211,7 +210,7 @@
 <label><input type="radio" name="kind" value="Other"><span>Other</span></label>
 </div></fieldset>
 <div class="field"><label for="f-length">Script length</label><input id="f-length" name="length" type="text" placeholder="30 seconds, or 120 words"></div>
-<div class="field"><label for="f-deadline">Deadline</label><input id="f-deadline" name="deadline" type="date"></div>
+<div class="field"><label for="f-deadline">Deadline (dd/mm/yyyy)</label><input id="f-deadline" name="deadline" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yyyy" pattern="\d{2}/\d{2}/\d{4}"></div>
 <div class="field full"><label for="f-notes">Anything else</label><textarea id="f-notes" name="notes" placeholder="Tone, dialect, where it will run"></textarea></div>
 </div>
 <div class="coupon-actions">
