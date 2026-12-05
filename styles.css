@@ -412,3 +412,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .foot-more a{display:inline-flex;align-items:center;min-height:44px;font-size:0.75rem;letter-spacing:0.04em;text-transform:uppercase;color:inherit;text-decoration:none}
   .foot-more a span[lang="ar"]{font-family:var(--ar-text);letter-spacing:0;text-transform:none;font-size:0.9rem}
 }
+/* one label per language, on every page */
+[data-l]{display:none}
+html:not([data-lang]) [data-l="en"],html[data-lang="en"] [data-l="en"]{display:revert}
+html[data-lang="ar"] [data-l="ar"]{display:revert}
