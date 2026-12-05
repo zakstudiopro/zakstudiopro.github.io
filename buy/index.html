@@ -122,6 +122,7 @@ html[data-lang="ar"] .ap-facts li[data-l="en"],html[data-lang="en"] .ap-facts li
 html[data-lang="ar"] .ap-facts{direction:rtl}
 .bx-form{display:grid;gap:16px;margin-top:20px}
 .bx-form label{display:grid;gap:6px;font-family:var(--slab);text-transform:uppercase;letter-spacing:.06em;font-size:.9rem}
+.bx-form .bx-lbl>b[data-l="en"]{font-family:var(--slab);text-transform:uppercase;letter-spacing:.06em;font-size:.9rem}
 .bx-form input,.bx-form select,.bx-form textarea{font:inherit;text-transform:none;letter-spacing:0;padding:10px 12px;border:3px solid var(--ink);background:#fff;color:var(--ink);width:100%}
 .bx-pay{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:6px}
 .bx-pay label{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-family:inherit}
@@ -165,7 +166,7 @@ html[data-lang="ar"] .ap-facts{direction:rtl}
 <label><span data-l="en">Email (your key is sent here)</span><span data-l="ar" lang="ar" dir="rtl">الإيميل (المفتاح هيتبعت عليه)</span><input name="email" type="email" autocomplete="email" required></label>
 <label><span data-l="en">Confirm email (check it twice: the key only works for this exact address)</span><span data-l="ar" lang="ar" dir="rtl">أكّد الإيميل (راجعه كويس: المفتاح بيشتغل على الإيميل ده بالظبط)</span><input name="email2" type="email" autocomplete="off" required></label>
 <label><span data-l="en">WhatsApp number</span><span data-l="ar" lang="ar" dir="rtl">رقم واتساب</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 10 1234 5678" required></label>
-<div><b data-l="en">Payment method</b><b data-l="ar" lang="ar" dir="rtl">طريقة الدفع</b>
+<div class="bx-lbl"><b data-l="en">Payment method</b><b data-l="ar" lang="ar" dir="rtl">طريقة الدفع</b>
 <div class="bx-pay"><label><input type="radio" name="method" value="InstaPay" required> InstaPay</label><label><input type="radio" name="method" value="Mobile wallet"> <span data-l="en">Mobile wallet</span><span data-l="ar" lang="ar" dir="rtl">محفظة موبايل</span></label><label><input type="radio" name="method" value="USDT"> USDT</label><label><input type="radio" name="method" value="Binance Pay"> Binance Pay</label></div></div>
 <div class="coupon-actions"><button class="btn" type="submit"><span data-l="en">Send order</span><span data-l="ar" lang="ar" dir="rtl">ابعت الطلب</span></button></div>
 <div class="coupon-status" id="buy-status" role="status" hidden></div>
