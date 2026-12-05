@@ -395,3 +395,5 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* nav: never clip links at desktop-site widths on phones */
 .mast-links{justify-content:safe center}
 @media (min-width:821px) and (max-width:1180px){ .mast-links{gap:8px;padding:0 6px} .mast-links a{font-size:.72rem;letter-spacing:.05em} .mast-brand span{display:none} .mast .btn{font-size:.78rem;padding:0 12px} }
+/* nav: fit the About link on 360px phones without wrapping */
+@media (max-width:470px){ .mast-links{gap:1px} .mast-links a{font-size:clamp(0.48rem,2.28vw,0.66rem);letter-spacing:0.01em} .mast-links .star{width:clamp(0.4rem,2.2vw,0.62rem);height:clamp(0.4rem,2.2vw,0.62rem)} }
