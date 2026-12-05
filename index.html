@@ -29,7 +29,7 @@
 <link rel="icon" href="logo.png">
 <link rel="preload" href="assets/fonts/league-gothic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/alfa-slab-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=1796321900">
+<link rel="stylesheet" href="styles.css?v=1796322000">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Person",
@@ -186,15 +186,6 @@
 </div>
 </div>
 </section>
-<section class="sheet sec featured" aria-labelledby="feat-h">
-<h2 id="feat-h" class="sec-h">Selected work <span lang="ar" dir="rtl">أعمال مختارة</span></h2>
-<div class="feat-row">
-<a class="feat" href="#act-02"><img src="thumbs/02.jpg" alt="" width="58" height="72" loading="lazy"><span class="feat-t">Mars</span><span class="feat-d">Chocolate Egypt · English ad</span></a>
-<a class="feat" href="#act-10"><img src="thumbs/10.jpg" alt="" width="58" height="72" loading="lazy"><span class="feat-t">Fawry</span><span class="feat-d">MSME finance · Arabic ad</span></a>
-<a class="feat" href="#act-09"><img src="thumbs/09.jpg" alt="" width="58" height="72" loading="lazy"><span class="feat-t">Bosta</span><span class="feat-d">Egyptian Arabic ad</span></a>
-</div>
-</section>
-
 
 <section class="sheet sec" id="clients" aria-labelledby="clients-h">
 <h2 class="sec-head blue ornate" id="clients-h">Also appearing for</h2>
@@ -739,14 +730,6 @@
     b.textContent='Show all '+items.length+' · اعرض الكل ('+items.length+')';
     b.addEventListener('click',function(){rest.forEach(function(x){x.classList.remove('is-hidden')});b.remove()});
     ul.parentNode.insertBefore(b, ul.nextSibling);
-  });
-  document.querySelectorAll('.feat').forEach(function(a){
-    a.addEventListener('click',function(){
-      var li=document.getElementById(a.getAttribute('href').slice(1));
-      if(!li) return;
-      var g=li.closest('.bill-group'); var btn=g?g.querySelector('.show-all'):null;
-      if(btn) btn.click();
-    });
   });
 })();
 </script>
