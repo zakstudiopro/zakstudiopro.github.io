@@ -27,7 +27,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 108px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--stock);
@@ -202,7 +202,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .acts-note { margin-top: 12px; font-size: 1rem; text-align: center; }
 
 /* ---------- the bill ---------- */
-.bill-tools { position: sticky; top: 64px; z-index: 30; background: var(--stock); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 0; border-bottom: 2px solid var(--ink); margin-top: clamp(14px, 2vw, 24px); }
+.bill-tools { position: sticky; top: 100px; z-index: 30; background: var(--stock); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 0; border-bottom: 2px solid var(--ink); margin-top: clamp(14px, 2vw, 24px); }
 .bill-tools .seg button { min-height: 44px; }
 .bill-count { margin-left: auto; font-family: var(--slab); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .bill-group { margin-top: clamp(28px, 4vw, 54px); }
@@ -382,7 +382,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .plate { position: relative; }
 .demo-load { position: absolute; inset: 6px; display: grid; place-items: center; background: rgba(0,0,0,0.35); pointer-events: none; z-index: 7; }
 .demo-load[hidden] { display: none; }
-.mast-brand img { width: 89px; height: 46px; object-fit: contain; }
+.mast-brand img { width: 92px; height: 92px; object-fit: contain; }
 .foot img { width: 115px; height: 64px; object-fit: contain; }
 /* nav: the full menu from 768px up. Real gaps, and it wraps instead of colliding */
 @media (min-width:768px){
@@ -402,7 +402,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (min-width:768px) and (max-width:959px){
   .mast-in{ flex-wrap:wrap; justify-content:space-between }
   .mast-links{ order:3; flex:0 0 100%; border-top:2px solid var(--ink); padding:0; justify-content:center }
-  html{ scroll-padding-top:112px }
+  html{ scroll-padding-top:150px }
 }
 /* nav: never clip links at desktop-site widths on phones */
 .mast-links{justify-content:safe center}
@@ -413,7 +413,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mast-mini,.foot-more{display:none}
 @media (max-width:767px){
   .mast-in{flex-wrap:wrap;justify-content:space-between}
-  html{scroll-padding-top:116px}
+  html{scroll-padding-top:154px}
   .mast-links{display:none}
   .mast-mini{display:flex;flex:0 0 100%;order:3;justify-content:space-between;gap:2px;border-top:2px solid var(--ink);padding:0;margin:0}
   .mast-mini a{display:flex;align-items:center;justify-content:center;min-height:44px;flex:1 1 0;font-family:var(--slab);font-size:0.75rem;letter-spacing:0.02em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -430,3 +430,7 @@ html[data-lang="ar"] [data-l="ar"]{display:revert}
 .show-all{margin:12px 0 0;min-height:44px;font-family:var(--slab);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;background:var(--stock-deep);border:2px solid var(--ink);padding:0 14px;cursor:pointer;color:var(--ink)}
 .show-all:hover{background:var(--stock);box-shadow:3px 3px 0 var(--ink)}
 .act.is-hidden{display:none!important}
+
+/* bigger header logo: the sticky filter bar sits under the taller header */
+@media (max-width:959px){ .bill-tools{ top:142px } }
+@media (max-width:767px){ .bill-tools{ top:146px } }
