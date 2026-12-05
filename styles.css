@@ -317,11 +317,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 860px) {
-  .mast-in { flex-wrap: wrap; justify-content: space-between; }
-  .mast-links { order: 3; flex: 0 0 100%; justify-content: space-between; border-top: 2px solid var(--ink); padding: 0; gap: 8px; }
   .mast-links a { min-height: 40px; font-size:0.75rem; letter-spacing: 0.08em; }
   .mast-brand { border-right: 0; }
-  html { scroll-padding-top: 116px; }
   .mast-brand span { display: none; }
   .headliner { grid-template-columns: 1fr; }
   .headliner-media { order: -1; }
@@ -396,19 +393,19 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .mast-links a{ white-space:nowrap }
   .mast-links .star{ flex:none }
 }
-/* nav: between 861 and 1023px the menu gets its own full-width row so it stays on one line */
-@media (min-width:861px) and (max-width:1023px){
-  .mast-in{ flex-wrap:wrap; justify-content:space-between }
-  .mast-links{ order:3; flex:0 0 100%; border-top:2px solid var(--ink); padding:0; justify-content:center }
-  html{ scroll-padding-top:112px }
-}
 /* nav: narrower screens keep the full menu on one row where it fits */
-@media (min-width:768px) and (max-width:1180px){
+@media (min-width:768px) and (max-width:1439px){
   .mast-links{ gap:4px 6px; padding:0 4px }
   .mast-links a{ font-size:0.75rem; letter-spacing:0.04em }
   .mast-links .star{ width:0.6rem; height:0.6rem }
   .mast-brand span{ display:none }
   .mast .btn{ font-size:.78rem; padding:0 12px }
+}
+/* nav: 768-959px the full menu does not fit beside the logo and button, so it takes its own row */
+@media (min-width:768px) and (max-width:959px){
+  .mast-in{ flex-wrap:wrap; justify-content:space-between }
+  .mast-links{ order:3; flex:0 0 100%; border-top:2px solid var(--ink); padding:0; justify-content:center }
+  html{ scroll-padding-top:112px }
 }
 /* nav: never clip links at desktop-site widths on phones */
 .mast-links{justify-content:safe center}
@@ -418,6 +415,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* phones and small tablets up to 767px: a short four-link menu, the rest of the nav lives in the footer */
 .mast-mini,.foot-more{display:none}
 @media (max-width:767px){
+  .mast-in{flex-wrap:wrap;justify-content:space-between}
+  html{scroll-padding-top:116px}
   .mast-links{display:none}
   .mast-mini{display:flex;flex:0 0 100%;order:3;justify-content:space-between;gap:2px;border-top:2px solid var(--ink);padding:0;margin:0}
   .mast-mini a{display:flex;align-items:center;justify-content:center;min-height:44px;flex:1 1 0;font-family:var(--slab);font-size:0.75rem;letter-spacing:0.02em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
