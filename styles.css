@@ -398,8 +398,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 /* nav: narrower screens keep the full menu on one row where it fits */
 @media (min-width:768px) and (max-width:1180px){
-  .mast-links{ gap:4px 12px; padding:0 6px }
-  .mast-links a{ font-size:0.76rem; letter-spacing:0.04em }
+  .mast-links{ gap:4px 6px; padding:0 4px }
+  .mast-links a{ font-size:0.75rem; letter-spacing:0.04em }
+  .mast-links .star{ width:0.6rem; height:0.6rem }
   .mast-brand span{ display:none }
   .mast .btn{ font-size:.78rem; padding:0 12px }
 }
