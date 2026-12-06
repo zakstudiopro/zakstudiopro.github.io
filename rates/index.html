@@ -173,8 +173,9 @@ html[lang="ar"] .mast-navrow .mast-links a{font-family:var(--ar-text);font-size:
 @media(max-width:767px){
  .mast-navrow{flex:0 0 100%;border-top:2px solid var(--ink);margin:0 calc(-1 * clamp(16px,3vw,44px))}
  .mast-navrow .mast-links{display:none}
- .mast-mini{display:flex;justify-content:space-between;gap:2px;padding:0;border-bottom:2px solid var(--ink)}
- .mast-mini a{display:flex;align-items:center;justify-content:center;min-height:44px;flex:1 1 0;font-family:var(--slab);font-size:.75rem;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
+ .mast-navrow .mast-mini{flex:1 1 100%;width:100%}
+ .mast-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;padding:2px 8px 4px;border-bottom:2px solid var(--ink)}
+ .mast-mini a{display:flex;align-items:center;justify-content:center;min-height:44px;flex:1 1 auto;min-width:max-content;padding:0 10px;font-family:var(--slab);font-size:.75rem;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
  html[lang="ar"] .mast-mini a{font-family:var(--ar-text);letter-spacing:0;text-transform:none;font-size:.9rem}
  .foot-more{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;padding:18px 12px 40px;border-top:2px solid var(--ink)}
  .foot-more a{display:inline-flex;align-items:center;min-height:44px;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);text-decoration:none}
