@@ -437,3 +437,12 @@ html[data-lang="ar"] [data-l="ar"]{display:revert}
 /* bigger header logo: the sticky filter bar sits under the taller header */
 @media (max-width:959px){ .bill-tools{ top:142px } }
 @media (max-width:767px){ .bill-tools{ top:146px } }
+
+/* phone only: demo bio in two short columns, English left / Arabic right */
+.bio-mobile { display: none; }
+@media (max-width: 767px) {
+  .headliner-copy .bio-long, .headliner-copy .bio-ar { display: none; }
+  .headliner-copy .bio-mobile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; align-items: start; margin-top: 1em; font-size: 0.95rem; line-height: 1.45; max-width: none; }
+  .bio-mobile .bm-en { max-width: none; }
+  .bio-mobile .bm-ar { font-family: var(--ar-text); font-size: 0.98rem; line-height: 1.7; text-align: right; }
+}
