@@ -282,7 +282,8 @@
     if (f.notes.value.trim()) lines.push('', f.notes.value.trim());
     return lines.join('\n');
   }
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/e2e61dd7e7fc0de8e4ce5c2f4ff02f22';
+  var FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+  var FORM_KEY = '28d88114-f115-4d25-839a-f4a492428b97';
   var sendBtn = $('#book-send'), statusEl = $('#book-status');
   function say(kind, msg) {
     statusEl.hidden = false; statusEl.className = 'coupon-status ' + kind; statusEl.textContent = msg;
@@ -296,11 +297,12 @@
     var f = form.elements, kind = form.querySelector('input[name="kind"]:checked'), lang = form.querySelector('input[name="language"]:checked');
     var len = f.namedItem('length');
     var data = {
+      access_key: FORM_KEY,
+      subject: 'New booking brief from ' + f.name.value.trim() + ' (zakvoice.com)',
+      from_name: 'Zak Voice booking form',
       Name: f.name.value.trim(), Phone: f.phone.value.trim(),
       Language: lang ? lang.value : '', 'Kind of work': kind ? kind.value : '',
-      'Script length': len ? len.value.trim() : '', Deadline: f.deadline.value, Notes: f.notes.value.trim(),
-      _subject: 'New booking brief from ' + f.name.value.trim() + ' (zakvoice.com)',
-      _template: 'table', _captcha: 'false'
+      'Script length': len ? len.value.trim() : '', Deadline: f.deadline.value, Notes: f.notes.value.trim()
     };
     var label = sendBtn.textContent;
     sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
