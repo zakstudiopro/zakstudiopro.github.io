@@ -179,6 +179,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .lede em { font-style: normal; color: var(--red); }
 .bio { margin-top: 1em; font-size: 1.2rem; max-width: 38ch; }
 .bio-ar { margin-top: 0.8em; font-size: 1.05rem; line-height: 1.9; max-width: 38ch; }
+/* headliner demo: Arabic state swaps the heading and the copy to Arabic */
+#headliner .demo-ar{display:none}
+#headliner .sec-head .demo-ar{font-family:var(--ar-display);text-transform:none;letter-spacing:0;line-height:1.25}
+#headliner .lede .demo-ar{font-family:var(--ar-display);line-height:1.35}
+#headliner.is-ar .demo-en{display:none}
+#headliner.is-ar .demo-ar{display:revert}
+#headliner.is-ar .headliner-copy{text-align:right}
 .plate { border: 4px solid var(--ink); background: var(--ink); padding: 6px; }
 .plate video { width: 100%; aspect-ratio: 16 / 9; background: var(--ink); }
 .plate-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 12px; }

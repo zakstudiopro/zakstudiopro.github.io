@@ -45,6 +45,8 @@
   };
   function setDemo(l) {
     var cut = demoCuts[l];
+    var hl = document.getElementById('headliner');
+    if (hl) hl.classList.toggle('is-ar', l === 'ar');
     if (!cut) return;
     $$('[data-demo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.demo === l)); });
     if (demo.getAttribute('src') === cut.src) return;
