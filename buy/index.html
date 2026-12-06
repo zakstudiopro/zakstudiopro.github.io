@@ -196,19 +196,23 @@ if(!s){s=((navigator.language||navigator.userLanguage||'en').toLowerCase().index
   /* Ordering is OFF until the fake-order test passes. Flip to true only on Khaled's go-ahead. */
   var ORDERING_ENABLED=true;
   var ENDPOINT='https://formsubmit.co/ajax/e2e61dd7e7fc0de8e4ce5c2f4ff02f22';
-  var f=document.getElementById('buy-form'),st=document.getElementById('buy-status');
+  var f=document.getElementById('buy-form'),st=document.getElementById('buy-status'),sendBtn=f.querySelector('button[type=submit]');
   function say(en,ar){st.hidden=false;st.innerHTML='<span data-l="en">'+en+'</span><span data-l="ar" lang="ar" dir="rtl">'+ar+'</span>'}
   f.addEventListener('submit',function(e){
     e.preventDefault();
+    if(sendBtn.disabled)return;
     if(!ORDERING_ENABLED){say('Ordering opens soon.','الطلب هيفتح قريب.');return}
     var d={price_shown:'EGP '+document.getElementById('egp-en').textContent+' or USD 23.50 (50% launch discount off USD 47, ends 31 Dec 2026 Cairo time)',_subject:'Zak VO Chain order',order_no:'ZVC-'+Date.now().toString(36).toUpperCase()};
     new FormData(f).forEach(function(v,k){d[k]=v});
     if(!d.email||!d.phone||!d.method){say('Please fill every field.','من فضلك املا كل الخانات.');return}
     if(d.email.trim().toLowerCase()!==(d.email2||'').trim().toLowerCase()){say('The two emails do not match.','الإيميلين مش متطابقين.');return}
     delete d.email2;d.email=d.email.trim();
+    sendBtn.disabled=true;
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
-     .then(function(r){if(!r.ok)throw 0;say('Order '+d.order_no+' received for '+d.email+'. We will message you with payment details.','وصلنا الطلب '+d.order_no+' على '+d.email+'. هنكلمك ببيانات الدفع.');f.reset()})
-     .catch(function(){say('Could not send. Please message us on WhatsApp.','مقدرناش نبعت. كلمنا على واتساب.')});
+     .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
+     .then(function(res){if(!(res.ok&&String(res.j.success)==='true'))throw 0;say('Order '+d.order_no+' received for '+d.email+'. We will message you with payment details.','وصلنا الطلب '+d.order_no+' على '+d.email+'. هنكلمك ببيانات الدفع.');f.reset()})
+     .catch(function(){say('Could not send. Please message us on WhatsApp.','مقدرناش نبعت. كلمنا على واتساب.')})
+     .then(function(){sendBtn.disabled=false});
   });
 })();
 </script>

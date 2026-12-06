@@ -273,7 +273,6 @@
     if (!ok) { first.focus(); return null; }
     var kind = form.querySelector('input[name="kind"]:checked');
     var lines = ['Hi Zak, I would like to book a session.', '', 'Name: ' + name];
-    if (f.company.value.trim()) lines.push('Company: ' + f.company.value.trim());
     lines.push('Phone: ' + f.phone.value.trim());
     lines.push('Language: ' + lang.value);
     if (kind) lines.push('Type: ' + kind.value);
@@ -297,7 +296,7 @@
     var f = form.elements, kind = form.querySelector('input[name="kind"]:checked'), lang = form.querySelector('input[name="language"]:checked');
     var len = f.namedItem('length');
     var data = {
-      Name: f.name.value.trim(), Company: f.company.value.trim(), Phone: f.phone.value.trim(),
+      Name: f.name.value.trim(), Phone: f.phone.value.trim(),
       Language: lang ? lang.value : '', 'Kind of work': kind ? kind.value : '',
       'Script length': len ? len.value.trim() : '', Deadline: f.deadline.value, Notes: f.notes.value.trim(),
       _subject: 'New booking brief from ' + f.name.value.trim() + ' (zakvoice.com)',
