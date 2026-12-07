@@ -47,6 +47,9 @@
 .g-sub{max-width:46em;margin:14px 0 0;font-size:1.25rem}
 .g-by{margin:10px 0 0;font-family:var(--slab);letter-spacing:.06em}
 .g-desc{max-width:46em;margin:14px 0 0}
+.clip-lead{margin-top:clamp(18px,3vw,30px)}
+.clip{border:4px solid var(--ink);background:#000;position:relative;z-index:6}
+.clip video{display:block;width:100%;height:auto}
 .g-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .g-box{margin-top:clamp(22px,4vw,44px);padding:clamp(18px,3vw,34px);border:4px solid var(--ink);background:var(--stock-deep);position:relative;z-index:6}
 .g-box h2{font-family:var(--gothic);text-transform:uppercase;font-size:clamp(2rem,5vw,3.2rem);line-height:1;margin:0 0 10px;color:var(--blue)}
@@ -121,6 +124,15 @@ p,li{line-height:1.75}
     <a class="btn" href="../#book">ابعت البريف</a>
     <a class="btn line" href="../#bill">اسمع الأعمال</a>
     <a class="btn line" href="../rates/">كارت الأسعار</a>
+  </div>
+
+  <p class="g-sub clip-lead">دقيقة من الإعلانات بالعامية المصرية، من شغل زاك ستوديو.</p>
+  <div class="clip">
+    <video id="ar-demo" controls preload="metadata" playsinline poster="../demo-video-ar-poster.jpg" aria-label="ديمو التعليق الصوتي بالعربي — زاك ستوديو">
+      <source src="../demo-video-ar.mp4" type="video/mp4">
+      <track kind="captions" src="../demo/arabic-commercials/ar.vtt" srclang="ar" label="العربية" default>
+      المتصفح بتاعك مش قادر يشغّل الفيديو. <a href="../demo-video-ar.mp4">نزّل ملف MP4</a>.
+    </video>
   </div>
 
   <div class="g-box">
