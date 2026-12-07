@@ -168,7 +168,7 @@ html.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease
 html.js .reveal.in{opacity:1;transform:none}
 .card,.tbl-wrap,.acc,.est-panel,.dlbtn,.mast-brand img{position:relative;z-index:6}
 @media(max-width:860px){.est{grid-template-columns:1fr}.cards3,.grid4{grid-template-columns:1fr}.page{padding:20px 16px}.nav{top:64px}.nav a.nl{font-size:0.75rem;padding:8px 7px}.mast-brand span{display:none}}
-@media(max-width:640px){table{min-width:0;font-size:.8rem}th{padding:10px 6px;font-size:.64rem;letter-spacing:.04em}td{padding:10px 6px}td.pname{min-width:0}td.pname .ptag{font-size:.64rem;letter-spacing:.04em}td.pprice{white-space:nowrap;font-size:.82rem}td.pdur{font-size:.78rem}}@media(max-width:520px){.lang-switch button,.lang-switch a{padding:8px 9px;font-size:0.75rem}.hero h1{font-size:23vw}}
+@media(max-width:640px){.tbl-wrap{overflow-x:visible}table{display:block;width:100%;min-width:0;font-size:.86rem}thead{display:none}tbody{display:block}tbody tr{display:block;padding:12px 0 14px;border-bottom:1.5px solid rgba(20,20,20,.35)}tbody tr:first-child{padding-top:0}tbody tr:last-child{border-bottom:0}tbody tr:hover{background:transparent}td{display:block;padding:0;border-bottom:0;min-width:0}td+td{margin-top:7px}td::before{content:attr(data-label);display:block;font-family:var(--slab);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(20,20,20,.55);margin-bottom:2px}td.pname{font-weight:700;font-size:1.02rem}td.pname::before{display:none}td.pname .ptag{font-size:.64rem;margin-top:3px}td.pprice{white-space:normal;font-size:1.08rem}td.pdur{font-size:.88rem}html[lang="ar"] td::before{font-family:var(--ar-display);letter-spacing:0;font-size:.8rem;text-transform:none}}@media(max-width:520px){.lang-switch button,.lang-switch a{padding:8px 9px;font-size:0.75rem}.hero h1{font-size:23vw}}
 @media(prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none;transition:none}}
 [hidden]{display:none!important}
 html[lang="ar"] .eyebrow,html[lang="ar"] .hero .meta,html[lang="ar"] .nav a.nl,html[lang="ar"] .cur-toggle button,html[lang="ar"] th,html[lang="ar"] td.pname .ptag,html[lang="ar"] .est-field>label,html[lang="ar"] .est-out-title,html[lang="ar"] .est-total,html[lang="ar"] .notice .ntitle,html[lang="ar"] .footer .fport,html[lang="ar"] .footer .fsite,html[lang="ar"] td.pprice,html[lang="ar"] .addon .aprice,html[lang="ar"] .sec-num{font-family:var(--ar-text);font-weight:700;text-transform:none}
@@ -370,70 +370,70 @@ html[lang="ar"] .mast-navrow .mast-links a{font-family:var(--ar-text);font-size:
         <thead><tr><th>Project Type</th><th>Modifier</th><th class="cur-head">Rate / Min</th><th>Typical Duration</th></tr></thead>
         <tbody>
     <tr>
-      <td class="pname">TV / Radio Commercial<span class="ptag">Most common</span></td>
-      <td>Starter</td>
-      <td class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
-      <td class="pdur">15–60 sec</td>
+      <td data-label="Project Type" class="pname">TV / Radio Commercial<span class="ptag">Most common</span></td>
+      <td data-label="Modifier">Starter</td>
+      <td data-label="Rate / Min" class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
+      <td data-label="Typical Duration" class="pdur">15–60 sec</td>
     </tr>
     <tr>
-      <td class="pname">Corporate Explainer / Brand Film</td>
-      <td>Starter</td>
-      <td class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
-      <td class="pdur">1–5 min</td>
+      <td data-label="Project Type" class="pname">Corporate Explainer / Brand Film</td>
+      <td data-label="Modifier">Starter</td>
+      <td data-label="Rate / Min" class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
+      <td data-label="Typical Duration" class="pdur">1–5 min</td>
     </tr>
     <tr>
-      <td class="pname">E-Learning / Training Module</td>
-      <td>Starter (bulk)</td>
-      <td class="pprice cur" data-usd="$120 – $130" data-egp="6,500 – 7,000">$120 – $130</td>
-      <td class="pdur">5–60 min; volume pricing on request</td>
+      <td data-label="Project Type" class="pname">E-Learning / Training Module</td>
+      <td data-label="Modifier">Starter (bulk)</td>
+      <td data-label="Rate / Min" class="pprice cur" data-usd="$120 – $130" data-egp="6,500 – 7,000">$120 – $130</td>
+      <td data-label="Typical Duration" class="pdur">5–60 min; volume pricing on request</td>
     </tr>
     <tr>
-      <td class="pname">Documentary / Long-Form Narration</td>
-      <td>Starter</td>
-      <td class="pprice cur" data-usd="$120 – $135" data-egp="6,500 – 7,500">$120 – $135</td>
-      <td class="pdur">10 min+</td>
+      <td data-label="Project Type" class="pname">Documentary / Long-Form Narration</td>
+      <td data-label="Modifier">Starter</td>
+      <td data-label="Rate / Min" class="pprice cur" data-usd="$120 – $135" data-egp="6,500 – 7,500">$120 – $135</td>
+      <td data-label="Typical Duration" class="pdur">10 min+</td>
     </tr>
     <tr>
-      <td class="pname">Audiobook<span class="ptag">Project quote</span></td>
-      <td>Starter (bulk)</td>
-      <td class="pprice cur" data-usd="$120 – $130" data-egp="6,500 – 7,000">$120 – $130</td>
-      <td class="pdur">1 hr+; custom quote for full projects</td>
+      <td data-label="Project Type" class="pname">Audiobook<span class="ptag">Project quote</span></td>
+      <td data-label="Modifier">Starter (bulk)</td>
+      <td data-label="Rate / Min" class="pprice cur" data-usd="$120 – $130" data-egp="6,500 – 7,000">$120 – $130</td>
+      <td data-label="Typical Duration" class="pdur">1 hr+; custom quote for full projects</td>
     </tr>
     <tr>
-      <td class="pname">IVR / Phone System Prompts</td>
-      <td>Per prompt</td>
-      <td class="pprice cur" data-usd="$36 – $58 /prompt" data-egp="2,000 – 3,000 /prompt">$36 – $58 /prompt</td>
-      <td class="pdur">Short phrases, menus; min. 5 prompts</td>
+      <td data-label="Project Type" class="pname">IVR / Phone System Prompts</td>
+      <td data-label="Modifier">Per prompt</td>
+      <td data-label="Rate / Min" class="pprice cur" data-usd="$36 – $58 /prompt" data-egp="2,000 – 3,000 /prompt">$36 – $58 /prompt</td>
+      <td data-label="Typical Duration" class="pdur">Short phrases, menus; min. 5 prompts</td>
     </tr>
     <tr>
-      <td class="pname">IVR / Phone System Prompts<span class="ptag">Bulk</span></td>
-      <td>Per line, 50+ lines</td>
-      <td class="pprice cur" data-usd="$18 /line" data-egp="1,000 /line">$18 /line</td>
-      <td class="pdur">Volume rate, e.g. 53 lines = 53,000 L.E.</td>
+      <td data-label="Project Type" class="pname">IVR / Phone System Prompts<span class="ptag">Bulk</span></td>
+      <td data-label="Modifier">Per line, 50+ lines</td>
+      <td data-label="Rate / Min" class="pprice cur" data-usd="$18 /line" data-egp="1,000 /line">$18 /line</td>
+      <td data-label="Typical Duration" class="pdur">Volume rate, e.g. 53 lines = 53,000 L.E.</td>
     </tr>
     <tr>
-      <td class="pname">Social Media / Digital Ad</td>
-      <td>Starter</td>
-      <td class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
-      <td class="pdur">Under 60 sec</td>
+      <td data-label="Project Type" class="pname">Social Media / Digital Ad</td>
+      <td data-label="Modifier">Starter</td>
+      <td data-label="Rate / Min" class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
+      <td data-label="Typical Duration" class="pdur">Under 60 sec</td>
     </tr>
     <tr>
-      <td class="pname">Video Game / Animation Character</td>
-      <td>+20%</td>
-      <td class="pprice cur" data-usd="$144 – $168" data-egp="8,000 – 9,000">$144 – $168</td>
-      <td class="pdur">Per session / per character</td>
+      <td data-label="Project Type" class="pname">Video Game / Animation Character</td>
+      <td data-label="Modifier">+20%</td>
+      <td data-label="Rate / Min" class="pprice cur" data-usd="$144 – $168" data-egp="8,000 – 9,000">$144 – $168</td>
+      <td data-label="Typical Duration" class="pdur">Per session / per character</td>
     </tr>
     <tr>
-      <td class="pname">Promo / Trailer<span class="ptag">High-intensity</span></td>
-      <td>+25%</td>
-      <td class="pprice cur" data-usd="$150 – $175" data-egp="8,000 – 9,500">$150 – $175</td>
-      <td class="pdur">Typically under 2 min</td>
+      <td data-label="Project Type" class="pname">Promo / Trailer<span class="ptag">High-intensity</span></td>
+      <td data-label="Modifier">+25%</td>
+      <td data-label="Rate / Min" class="pprice cur" data-usd="$150 – $175" data-egp="8,000 – 9,500">$150 – $175</td>
+      <td data-label="Typical Duration" class="pdur">Typically under 2 min</td>
     </tr>
     <tr>
-      <td class="pname">Podcast Intro / Outro</td>
-      <td>Flat rate</td>
-      <td class="pprice cur" data-usd="$120 flat" data-egp="6,500 flat">$120 flat</td>
-      <td class="pdur">Under 30 sec, per episode or series</td>
+      <td data-label="Project Type" class="pname">Podcast Intro / Outro</td>
+      <td data-label="Modifier">Flat rate</td>
+      <td data-label="Rate / Min" class="pprice cur" data-usd="$120 flat" data-egp="6,500 flat">$120 flat</td>
+      <td data-label="Typical Duration" class="pdur">Under 30 sec, per episode or series</td>
     </tr>
         </tbody>
       </table>
@@ -448,49 +448,49 @@ html[lang="ar"] .mast-navrow .mast-links a{font-family:var(--ar-text);font-size:
         <thead><tr><th>License Tier</th><th>Territory</th><th>Duration</th><th>Add-On to Base</th><th>Broadcast</th><th>Digital</th><th>Unlimited Edits</th></tr></thead>
         <tbody>
     <tr>
-      <td class="pname">Basic Digital</td>
-      <td>1 Country</td>
-      <td>1 Year</td>
-      <td class="pprice">Included</td>
-      <td><span class="no">✕</span></td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="no">✕</span></td>
+      <td data-label="License Tier" class="pname">Basic Digital</td>
+      <td data-label="Territory">1 Country</td>
+      <td data-label="Duration">1 Year</td>
+      <td data-label="Add-On to Base" class="pprice">Included</td>
+      <td data-label="Broadcast"><span class="no">✕</span></td>
+      <td data-label="Digital"><span class="yes">✓</span></td>
+      <td data-label="Unlimited Edits"><span class="no">✕</span></td>
     </tr>
     <tr>
-      <td class="pname">Regional Broadcast</td>
-      <td>1 Region (e.g. MENA)</td>
-      <td>1 Year</td>
-      <td class="pprice">+25%</td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="no">✕</span></td>
+      <td data-label="License Tier" class="pname">Regional Broadcast</td>
+      <td data-label="Territory">1 Region (e.g. MENA)</td>
+      <td data-label="Duration">1 Year</td>
+      <td data-label="Add-On to Base" class="pprice">+25%</td>
+      <td data-label="Broadcast"><span class="yes">✓</span></td>
+      <td data-label="Digital"><span class="yes">✓</span></td>
+      <td data-label="Unlimited Edits"><span class="no">✕</span></td>
     </tr>
     <tr>
-      <td class="pname">Global Standard</td>
-      <td>Worldwide</td>
-      <td>1 Year</td>
-      <td class="pprice">+50%</td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="no">✕</span></td>
+      <td data-label="License Tier" class="pname">Global Standard</td>
+      <td data-label="Territory">Worldwide</td>
+      <td data-label="Duration">1 Year</td>
+      <td data-label="Add-On to Base" class="pprice">+50%</td>
+      <td data-label="Broadcast"><span class="yes">✓</span></td>
+      <td data-label="Digital"><span class="yes">✓</span></td>
+      <td data-label="Unlimited Edits"><span class="no">✕</span></td>
     </tr>
     <tr>
-      <td class="pname">Global Perpetual</td>
-      <td>Worldwide</td>
-      <td>Unlimited</td>
-      <td class="pprice">+100%</td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="yes">✓</span></td>
+      <td data-label="License Tier" class="pname">Global Perpetual</td>
+      <td data-label="Territory">Worldwide</td>
+      <td data-label="Duration">Unlimited</td>
+      <td data-label="Add-On to Base" class="pprice">+100%</td>
+      <td data-label="Broadcast"><span class="yes">✓</span></td>
+      <td data-label="Digital"><span class="yes">✓</span></td>
+      <td data-label="Unlimited Edits"><span class="yes">✓</span></td>
     </tr>
     <tr>
-      <td class="pname">In-Perpetuity Buyout</td>
-      <td>Worldwide</td>
-      <td>Unlimited</td>
-      <td class="pprice">+150%</td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="yes">✓</span></td>
+      <td data-label="License Tier" class="pname">In-Perpetuity Buyout</td>
+      <td data-label="Territory">Worldwide</td>
+      <td data-label="Duration">Unlimited</td>
+      <td data-label="Add-On to Base" class="pprice">+150%</td>
+      <td data-label="Broadcast"><span class="yes">✓</span></td>
+      <td data-label="Digital"><span class="yes">✓</span></td>
+      <td data-label="Unlimited Edits"><span class="yes">✓</span></td>
     </tr>
         </tbody>
       </table>
@@ -717,70 +717,70 @@ html[lang="ar"] .mast-navrow .mast-links a{font-family:var(--ar-text);font-size:
         <thead><tr><th>نوع المشروع</th><th>المعامل</th><th class="cur-head">السعر / دقيقة</th><th>المدة المعتادة</th></tr></thead>
         <tbody>
     <tr>
-      <td class="pname">إعلان تلفزيوني / إذاعي<span class="ptag">الأكثر شيوعًا</span></td>
-      <td>أساسي</td>
-      <td class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
-      <td class="pdur">15–60 ثانية</td>
+      <td data-label="نوع المشروع" class="pname">إعلان تلفزيوني / إذاعي<span class="ptag">الأكثر شيوعًا</span></td>
+      <td data-label="المعامل">أساسي</td>
+      <td data-label="السعر / دقيقة" class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
+      <td data-label="المدة المعتادة" class="pdur">15–60 ثانية</td>
     </tr>
     <tr>
-      <td class="pname">فيديو تعريفي / فيلم علامة تجارية</td>
-      <td>أساسي</td>
-      <td class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
-      <td class="pdur">1–5 دقائق</td>
+      <td data-label="نوع المشروع" class="pname">فيديو تعريفي / فيلم علامة تجارية</td>
+      <td data-label="المعامل">أساسي</td>
+      <td data-label="السعر / دقيقة" class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
+      <td data-label="المدة المعتادة" class="pdur">1–5 دقائق</td>
     </tr>
     <tr>
-      <td class="pname">تعليم إلكتروني / وحدة تدريبية</td>
-      <td>أساسي (كميات)</td>
-      <td class="pprice cur" data-usd="$120 – $130" data-egp="6,500 – 7,000">$120 – $130</td>
-      <td class="pdur">5–60 دقيقة؛ أسعار خاصة للكميات عند الطلب</td>
+      <td data-label="نوع المشروع" class="pname">تعليم إلكتروني / وحدة تدريبية</td>
+      <td data-label="المعامل">أساسي (كميات)</td>
+      <td data-label="السعر / دقيقة" class="pprice cur" data-usd="$120 – $130" data-egp="6,500 – 7,000">$120 – $130</td>
+      <td data-label="المدة المعتادة" class="pdur">5–60 دقيقة؛ أسعار خاصة للكميات عند الطلب</td>
     </tr>
     <tr>
-      <td class="pname">وثائقي / سرد طويل</td>
-      <td>أساسي</td>
-      <td class="pprice cur" data-usd="$120 – $135" data-egp="6,500 – 7,500">$120 – $135</td>
-      <td class="pdur">+10 دقائق</td>
+      <td data-label="نوع المشروع" class="pname">وثائقي / سرد طويل</td>
+      <td data-label="المعامل">أساسي</td>
+      <td data-label="السعر / دقيقة" class="pprice cur" data-usd="$120 – $135" data-egp="6,500 – 7,500">$120 – $135</td>
+      <td data-label="المدة المعتادة" class="pdur">+10 دقائق</td>
     </tr>
     <tr>
-      <td class="pname">كتاب صوتي<span class="ptag">تسعير بالمشروع</span></td>
-      <td>أساسي (كميات)</td>
-      <td class="pprice cur" data-usd="$120 – $130" data-egp="6,500 – 7,000">$120 – $130</td>
-      <td class="pdur">+1 ساعة؛ تسعير خاص للمشاريع الكاملة</td>
+      <td data-label="نوع المشروع" class="pname">كتاب صوتي<span class="ptag">تسعير بالمشروع</span></td>
+      <td data-label="المعامل">أساسي (كميات)</td>
+      <td data-label="السعر / دقيقة" class="pprice cur" data-usd="$120 – $130" data-egp="6,500 – 7,000">$120 – $130</td>
+      <td data-label="المدة المعتادة" class="pdur">+1 ساعة؛ تسعير خاص للمشاريع الكاملة</td>
     </tr>
     <tr>
-      <td class="pname">رد آلي IVR / رسائل هاتفية</td>
-      <td>بالرسالة</td>
-      <td class="pprice cur" data-usd="$36 – $58 /رسالة" data-egp="2,000 – 3,000 /رسالة">$36 – $58 /رسالة</td>
-      <td class="pdur">عبارات قصيرة وقوائم؛ بحد أدنى 5 رسائل</td>
+      <td data-label="نوع المشروع" class="pname">رد آلي IVR / رسائل هاتفية</td>
+      <td data-label="المعامل">بالرسالة</td>
+      <td data-label="السعر / دقيقة" class="pprice cur" data-usd="$36 – $58 /رسالة" data-egp="2,000 – 3,000 /رسالة">$36 – $58 /رسالة</td>
+      <td data-label="المدة المعتادة" class="pdur">عبارات قصيرة وقوائم؛ بحد أدنى 5 رسائل</td>
     </tr>
     <tr>
-      <td class="pname">رد آلي IVR / رسائل هاتفية<span class="ptag">كمية</span></td>
-      <td>بالسطر، 50 سطر فأكثر</td>
-      <td class="pprice cur" data-usd="$18 /سطر" data-egp="1,000 /سطر">$18 /سطر</td>
-      <td class="pdur">سعر الكميات، مثال: 53 سطر = 53,000 ج.م</td>
+      <td data-label="نوع المشروع" class="pname">رد آلي IVR / رسائل هاتفية<span class="ptag">كمية</span></td>
+      <td data-label="المعامل">بالسطر، 50 سطر فأكثر</td>
+      <td data-label="السعر / دقيقة" class="pprice cur" data-usd="$18 /سطر" data-egp="1,000 /سطر">$18 /سطر</td>
+      <td data-label="المدة المعتادة" class="pdur">سعر الكميات، مثال: 53 سطر = 53,000 ج.م</td>
     </tr>
     <tr>
-      <td class="pname">سوشيال ميديا / إعلان رقمي</td>
-      <td>أساسي</td>
-      <td class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
-      <td class="pdur">أقل من 60 ثانية</td>
+      <td data-label="نوع المشروع" class="pname">سوشيال ميديا / إعلان رقمي</td>
+      <td data-label="المعامل">أساسي</td>
+      <td data-label="السعر / دقيقة" class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
+      <td data-label="المدة المعتادة" class="pdur">أقل من 60 ثانية</td>
     </tr>
     <tr>
-      <td class="pname">شخصية ألعاب فيديو / أنيميشن</td>
-      <td>+20%</td>
-      <td class="pprice cur" data-usd="$144 – $168" data-egp="8,000 – 9,000">$144 – $168</td>
-      <td class="pdur">بالجلسة / بالشخصية</td>
+      <td data-label="نوع المشروع" class="pname">شخصية ألعاب فيديو / أنيميشن</td>
+      <td data-label="المعامل">+20%</td>
+      <td data-label="السعر / دقيقة" class="pprice cur" data-usd="$144 – $168" data-egp="8,000 – 9,000">$144 – $168</td>
+      <td data-label="المدة المعتادة" class="pdur">بالجلسة / بالشخصية</td>
     </tr>
     <tr>
-      <td class="pname">برومو / إعلان تشويقي<span class="ptag">كثافة عالية</span></td>
-      <td>+25%</td>
-      <td class="pprice cur" data-usd="$150 – $175" data-egp="8,000 – 9,500">$150 – $175</td>
-      <td class="pdur">عادة أقل من دقيقتين</td>
+      <td data-label="نوع المشروع" class="pname">برومو / إعلان تشويقي<span class="ptag">كثافة عالية</span></td>
+      <td data-label="المعامل">+25%</td>
+      <td data-label="السعر / دقيقة" class="pprice cur" data-usd="$150 – $175" data-egp="8,000 – 9,500">$150 – $175</td>
+      <td data-label="المدة المعتادة" class="pdur">عادة أقل من دقيقتين</td>
     </tr>
     <tr>
-      <td class="pname">مقدمة / خاتمة بودكاست</td>
-      <td>سعر ثابت</td>
-      <td class="pprice cur" data-usd="$120 flat" data-egp="6,500 flat">$120 flat</td>
-      <td class="pdur">أقل من 30 ثانية، لكل حلقة أو سلسلة</td>
+      <td data-label="نوع المشروع" class="pname">مقدمة / خاتمة بودكاست</td>
+      <td data-label="المعامل">سعر ثابت</td>
+      <td data-label="السعر / دقيقة" class="pprice cur" data-usd="$120 flat" data-egp="6,500 flat">$120 flat</td>
+      <td data-label="المدة المعتادة" class="pdur">أقل من 30 ثانية، لكل حلقة أو سلسلة</td>
     </tr>
         </tbody>
       </table>
@@ -795,49 +795,49 @@ html[lang="ar"] .mast-navrow .mast-links a{font-family:var(--ar-text);font-size:
         <thead><tr><th>فئة الترخيص</th><th>المنطقة</th><th>المدة</th><th>إضافة على السعر الأساسي</th><th>إذاعي</th><th>رقمي</th><th>تعديلات غير محدودة</th></tr></thead>
         <tbody>
     <tr>
-      <td class="pname">رقمي أساسي</td>
-      <td>دولة واحدة</td>
-      <td>سنة واحدة</td>
-      <td class="pprice">مشمول</td>
-      <td><span class="no">✕</span></td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="no">✕</span></td>
+      <td data-label="فئة الترخيص" class="pname">رقمي أساسي</td>
+      <td data-label="المنطقة">دولة واحدة</td>
+      <td data-label="المدة">سنة واحدة</td>
+      <td data-label="إضافة على السعر الأساسي" class="pprice">مشمول</td>
+      <td data-label="إذاعي"><span class="no">✕</span></td>
+      <td data-label="رقمي"><span class="yes">✓</span></td>
+      <td data-label="تعديلات غير محدودة"><span class="no">✕</span></td>
     </tr>
     <tr>
-      <td class="pname">إذاعي إقليمي</td>
-      <td>إقليم واحد (مثل الشرق الأوسط وشمال أفريقيا)</td>
-      <td>سنة واحدة</td>
-      <td class="pprice">+25%</td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="no">✕</span></td>
+      <td data-label="فئة الترخيص" class="pname">إذاعي إقليمي</td>
+      <td data-label="المنطقة">إقليم واحد (مثل الشرق الأوسط وشمال أفريقيا)</td>
+      <td data-label="المدة">سنة واحدة</td>
+      <td data-label="إضافة على السعر الأساسي" class="pprice">+25%</td>
+      <td data-label="إذاعي"><span class="yes">✓</span></td>
+      <td data-label="رقمي"><span class="yes">✓</span></td>
+      <td data-label="تعديلات غير محدودة"><span class="no">✕</span></td>
     </tr>
     <tr>
-      <td class="pname">عالمي قياسي</td>
-      <td>عالمي</td>
-      <td>سنة واحدة</td>
-      <td class="pprice">+50%</td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="no">✕</span></td>
+      <td data-label="فئة الترخيص" class="pname">عالمي قياسي</td>
+      <td data-label="المنطقة">عالمي</td>
+      <td data-label="المدة">سنة واحدة</td>
+      <td data-label="إضافة على السعر الأساسي" class="pprice">+50%</td>
+      <td data-label="إذاعي"><span class="yes">✓</span></td>
+      <td data-label="رقمي"><span class="yes">✓</span></td>
+      <td data-label="تعديلات غير محدودة"><span class="no">✕</span></td>
     </tr>
     <tr>
-      <td class="pname">عالمي دائم</td>
-      <td>عالمي</td>
-      <td>غير محدودة</td>
-      <td class="pprice">+100%</td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="yes">✓</span></td>
+      <td data-label="فئة الترخيص" class="pname">عالمي دائم</td>
+      <td data-label="المنطقة">عالمي</td>
+      <td data-label="المدة">غير محدودة</td>
+      <td data-label="إضافة على السعر الأساسي" class="pprice">+100%</td>
+      <td data-label="إذاعي"><span class="yes">✓</span></td>
+      <td data-label="رقمي"><span class="yes">✓</span></td>
+      <td data-label="تعديلات غير محدودة"><span class="yes">✓</span></td>
     </tr>
     <tr>
-      <td class="pname">شراء كامل دائم</td>
-      <td>عالمي</td>
-      <td>غير محدودة</td>
-      <td class="pprice">+150%</td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="yes">✓</span></td>
-      <td><span class="yes">✓</span></td>
+      <td data-label="فئة الترخيص" class="pname">شراء كامل دائم</td>
+      <td data-label="المنطقة">عالمي</td>
+      <td data-label="المدة">غير محدودة</td>
+      <td data-label="إضافة على السعر الأساسي" class="pprice">+150%</td>
+      <td data-label="إذاعي"><span class="yes">✓</span></td>
+      <td data-label="رقمي"><span class="yes">✓</span></td>
+      <td data-label="تعديلات غير محدودة"><span class="yes">✓</span></td>
     </tr>
         </tbody>
       </table>
