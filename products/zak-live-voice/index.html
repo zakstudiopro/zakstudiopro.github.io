@@ -222,13 +222,19 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
     "description": "Renews yearly on this site.",
     "shippingDetails": {
       "@type": "OfferShippingDetails",
-      "doesNotShip": true
+      "doesNotShip": true,
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "EG"
+      }
     },
     "hasMerchantReturnPolicy": {
       "@type": "MerchantReturnPolicy",
       "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-      "merchantReturnLink": "https://zakvoice.com/terms/"
-    }
+      "merchantReturnLink": "https://zakvoice.com/terms/",
+      "applicableCountry": "EG"
+    },
+    "validFrom": "2026-12-10"
   },
   "author": {
     "@type": "Person",
