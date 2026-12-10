@@ -94,7 +94,8 @@ html[data-lang="en"] .pr-badge[data-l="en"],html[data-lang="ar"] .pr-badge[data-
 .ap-ver{margin:4px 0 0;font-family:var(--slab);font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase}
 .ap-desc{margin:0;line-height:1.45}
 .ap-facts{margin:0}
-.ap-shot{width:100%;max-height:260px;object-fit:cover;object-position:top;border:3px solid var(--ink);background:#111}
+.ap-shot{width:100%;height:clamp(190px,30vw,300px);object-fit:cover;object-position:center;border:3px solid var(--ink);background:#111}
+@media (max-width:700px){.ap-shot{height:auto}}
 .ap-beta{margin:0;font-size:.88rem;opacity:.85;line-height:1.45}
 .ap-card .btn{align-self:flex-start;margin-top:auto}
 .ap-card [data-l="ar"].ap-desc,.ap-card .ap-beta[data-l="ar"]{font-family:var(--ar-text);font-weight:400;font-size:1.02rem;line-height:1.9}
@@ -222,7 +223,7 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
     "en",
     "ar"
   ],
-  "softwareVersion": "1.0",
+  "softwareVersion": "1.2",
   "image": "https://zakvoice.com/products/apps/zak-tashkeel.png",
   "screenshot": "https://zakvoice.com/products/apps/zak-tashkeel-shot.jpg"
 }</script>
@@ -273,12 +274,13 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
 <div class="seg" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true">English</button><button type="button" data-set="ar" aria-pressed="false" lang="ar">عربي</button></div>
 </div>
 <article class="ap-card">
-<div class="ap-head"><img class="ap-icon" src="../apps/zak-tashkeel.png" alt="Zak Tashkeel app icon, a gold Arabic letter shin with a diacritic mark" data-alt-ar="أيقونة تطبيق Zak Tashkeel: حرف الشين العربي بالذهبي مع علامة تشكيل" width="72" height="72" loading="lazy"><div><h1 class="ap-name">Zak Tashkeel</h1><p class="ap-ver"><span data-l="en">v1.0 · 25 KB</span><span data-l="ar" lang="ar" dir="rtl">الإصدار <bdi dir="ltr">1.0</bdi> · <bdi dir="ltr">25 KB</bdi></span></p></div></div>
-<p class="ap-desc" data-l="en">Adds only the safe Arabic diacritics (fixed words, sun and moon letters, prefixes) and highlights the rest. Not full tashkeel.</p><p class="ap-desc" data-l="ar" lang="ar" dir="rtl">يضيف التشكيل الآمن فقط (الكلمات الثابتة وحروف الشمس والقمر والسوابق) ويظلّل الباقي. ليس تشكيلًا كاملًا.</p>
+<div class="ap-head"><img class="ap-icon" src="../apps/zak-tashkeel.png" alt="Zak Tashkeel app icon, a gold Arabic letter shin with a diacritic mark" data-alt-ar="أيقونة تطبيق Zak Tashkeel: حرف الشين العربي بالذهبي مع علامة تشكيل" width="72" height="72" loading="lazy"><div><h1 class="ap-name">Zak Tashkeel</h1><p class="ap-ver"><span data-l="en">v1.2 · 137 KB</span><span data-l="ar" lang="ar" dir="rtl">الإصدار <bdi dir="ltr">1.2</bdi> · <bdi dir="ltr">137 KB</bdi></span></p></div></div>
+<p class="ap-desc" data-l="en">Marks every word offline, using Arabic grammar and morphology: the word pattern and its affixes, then the case ending that fits the word in the sentence. Tap any word to see the rule behind its marks.</p><p class="ap-desc" data-l="ar" lang="ar" dir="rtl">يشكّل كل كلمة بدون إنترنت بقواعد النحو والصرف: الوزن والزوائد ثم الإعراب بحسب موقع الكلمة. اضغط أي كلمة لتعرف القاعدة التي شكّلتها.</p>
 <ul class="pr-facts ap-facts"><li data-l="en">Free</li><li data-l="en">Offline</li><li data-l="en">No ads</li><li data-l="en">Android 6/7+</li><li data-l="ar" lang="ar" dir="rtl">مجاني</li><li data-l="ar" lang="ar" dir="rtl">بدون إنترنت</li><li data-l="ar" lang="ar" dir="rtl">بدون إعلانات</li><li data-l="ar" lang="ar" dir="rtl">أندرويد <bdi dir="ltr">6/7+</bdi></li></ul>
-<img class="ap-shot" src="../apps/zak-tashkeel-shot.jpg" alt="Zak Tashkeel screen with an Arabic sentence, diacritics added and uncertain words highlighted, and Add tashkeel, Remove all, Copy and Share buttons" data-alt-ar="شاشة تطبيق Zak Tashkeel: جملة عربية بعد إضافة التشكيل مع تمييز الكلمات غير المؤكدة، وأزرار إضافة التشكيل وإزالته والنسخ والمشاركة" loading="lazy">
+<picture data-l="en"><source media="(max-width:700px)" srcset="../apps/zak-tashkeel-hero-en-m.png"><img class="ap-shot" src="../apps/zak-tashkeel-hero-en.png" alt="Zak Tashkeel card: an Arabic sentence in plain type, then the line Marks every word, not only the ones it is sure of." width="1600" height="600" loading="lazy"></picture><picture data-l="ar"><source media="(max-width:700px)" srcset="../apps/zak-tashkeel-hero-ar-m.png"><img class="ap-shot" lang="ar" dir="rtl" src="../apps/zak-tashkeel-hero-ar.png" alt="كارت Zak Tashkeel: جملة عربية بدون تشكيل، وتحتها: بيشكّل كل كلمة، مش بس اللي هو متأكد منها." width="1600" height="600" loading="lazy"></picture>
 <p class="ap-beta" data-l="en">Beta. Built for Android, not yet tested on every phone. Install via "allow installs from this source".</p><p class="ap-beta" data-l="ar" lang="ar" dir="rtl">تجريبي (<bdi dir="ltr">Beta</bdi>). مبني لأندرويد ولم يُختبر على كل الهواتف بعد. للتثبيت فعّل خيار «السماح بالتثبيت من هذا المصدر».</p>
-<a class="btn" href="https://github.com/zakstudiopro/zakstudiopro.github.io/releases/download/apps-beta-1/ZakTashkeel.apk" rel="noopener"><span data-l="en">Download APK</span><span data-l="ar" lang="ar" dir="rtl">تحميل <bdi dir="ltr">APK</bdi></span></a>
+<p class="ap-beta" data-l="en">If you are still on v1.0, uninstall it first: v1.0 was signed with a different key, so this one will not install over it. On 1.1 or later it installs over the top as usual.</p><p class="ap-beta" data-l="ar" lang="ar" dir="rtl">لو لسه على الإصدار 1.0، امسحه الأول: الإصدار 1.0 اتوقّع بمفتاح مختلف، فده مش هيتسطّب فوقه. لو على 1.1 أو أحدث، بيتسطّب فوقه عادي.</p>
+<a class="btn" href="../apps/files/ZakTashkeel-1.2.apk" download rel="noopener"><span data-l="en">Download APK</span><span data-l="ar" lang="ar" dir="rtl">تحميل <bdi dir="ltr">APK</bdi></span></a>
 </article>
 <nav class="foot-more pc-more" aria-label="All products"><a href="../">Products</a><a href="../zak-vo-chain/">Zak VO Chain</a><a href="../zak-text-to-mins/">Zak text to mins</a><a href="../zak-teleprompter/">Zak Teleprompter</a><a href="../zak-take-log/">Zak Take Log</a><a href="../zak-wav-export-meter/">Zak Wav Export Meter</a><a href="../warm-up/">Warm Up</a></nav>
 </section>
