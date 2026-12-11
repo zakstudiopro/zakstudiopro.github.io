@@ -5,7 +5,7 @@
   --fs-28: 28px;   /* h2 */
   --fs-44: 44px;   /* h1 */
 }
-#clients-h.sec-head.ornate{font-size:clamp(20px, 3.4vw, 44px);justify-content:center;text-align:center}
+#clients-h.sec-head.ornate{font-size:20px;justify-content:center;text-align:center}
 /* Zak Studio — letterpress gig bill */
 
 @font-face { font-family: "League Gothic"; font-weight: 400; font-display: swap; src: url("assets/fonts/league-gothic-400-latin.woff2") format("woff2"); }
@@ -127,9 +127,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-family: var(--slab); color: var(--blue); font-size: 6.6vw; line-height: 1;
   border-top: 8px solid var(--ink); border-bottom: 8px solid var(--ink); padding: 0.16em 0 0.2em; margin-top: 6px;
 }
-.band-ar { font-family: var(--ar-display); font-size:clamp(20px, 3vw, 44px); line-height: 1.2; text-align: center; padding: 0.1em 0 0.15em; border-bottom: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; gap: 0.5em; }
+.band-ar { font-family: var(--ar-display); font-size:20px; line-height: 1.2; text-align: center; padding: 0.1em 0 0.15em; border-bottom: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; gap: 0.5em; }
 .band-ar .star { color: var(--red); width: 0.5em; height: 0.5em; }
-.band-tonight { font-family: var(--gothic); font-size: clamp(2rem, 5.4vw, 5.6rem); line-height: 0.95; text-transform: uppercase; text-align: center; padding: 0.12em 0 0.08em; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 0.35em; }
+.band-tonight { font-family: var(--gothic); font-size:28px; line-height: 0.95; text-transform: uppercase; text-align: center; padding: 0.12em 0 0.08em; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 0.35em; }
 .band-tonight::before, .band-tonight::after, .sec-head::after {
   content: ""; flex: 1; align-self: center; height: 0.34em; min-width: 0.4em;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cpath fill='%231f3f8a' d='M20 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L20 17.4l-6.5 4.1 1.9-7.4L7.5 9.2l7.6-.5z'/%3E%3C/svg%3E") 0 50% / auto 100% space;
@@ -139,7 +139,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .band-act { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; background: var(--ink); color: var(--stock); padding: 10px; gap: 0; }
 .band-act a {
   display: flex; align-items: center; justify-content: center; gap: 0.3em; min-height: 56px;
-  font-family: var(--gothic); font-size: clamp(2.4rem, 6.4vw, 6.2rem); line-height: 0.9; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+  font-family: var(--gothic); font-size:44px; line-height: 0.9; text-transform: uppercase; text-decoration: none; white-space: nowrap;
   padding: 0.14em 0.3em 0.1em; color: var(--stock);
   transition: transform 140ms var(--ease-out);
 }
@@ -152,7 +152,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .band-act a:hover { text-shadow: 0.03em 0.025em 0 var(--red); }
   .band-act .go-book:hover { text-shadow: 0.03em 0.025em 0 var(--ink); }
 }
-.band-acts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 22px; padding: 10px 0 9px; border-bottom: var(--rule) solid var(--ink); font-family: var(--slab); font-size:clamp(14px, 1.5vw, 20px); letter-spacing: 0.16em; text-transform: uppercase; }
+.band-acts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 22px; padding: 10px 0 9px; border-bottom: var(--rule) solid var(--ink); font-family: var(--slab); font-size:14px; letter-spacing: 0.16em; text-transform: uppercase; }
 .band-acts span { display: inline-flex; align-items: center; gap: 22px; }
 .band-acts .star { color: var(--red); width: 0.7em; height: 0.7em; }
 
@@ -173,16 +173,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- section heads ---------- */
 .sec { padding-top: clamp(56px, 8vw, 110px); }
-.sec-head { font-family: var(--gothic); text-transform: uppercase; line-height: 0.9; font-size: clamp(3.2rem, 11vw, 10rem); display: flex; align-items: center; gap: 0.18em; }
+.sec-head { font-family: var(--gothic); text-transform: uppercase; line-height: 0.9; font-size:44px; display: flex; align-items: center; gap: 0.18em; }
 .sec-head::after { height: 0.2em; }
 .sec-head.red { color: var(--red); }
 .sec-head.blue { color: var(--blue); }
-.sec-head.ornate { font-family: var(--ornate); letter-spacing: 0.03em; font-size: clamp(2.1rem, 6.6vw, 6rem); line-height: 1.02; }
+.sec-head.ornate { font-family: var(--ornate); letter-spacing: 0.03em; font-size:28px; line-height: 1.02; }
 
 /* ---------- headliner (demo) ---------- */
 .headliner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3vw, 44px); align-items: start; margin-top: clamp(18px, 2.4vw, 32px); border-top: var(--rule) solid var(--ink); padding-top: clamp(18px, 2.4vw, 32px); }
 .headliner-copy p { max-width: 34ch; }
-.lede { font-family: var(--slab); font-size:clamp(20px, 2.6vw, 44px); line-height: 1.12; color: var(--ink); text-wrap: balance; }
+.lede { font-family: var(--slab); font-size:20px; line-height: 1.12; color: var(--ink); text-wrap: balance; }
 .lede em { font-style: normal; color: var(--red); }
 .bio { margin-top: 1em; font-size:var(--fs-20); max-width: 38ch; }
 .bio-ar { margin-top: 0.8em; font-size:var(--fs-16); line-height: 1.9; max-width: 38ch; }
@@ -202,10 +202,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- supporting acts (clients) ---------- */
 .acts { margin-top: clamp(18px, 2.4vw, 32px); border-top: var(--rule) solid var(--ink); border-bottom: var(--rule) solid var(--ink); list-style: none; margin-left: 0; margin-right: 0; padding: 0.35em 0 0.45em; line-height: 1.04; text-transform: uppercase; text-align: center; text-wrap: balance; }
 .acts li { display: inline; white-space: nowrap; margin: 0 0.24em; }
-.acts .a1 { font-family: var(--gothic); font-size: clamp(2.6rem, 7.4vw, 6.6rem); }
-.acts .a2 { font-family: var(--slab); font-size:clamp(20px, 4vw, 44px); color: var(--blue); }
-.acts .a3 { font-family: var(--gothic); font-size: clamp(2rem, 5.4vw, 4.8rem); color: var(--red); }
-.acts .a4 { font-family: var(--slab); font-size:clamp(20px, 2.9vw, 44px); }
+.acts .a1 { font-family: var(--gothic); font-size:44px; }
+.acts .a2 { font-family: var(--slab); font-size:20px; color: var(--blue); }
+.acts .a3 { font-family: var(--gothic); font-size:28px; color: var(--red); }
+.acts .a4 { font-family: var(--slab); font-size:20px; }
 .acts-note { margin-top: 12px; font-size:var(--fs-16); text-align: center; }
 
 /* ---------- the bill ---------- */
@@ -214,9 +214,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .bill-count { margin-left: auto; font-family: var(--slab); font-size:var(--fs-14); letter-spacing: 0.12em; text-transform: uppercase; }
 .bill-group { margin-top: clamp(28px, 4vw, 54px); }
 .group-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--blue); color: var(--stock); padding: 10px clamp(12px, 2vw, 22px); }
-.group-head h3 { font-family: var(--slab); font-weight: 400; font-size:clamp(20px, 2.6vw, 28px); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
+.group-head h3 { font-family: var(--slab); font-weight: 400; font-size:20px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
 .group-cta { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px clamp(12px, 2vw, 22px) 0; }
-.group-head span[lang="ar"] { font-family: var(--ar-display); font-size:clamp(20px, 2.8vw, 28px); line-height: 1.3; }
+.group-head span[lang="ar"] { font-family: var(--ar-display); font-size:20px; line-height: 1.3; }
 .bill-list { list-style: none; margin: 0; padding: 0; }
 .act { border-bottom: 2px solid var(--ink); }
 .act-row {
@@ -230,9 +230,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .act-thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; }
 .act-thumb svg { width: 60%; fill: var(--ink); }
 .act-main { min-width: 0; }
-.act-en { display: block; font-family: var(--gothic); text-transform: uppercase; font-size:clamp(28px, 3.7vw, 44px); line-height: 0.95; overflow-wrap: anywhere; }
+.act-en { display: block; font-family: var(--gothic); text-transform: uppercase; font-size:28px; line-height: 0.95; overflow-wrap: anywhere; }
 .act-desc { display: block; margin-top: 4px; font-weight: 700; font-size:var(--fs-14); letter-spacing: 0.1em; text-transform: uppercase; }
-.act-ar { font-family: var(--ar-display); font-size:clamp(20px, 2.1vw, 28px); line-height: 1.35; text-align: right; }
+.act-ar { font-family: var(--ar-display); font-size:20px; line-height: 1.35; text-align: right; }
 .act-when { font-family: var(--ar-text); font-size:var(--fs-14); font-weight: 600; text-align: right; white-space: nowrap; line-height: 1.6; }
 .act-when b { display: block; font-family: var(--text); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .act-go { width: 52px; height: 52px; border: 3px solid currentColor; border-radius: 50%; display: grid; place-items: center; transition: transform 140ms var(--ease-out); }
@@ -287,9 +287,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .book .fit { font-family: var(--gothic); font-size: 19vw; }
 .book-sub .star { flex: none; }
 .book-sub span { text-wrap: balance; }
-.book-sub { font-family: var(--slab); font-size:clamp(16px, 2.2vw, 28px); text-align: center; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 0.7em; flex-wrap: nowrap; }
+.book-sub { font-family: var(--slab); font-size:16px; text-align: center; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 0.7em; flex-wrap: nowrap; }
 .coupon { margin: clamp(22px, 3vw, 40px) auto 0; max-width: 980px; background: var(--stock); color: var(--ink); border: 3px dashed var(--ink); padding: clamp(18px, 3vw, 38px); }
-.coupon h3 { font-family: var(--slab); font-weight: 400; font-size:clamp(20px, 2.4vw, 28px); text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.1; }
+.coupon h3 { font-family: var(--slab); font-weight: 400; font-size:20px; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.1; }
 .coupon > p { margin-top: 6px; max-width: 60ch; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; margin-top: 22px; }
 .field { display: grid; gap: 6px; align-content: start; }
@@ -532,3 +532,21 @@ input:not([type="radio"]):not([type="checkbox"]), select, textarea { min-height:
 }
 /* the bottom book bar only reserves space when it is on */
 @media (max-width: 820px) { body { padding-bottom: 0; } body.sb-shown { padding-bottom: 60px; } }
+
+@media (min-width: 861px) {
+#clients-h.sec-head.ornate{font-size:44px}
+.band-ar{font-size:44px}
+.band-tonight{font-size:44px}
+.band-acts{font-size:20px}
+.sec-head.ornate{font-size:44px}
+.lede{font-size:44px}
+.acts .a2{font-size:44px}
+.acts .a3{font-size:44px}
+.acts .a4{font-size:44px}
+.group-head h3{font-size:28px}
+.group-head span[lang="ar"]{font-size:28px}
+.act-en{font-size:44px}
+.act-ar{font-size:28px}
+.book-sub{font-size:28px}
+.coupon h3{font-size:28px}
+}
