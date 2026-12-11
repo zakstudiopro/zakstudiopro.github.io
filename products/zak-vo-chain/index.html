@@ -169,6 +169,18 @@ html[data-lang="ar"] .bc-badge{font-family:var(--ar-text);font-weight:700;letter
 }
 html[data-lang="ar"] .mast-links a,html[data-lang="ar"] .mast .btn,html[data-lang="ar"] .foot-links .btn{font-family:var(--ar-text);font-weight:600;letter-spacing:normal;text-transform:none;font-size:max(12px,.8rem)}
 html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
+
+/* P1-1: sticky product bar + the sales sheet inside a closed details */
+.pbar{position:sticky;top:0;z-index:41;height:64px;background:#E9E1CF;border-bottom:2px solid #141414;display:flex;align-items:center;gap:14px;padding:0 clamp(12px,3vw,24px)}
+.pbar-name{font-family:var(--slab);font-size:18px;letter-spacing:.02em}
+.pbar-price{font-size:18px;font-weight:700}
+.pbar-price s{opacity:.55;font-weight:400;margin-inline-end:.25em}
+.pbar-buy{margin-inline-start:auto;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;background:#B3261E;color:#E9E1CF;border:2px solid #141414;border-radius:3px;font-family:var(--slab);font-size:16px;text-decoration:none}
+.pbar-buy:hover{background:#8F1D18}
+.sh-details{margin:26px 0 0}
+.sh-details>summary{cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 12px;border:2px solid #141414;border-radius:3px;background:var(--stock);font-family:var(--slab);font-size:16px;letter-spacing:.04em}
+.sh-details[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.sh-details .sh-figs{display:grid;gap:18px;padding-top:18px}
 </style>
 
 <style>
@@ -295,6 +307,11 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
 <a class="btn" href="../../#book"><span data-l="en">Book a session</span><span data-l="ar" lang="ar" dir="rtl">احجز جلسة</span></a>
 </div>
 </header>
+<div class="pbar" role="region" aria-label="Zak VO Chain">
+<span class="pbar-name">Zak VO Chain</span>
+<span class="pbar-price"><s>$47</s> $23.50</span>
+<a class="pbar-buy" href="/buy/">اشتري</a>
+</div>
 
 <main id="products"><section class="sheet" aria-labelledby="pc-h">
 <div class="pr-top">
@@ -320,10 +337,10 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
 <summary class="btn line bc-sum"><span data-l="en">Buy · <s><bdi dir="ltr">$47</bdi></s> <bdi dir="ltr">$23.50</bdi></span><span data-l="ar" lang="ar" dir="rtl">شراء · <s><bdi dir="ltr">$47</bdi></s> <bdi dir="ltr">1,270</bdi> جنيه</span><svg class="bc-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.6 4.4 9l1.7-1.7 5.9 5.9 5.9-5.9L19.6 9z"/></svg></summary>
 <div class="bc-panel">
 <p class="bc-title"><span data-l="en">Choose where to buy</span><span data-l="ar" lang="ar" dir="rtl">اختار طريقة الشراء</span></p>
-<a class="bc-opt" href="/buy/"><span class="bc-k"><span data-l="en">Buy direct</span><span data-l="ar" lang="ar" dir="rtl">شراء مباشر</span></span><span class="bc-go" aria-hidden="true">→</span><span class="bc-s bc-deal"><span data-l="en">50% launch discount until 31 ديسمبر 2026: <s><bdi dir="ltr">$47</bdi></s> now about <bdi dir="ltr">EGP 1,270</bdi> (<bdi dir="ltr">$23.50</bdi>)</span><span data-l="ar" lang="ar" dir="rtl">خصم إطلاق <bdi dir="ltr">50%</bdi> لحد 31 ديسمبر 2026: <s><bdi dir="ltr">$47</bdi></s> دلوقتي حوالي <bdi dir="ltr">1,270</bdi> جنيه (<bdi dir="ltr">$23.50</bdi>)</span></span>
+<a class="bc-opt" href="/buy/" aria-label="اشتري من الموقع — شراء مباشر"><span class="bc-k"><span data-l="en">Buy direct</span><span data-l="ar" lang="ar" dir="rtl">شراء مباشر</span></span><span class="bc-go" aria-hidden="true">→</span><span class="bc-s bc-deal"><span data-l="en">50% launch discount until 31 ديسمبر 2026: <s><bdi dir="ltr">$47</bdi></s> now about <bdi dir="ltr">EGP 1,270</bdi> (<bdi dir="ltr">$23.50</bdi>)</span><span data-l="ar" lang="ar" dir="rtl">خصم إطلاق <bdi dir="ltr">50%</bdi> لحد 31 ديسمبر 2026: <s><bdi dir="ltr">$47</bdi></s> دلوقتي حوالي <bdi dir="ltr">1,270</bdi> جنيه (<bdi dir="ltr">$23.50</bdi>)</span></span>
 <span class="bc-s"><span data-l="en">InstaPay, mobile wallet, USDT or Binance Pay.</span><span data-l="ar" lang="ar" dir="rtl">إنستاباي، محفظة موبايل، <bdi dir="ltr">USDT</bdi> أو <bdi dir="ltr">Binance Pay</bdi>.</span></span></a>
 <p class="bc-label"><span data-l="en">Available merchants</span><span data-l="ar" lang="ar" dir="rtl">متاجر متاحة</span></p>
-<a class="bc-opt" href="https://payhip.com/b/uYP37" target="_blank" rel="noopener"><span class="bc-k">Payhip</span><span class="bc-go" aria-hidden="true">↗</span><span class="bc-s"><span data-l="en">$23.50, checkout on Payhip</span><span data-l="ar" lang="ar" dir="rtl"><bdi dir="ltr">$23.50</bdi>، الدفع على <bdi dir="ltr">Payhip</bdi></span></span></a>
+<a class="bc-opt" href="https://payhip.com/b/uYP37" target="_blank" rel="noopener" aria-label="اشتري من Payhip"><span class="bc-k">Payhip</span><span class="bc-go" aria-hidden="true">↗</span><span class="bc-s"><span data-l="en">$23.50, checkout on Payhip</span><span data-l="ar" lang="ar" dir="rtl"><bdi dir="ltr">$23.50</bdi>، الدفع على <bdi dir="ltr">Payhip</bdi></span></span></a>
 </div>
 </details>
 </div>
@@ -343,10 +360,15 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
 <p class="pr-note" data-l="ar" lang="ar" dir="rtl">لو حصلت أي مشكلة، ابعت على zakstudioassistant@gmail.com ومعاها ملف الكراش لوج، وإحنا نكملها من هناك. إذا لم يعمل على جهازك فأخبرنا وسنحاول إصلاحه، وإن لم نستطع يُردّ إليك المبلغ.</p>
 </div>
 <div class="sh-block">
+<details class="sh-details">
+<summary><span data-l="en">ENGLISH — technical overview</span><span data-l="ar" lang="ar" dir="rtl">ENGLISH — نظرة تقنية</span></summary>
+<div class="sh-figs">
 <figure class="sh-fig"><img src="sheet/1-cover-en.png" alt="Zak VO Chain 1.5.0 sales sheet, page 1: English cover" width="1190" height="1684"></figure>
 <figure class="sh-fig"><img src="sheet/2-how-en.png" alt="Zak VO Chain 1.5.0 sales sheet, page 2: how it works, English" width="1190" height="1684" loading="lazy"></figure>
 <figure class="sh-fig"><img src="sheet/3-cover-ar.png" alt="Zak VO Chain 1.5.0 sales sheet, page 3: Arabic cover" width="1190" height="1684" loading="lazy"></figure>
 <figure class="sh-fig"><img src="sheet/4-how-ar.png" alt="Zak VO Chain 1.5.0 sales sheet, page 4: how it works, Arabic" width="1190" height="1684" loading="lazy"></figure>
+</div>
+</details>
 <section class="pr-reel">
 <video class="pr-reel-v" controls preload="none" playsinline poster="media/zvc-vo-chain-before-after-poster.jpg" width="1080" height="1920">
 <source src="media/zvc-vo-chain-before-after-1080x1920.mp4" type="video/mp4">
