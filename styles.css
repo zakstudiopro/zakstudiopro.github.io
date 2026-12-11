@@ -473,3 +473,8 @@ body:has(.pf-box) main p a { text-decoration: underline; text-underline-offset: 
 .band-act a, .band-act a:visited, .band-act .go-book { color: var(--stock); }
 .plate a:not(.btn), .plate .btn.line, .plate .btn.line:visited { color: var(--stock); border-color: var(--stock); }
 .plate .btn:not(.line), .plate .btn:not(.line):visited { color: var(--stock); }
+
+/* R2/R3: text on ink panels reads cream, not blue */
+.band-act.on-ink a, .band-act.on-ink a:visited { color: var(--stock); }
+.app-card a:not(.btn), .app-card a:not(.btn):visited { color: var(--stock); }
+.app-card .btn:not(.line), .app-card .btn:not(.line):visited { color: var(--stock); }
