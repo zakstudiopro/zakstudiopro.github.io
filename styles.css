@@ -519,3 +519,7 @@ body:has(.pf-box) main p a { text-decoration: underline; text-underline-offset: 
 .pbar-buy { margin-inline-start: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; background: #B3261E; color: #E9E1CF; border: 2px solid var(--ink); border-radius: 3px; font-family: var(--slab); font-size:var(--fs-16); text-decoration: none; }
 .pbar-buy:hover { background: #8F1D18; color: #E9E1CF; }
 @media (max-width: 820px) { .pbar { top: 64px; } }
+
+/* touch targets: inline text links inside the product cards */
+.app-card a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+.app-card .shop-line a, .app-card .ap-facts a { min-width: 44px; justify-content: center; }
