@@ -464,3 +464,7 @@ main p a { text-decoration: underline; text-underline-offset: 3px; }
 /* P2-3: one signal per bill row - the thumbnail square goes, the play circle stays */
 .act-thumb { display: none; }
 .act-row { grid-template-columns: minmax(0,1fr) auto; }
+
+/* Audit 4: the client logo strip sits in a full-width clipping box and wraps instead of being cut */
+.acts-wrap { overflow: hidden; width: 100%; }
+.acts-wrap .acts { display: block; }
