@@ -456,10 +456,10 @@ a.btn.line { background: transparent; color: #1F3F8A; border-color: #1F3F8A; }
 a.btn.line:hover { background: #1F3F8A; color: #E9E1CF; }
 main a:not(.btn) { color: #1F3F8A; }
 :focus-visible { outline: 3px solid #1F3F8A; outline-offset: 2px; }
-header.mast a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+@media (max-width: 720px) { header.mast a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; } }
 footer a, .pf-links a, .pf-box a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
-main p { line-height: 1.8; }
-main p a { text-decoration: underline; text-underline-offset: 3px; }
+body:has(.pf-box) main p { line-height: 1.8; }
+body:has(.pf-box) main p a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* P2-3: one signal per bill row - the thumbnail square goes, the play circle stays */
 .act-thumb { display: none; }
@@ -468,3 +468,8 @@ main p a { text-decoration: underline; text-underline-offset: 3px; }
 /* Audit 4: the client logo strip sits in a full-width clipping box and wraps instead of being cut */
 .acts-wrap { overflow: hidden; width: 100%; }
 .acts-wrap .acts { display: block; }
+
+/* R2: links and buttons that sit on the ink panels read cream, not blue */
+.band-act a, .band-act a:visited, .band-act .go-book { color: var(--stock); }
+.plate a:not(.btn), .plate .btn.line, .plate .btn.line:visited { color: var(--stock); border-color: var(--stock); }
+.plate .btn:not(.line), .plate .btn:not(.line):visited { color: var(--stock); }
