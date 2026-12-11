@@ -151,6 +151,26 @@ html[data-lang="ar"] .ap-facts{direction:rtl}
 [data-l="ar"] .pr-intro,[data-l="ar"] .pr-note,[data-l="ar"] .pr-note a{font-family:var(--ar-text);font-weight:500;font-size:1.05rem;line-height:1.9;letter-spacing:normal}
 html[data-lang="ar"] .mast-links a,html[data-lang="ar"] .mast .btn,html[data-lang="ar"] .foot-links .btn{font-family:var(--ar-text);font-weight:600;letter-spacing:normal;text-transform:none;font-size:max(12px,.8rem)}
 html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
+
+/* P0-3: price line, trust badges, three-step strip, form targets */
+.bx-price{align-items:center;gap:4px 14px}
+.bx-price .now{font-size:44px;line-height:1.1;color:var(--red);font-family:var(--slab)}
+.bx-price s{font-size:18px;color:#6B6257}
+.bx-badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.bx-badges li{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:2px solid var(--ink);border-radius:3px;font-family:var(--slab);font-size:14px;background:var(--stock);white-space:nowrap}
+.bx-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none;counter-reset:bx}
+.bx-strip li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;border:2px solid var(--ink);border-radius:3px;padding:10px 12px;background:var(--stock-deep)}
+.bx-strip li::before{counter-increment:bx;content:counter(bx);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--stock);font-family:var(--slab);font-size:14px;display:grid;place-items:center}
+.bx-form label>span{font-size:14px}
+.bx-form input,.bx-form select,.bx-form textarea{height:56px;border:2px solid var(--ink);border-radius:3px;font-size:18px;padding:0 14px;background:#fff}
+.bx-pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.bx-pay label{display:flex;align-items:center;gap:10px;min-height:56px;border:2px solid var(--ink);border-radius:3px;padding:0 12px;background:#fff;font-size:16px}
+.bx-pay label:has(input:checked){border-color:var(--red);background:#F6E7E3}
+.bx-pay input{width:20px;height:20px}
+.bx-err{margin:4px 0 0;font-size:14px;color:var(--red);display:none}
+.bx-err.on{display:block}
+.coupon-actions .btn{height:56px;font-size:18px;font-weight:700}
+@media (max-width:560px){.coupon-actions .btn{width:100%}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zak VO Chain", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "VST3 audio plugin", "operatingSystem": "Windows, macOS", "softwareVersion": "1.5.0", "softwareRequirements": "any DAW and standalone", "author": {"@type": "Person", "name": "Khaled Zaki", "alternateName": ["Zak", "Zak Voice", "خالد زكي"], "url": "https://zakvoice.com/"}, "url": "https://zakvoice.com/buy/", "description": "One VST3 plugin for the whole voice-over chain. List price $47, now $23.50 until 31 December 2026. Free 30-day trial."}</script>
 </head>
@@ -173,22 +193,24 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
 <p class="pr-intro">ترخيص دفعة واحدة لـ <bdi dir="ltr">Zak VO Chain</bdi> الإصدار <bdi dir="ltr">1.5.0</bdi>. الدفع بإنستاباي أو محفظة موبايل أو <bdi dir="ltr">USDT</bdi> أو <bdi dir="ltr">Binance Pay</bdi>. دفعة واحدة، بدون اشتراك.</p>
 </div>
 <div data-l="en"><div class="bx-price"><span><s>$47</s></span><span class="now">$23.50 · EGP <span id="egp-en">1,270</span></span><span>50% launch discount, lifetime licence. Ends 31 Dec 2026 (Cairo time).</span></div></div>
+<ul class="bx-badges" data-l="en"><li>One payment</li><li>Lifetime licence</li><li>Key within one working hour</li><li>7-day refund</li></ul>
 <div data-l="ar" lang="ar" dir="rtl"><div class="bx-price"><span><s><bdi dir="ltr">$47</bdi></s></span><span class="now"><bdi dir="ltr">$23.50</bdi> · <span id="egp-ar">1,270</span> جنيه</span><span>خصم إطلاق 50%، ترخيص مدى الحياة. ينتهي يوم 31 ديسمبر 2026 (بتوقيت القاهرة).</span></div></div>
+<ul class="bx-badges" data-l="ar" lang="ar" dir="rtl"><li>دفعة واحدة</li><li>ترخيص دائم</li><li>التسليم خلال ساعة عمل</li><li>استرداد 7 أيام</li></ul>
 <form class="coupon bx-form" id="buy-form" novalidate>
-<label><span data-l="en">Email (your key is sent here)</span><span data-l="ar" lang="ar" dir="rtl">الإيميل (المفتاح هيتبعت عليه)</span><input name="email" type="email" autocomplete="email" required></label>
-<label><span data-l="en">Confirm email (check it twice: the key only works for this exact address)</span><span data-l="ar" lang="ar" dir="rtl">أكّد الإيميل (راجعه كويس: المفتاح بيشتغل على الإيميل ده بالظبط)</span><input name="email2" type="email" autocomplete="off" required></label>
-<label><span data-l="en">WhatsApp number</span><span data-l="ar" lang="ar" dir="rtl">رقم واتساب</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 10 1234 5678" required></label>
+<label><span data-l="en">Email (your key is sent here)</span><span data-l="ar" lang="ar" dir="rtl">الإيميل (المفتاح هيتبعت عليه)</span><input name="email" type="email" autocomplete="email" required><span class="bx-err" id="err-email"></span></label>
+<label><span data-l="en">Confirm email (check it twice: the key only works for this exact address)</span><span data-l="ar" lang="ar" dir="rtl">أكّد الإيميل (راجعه كويس: المفتاح بيشتغل على الإيميل ده بالظبط)</span><input name="email2" type="email" autocomplete="off" required><span class="bx-err" id="err-email2"></span></label>
+<label><span data-l="en">WhatsApp number</span><span data-l="ar" lang="ar" dir="rtl">رقم واتساب</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 10 1234 5678" required><span class="bx-err" id="err-phone"></span></label>
 <div class="bx-lbl"><b data-l="en">Payment method</b><b data-l="ar" lang="ar" dir="rtl">طريقة الدفع</b>
 <div class="bx-pay"><label><input type="radio" name="method" value="InstaPay" required> InstaPay</label><label><input type="radio" name="method" value="Mobile wallet"> <span data-l="en">Mobile wallet</span><span data-l="ar" lang="ar" dir="rtl">محفظة موبايل</span></label><label><input type="radio" name="method" value="USDT"> USDT</label><label><input type="radio" name="method" value="Binance Pay"> Binance Pay</label></div></div>
 <div class="coupon-actions"><button class="btn" type="submit"><span data-l="en">Send order</span><span data-l="ar" lang="ar" dir="rtl">ابعت الطلب</span></button></div>
 <div class="coupon-status" id="buy-status" role="status" hidden></div>
 </form>
 <div data-l="en">
-<ol class="bx-steps"><li>Send the order form.</li><li>We reply on WhatsApp or email with the payment details for the method you chose.</li><li>Pay and send the transfer reference.</li><li>We check the payment, then email your licence key within an hour during working hours. You install the plugin from the download link we send (the same installer as the free trial) and paste the key in.</li></ol>
+<ol class="bx-strip" data-l="en"><li>Send the order</li><li>Pay the way you choose</li><li>The key arrives by email</li></ol>
 <p class="pr-note">The licence is personal, tied to your email. Entering the key makes one online activation check: if you are offline at that moment the plugin keeps working and finishes activation the next time you are online. After that it works offline, and if it cannot reach the server for a while it shows a small notice and keeps working rather than locking you out. One key works on up to two computers; DEACTIVATE THIS COMPUTER frees a slot, and a slot can also be freed at https://zakvo-licence.zakstudio.workers.dev/reset. If it does not work on your machine, tell us and we will try to fix it; if we cannot, you are refunded. The key is made for the exact email you give: a typo means a key for the wrong address, so check it. Lost key: write to us and we resend it.</p>
 </div>
 <div data-l="ar" lang="ar" dir="rtl">
-<ol class="bx-steps"><li>ابعت فورم الطلب.</li><li>هنرد عليك على واتساب أو الإيميل ببيانات الدفع للطريقة اللي اخترتها.</li><li>ادفع وابعت رقم العملية.</li><li>بعد ما نتأكد من الدفع، هنبعتلك مفتاح الترخيص خلال ساعة في وقت العمل. سطّب البلجن من لينك التحميل اللي هنبعته (نفس تسطيب النسخة التجريبية) والصق المفتاح.</li></ol>
+<ol class="bx-strip" data-l="ar" lang="ar" dir="rtl"><li>ابعت الطلب</li><li>ادفع بالطريقة اللي تختارها</li><li>المفتاح يوصل على إيميلك</li></ol>
 <p class="pr-note">الترخيص شخصي ومرتبط بإيميلك. إدخال المفتاح بيعمل فحص تفعيل واحد أونلاين: لو كنت مش متصل بالإنترنت في اللحظة دي البلجن بيكمل شغل وبيكمّل التفعيل أول ما ترجع تتصل. بعد كده بيشتغل بدون إنترنت، ولو مقدرش يوصل للسيرفر فترة بيظهرلك تنبيه صغير وبيكمل شغل بدل ما يقفل عليك. المفتاح الواحد بيشتغل على جهازين؛ <bdi dir="ltr">DEACTIVATE THIS COMPUTER</bdi> بيفضّي مكان، وتقدر كمان تفضّي مكان من <bdi dir="ltr">https://zakvo-licence.zakstudio.workers.dev/reset</bdi>. إذا لم يعمل على جهازك فأخبرنا وسنحاول إصلاحه، وإن لم نستطع يُردّ إليك المبلغ. المفتاح بيتعمل للإيميل اللي تكتبه بالظبط: غلطة في الكتابة يعني مفتاح لإيميل غلط، فراجعه. لو ضيّعت المفتاح كلمنا ونبعتهولك تاني.</p>
 </div>
 <div data-l="en"><p class="pr-note" data-l="en">Pay in EGP by InstaPay or mobile wallet. Paying in USDT or Binance Pay: <b>$23.50</b>. The EGP amount is the $23.50 price at the day's official Central Bank of Egypt rate. After 31 Dec 2026 the price is $47 (or its EGP equivalent at the day's rate). We confirm the exact amount to you in writing before you pay, and it stays fixed for your order.</p></div>
@@ -222,8 +244,12 @@ if(!s){s=((navigator.language||navigator.userLanguage||'en').toLowerCase().index
     if(!ORDERING_ENABLED){say('Ordering opens soon.','الطلب هيفتح قريب.');return}
     var d={access_key:FORM_KEY,subject:'Zak VO Chain order',from_name:'Zak Voice order form',price_shown:'EGP '+document.getElementById('egp-en').textContent+' or USD 23.50 (50% launch discount off USD 47, ends 31 Dec 2026 Cairo time)',order_no:'ZVC-'+Date.now().toString(36).toUpperCase()};
     new FormData(f).forEach(function(v,k){d[k]=v});
-    if(!d.email||!d.phone||!d.method){say('Please fill every field.','من فضلك املا كل الخانات.');return}
-    if(d.email.trim().toLowerCase()!==(d.email2||'').trim().toLowerCase()){say('The two emails do not match.','الإيميلين مش متطابقين.');return}
+    function mark(id,en,ar){var el=document.getElementById(id);if(!el)return;el.textContent=document.documentElement.getAttribute('data-lang')==='ar'?ar:en;el.classList.add('on')}
+    ['err-email','err-email2','err-phone'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('on')});
+    if(!d.email){mark('err-email','Enter your email.','اكتب إيميلك.');return}
+    if(!d.phone){mark('err-phone','WhatsApp number is missing.','رقم الواتساب ناقص.');return}
+    if(d.email.trim().toLowerCase()!==(d.email2||'').trim().toLowerCase()){mark('err-email2','The two emails do not match.','الإيميلين مش زي بعض.');return}
+    if(!d.method){say('Please fill every field.','من فضلك املا كل الخانات.');return}
     delete d.email2;d.email=d.email.trim();d.replyto=d.email;
     sendBtn.disabled=true;
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
