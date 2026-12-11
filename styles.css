@@ -448,3 +448,15 @@ html[data-lang="ar"] [data-l="ar"]{display:revert}
   .bio-mobile .bm-en { max-width: none; }
   .bio-mobile .bm-ar { font-family: var(--ar-text); font-size: 0.98rem; line-height: 1.7; text-align: right; }
 }
+
+/* P0-2: button text contrast and touch targets (spec 11 Dec 2026) */
+a.btn, a.btn:visited, .btn { color: #E9E1CF; }
+a.btn:hover, a.btn:focus-visible { background: #8F1D18; border-color: #8F1D18; color: #E9E1CF; }
+a.btn.line { background: transparent; color: #1F3F8A; border-color: #1F3F8A; }
+a.btn.line:hover { background: #1F3F8A; color: #E9E1CF; }
+main a:not(.btn) { color: #1F3F8A; }
+:focus-visible { outline: 3px solid #1F3F8A; outline-offset: 2px; }
+header.mast a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+footer a, .pf-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
+main p { line-height: 1.8; }
+main p a { text-decoration: underline; text-underline-offset: 3px; }
