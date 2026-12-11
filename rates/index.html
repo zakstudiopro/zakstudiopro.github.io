@@ -219,6 +219,13 @@ html[lang="ar"] .mast-navrow .mast-links a{font-family:var(--ar-text);font-size:
 button{min-height:44px}
 .foot a,.foot-in a,footer a,.foot-more a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .nav a.nl{min-width:44px;justify-content:center}
+
+/* P1-4 round 3: specificity over this page's own control rules */
+.mast-burger{display:none}
+.cur-toggle button{min-height:44px}
+.footer a,.fsite a,.meta a{display:inline-flex;align-items:center;min-height:44px}
+.mast-mini a{min-width:44px;justify-content:center}
+.mast-navrow .mast-links a{min-height:44px}
 </style>
 <style id="zk-load-css">
 #zk-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--paper,#e8e0d0);transition:opacity .45s ease,visibility .45s}
