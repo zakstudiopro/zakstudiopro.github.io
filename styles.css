@@ -527,7 +527,7 @@ input:not([type="radio"]):not([type="checkbox"]), select, textarea { min-height:
 
 /* the header menu stays on one row: 14px step, no extra width */
 @media (min-width: 861px) {
-  header.mast .mast-links a { font-size: var(--fs-14); min-width: 0; }
+  header.mast .mast-links a { font-size: var(--fs-14); min-width: 44px; padding: 8px 3px; }
   header.mast .mast-links { gap: 4px 12px; }
 }
 /* the bottom book bar only reserves space when it is on */
