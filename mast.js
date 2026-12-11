@@ -2,7 +2,7 @@
 (function () {
   var h = document.querySelector('header.mast');
   if (!h) return;
-  var inner = h.querySelector('.mast-in');
+  var inner = h.querySelector('.mast-in') || h.querySelector('.mast-navrow') || h;
   var mini = h.querySelector('.mast-mini');
   if (inner && mini && !inner.querySelector('.mast-burger')) {
     mini.id = 'mast-menu';
