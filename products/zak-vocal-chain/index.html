@@ -1,7 +1,24 @@
 <!DOCTYPE html>
 
 <html lang="en">
-<head>
+<head><script>(function(){try{
+function sun(lat,lng,d){var rad=Math.PI/180;var N=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);var lngH=lng/15;
+var t=N+((6-lngH)/24);var M=(0.9856*t)-3.289;var L=M+(1.916*Math.sin(M*rad))+(0.02*Math.sin(2*M*rad))+282.634;L=(L+360)%360;
+var RA=Math.atan(0.91764*Math.tan(L*rad))/rad;RA=(RA+360)%360;var Lq=Math.floor(L/90)*90;var RAq=Math.floor(RA/90)*90;RA=(RA+(Lq-RAq))/15;
+var sinDec=0.39782*Math.sin(L*rad);var cosDec=Math.cos(Math.asin(sinDec));var cosH=(Math.cos(90.833*rad)-(sinDec*Math.sin(lat*rad)))/(cosDec*Math.cos(lat*rad));
+if(cosH>1||cosH<-1)return null;var H=Math.acos(cosH)/rad;var T=H+RA-(0.06571*t)-6.622;var UT=(T-lngH+24)%24;return UT;}
+function cairoIsDay(){var now=new Date();var rise=sun(30.0444,31.2357,now),set=sun(30.0444,31.2357,now);if(rise==null||set==null)return true;
+var utc=now.getUTCHours()+now.getUTCMinutes()/60;return utc>=rise&&utc<set;}
+var saved=null;try{saved=localStorage.getItem('zs-theme')}catch(e){}
+var mode=(saved==='dark'||saved==='light'||saved==='auto')?saved:'auto';
+var theme;
+if(mode==='dark'||mode==='light'){theme=mode;}
+else{var mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
+ theme=mq? (mq.matches?'dark':'light') : (cairoIsDay()?'light':'dark');}
+document.documentElement.setAttribute('data-theme',theme);
+document.documentElement.setAttribute('data-theme-mode',mode);
+}catch(e){}})();</script>
+
 <!-- Google tag (gtag.js) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-LZ5T4M88YC"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-LZ5T4M88YC");</script><script defer="" src="/track.js?v=1"></script>
@@ -31,7 +48,7 @@
 <meta content="#e9e1cf" name="theme-color"/>
 <link href="../../logo.png" rel="icon"/>
 <link as="font" crossorigin="" href="../../assets/fonts/league-gothic-400-latin.woff2" rel="preload" type="font/woff2"/>
-<link href="../../styles.css?v=1797000000" rel="stylesheet"/>
+<link href="../../styles.css?v=nm13" rel="stylesheet"/>
 <style>:root{--fs-14:14px;--fs-16:16px;--fs-20:20px;--fs-28:28px;--fs-44:44px}
 /* fonts: styles.css points at assets/fonts relative to the root, so redeclare for this folder */
 @font-face { font-family: "League Gothic"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/league-gothic-400-latin.woff2") format("woff2"); }
@@ -291,6 +308,125 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
 .ap-more{margin:14px 0 0}
 .ap-more>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:3px;background:var(--stock);font-family:var(--slab);font-size:var(--fs-14);letter-spacing:.05em}
 .ap-more[open]>summary{margin-bottom:10px}
+
+/* ---------- night mode: hard-coded day colours get a night twin ---------- */
+html[data-theme="dark"] a:not(.btn), html[data-theme="dark"] .val, html[data-theme="dark"] .tt, html[data-theme="dark"] .dd,
+html[data-theme="dark"] .nl, html[data-theme="dark"] .sec-num, html[data-theme="dark"] .pr-crumb a { color: var(--blue); }
+html[data-theme="dark"] h3, html[data-theme="dark"] .sec-title, html[data-theme="dark"] .ntitle { color: #F08A7E; }
+html[data-theme="dark"] h4, html[data-theme="dark"] .badge.g { color: #8FD3A8; }
+html[data-theme="dark"] .app-card, html[data-theme="dark"] .shop-card, html[data-theme="dark"] .pr-card,
+html[data-theme="dark"] .card, html[data-theme="dark"] .est-panel, html[data-theme="dark"] .acc,
+html[data-theme="dark"] .notice, html[data-theme="dark"] .tbl-wrap, html[data-theme="dark"] .pf-box { background: var(--stock-deep); color: var(--ink); }
+html[data-theme="dark"] .app-name, html[data-theme="dark"] .shop-name, html[data-theme="dark"] .ap-name,
+html[data-theme="dark"] .pr-name, html[data-theme="dark"] .app-meta, html[data-theme="dark"] .app-dev { color: var(--ink); }
+html[data-theme="dark"] .app-beta { background: #7F221C; color: #FDF8EC; }
+html[data-theme="dark"] .app-warn { color: #F08A7E; }
+html[data-theme="dark"] .btn { background: var(--ink); color: #1B1611; border-color: var(--ink); }
+html[data-theme="dark"] .btn.line, html[data-theme="dark"] .btn.on-dark.line { background: transparent; color: var(--ink); border-color: var(--ink); }
+html[data-theme="dark"] .btn.on-dark { background: var(--ink); color: #1B1611; }
+html[data-theme="dark"] .btn.book-fab { background: #B3261E; color: #F6EFE0; border-color: #F0E7D4; }
+html[data-theme="dark"] .pbar { background: var(--stock-deep); border-color: var(--ink); }
+html[data-theme="dark"] .pbar-buy { background: #B3261E; color: #F6EFE0; }
+html[data-theme="dark"] table th { background: var(--stock-deep); color: var(--ink); }
+html[data-theme="dark"] .badge.r { background: #7F221C; color: #FDF8EC; }
+html[data-theme="dark"] .badge.b { background: #24365F; color: #EAF0FF; }
+html[data-theme="dark"] .badge.a { background: #5A3B00; color: #FDF3D8; }
+
+/* ---------- night mode part 2: ink bands, buttons, page literals ---------- */
+html[data-theme="dark"] .on-ink, html[data-theme="dark"] footer.foot, html[data-theme="dark"] .band-act,
+html[data-theme="dark"] .bill-head, html[data-theme="dark"] .mast, html[data-theme="dark"] .mast-navrow{background:#141414;color:#F0E7D4}
+html[data-theme="dark"] .on-ink a:not(.btn), html[data-theme="dark"] .foot a:not(.btn),
+html[data-theme="dark"] .foot-more a, html[data-theme="dark"] .foot-more a span,
+html[data-theme="dark"] .foot-links a, html[data-theme="dark"] .foot-in a:not(.btn){color:#E9E1CF}
+html[data-theme="dark"] .btn, html[data-theme="dark"] .btn span, html[data-theme="dark"] .btn bdi{background:#F0E7D4;color:#141414;border-color:#F0E7D4}
+html[data-theme="dark"] .btn.line, html[data-theme="dark"] .btn.line span{background:transparent;color:#F0E7D4;border-color:#F0E7D4}
+html[data-theme="dark"] .btn.on-dark, html[data-theme="dark"] .btn.on-dark span{background:#F0E7D4;color:#141414;border-color:#F0E7D4}
+html[data-theme="dark"] .btn.on-dark.line, html[data-theme="dark"] .btn.on-dark.line span{background:transparent;color:#F0E7D4;border-color:#F0E7D4}
+html[data-theme="dark"] .app-desc, html[data-theme="dark"] .app-spec, html[data-theme="dark"] .app-spec bdi,
+html[data-theme="dark"] .app-feats li, html[data-theme="dark"] .shop-line, html[data-theme="dark"] .shop-was,
+html[data-theme="dark"] .shop-was bdi, html[data-theme="dark"] .shop-price, html[data-theme="dark"] .shop-price span,
+html[data-theme="dark"] .shop-coach, html[data-theme="dark"] .shop-coach bdi{color:rgba(240,231,212,.85)}
+html[data-theme="dark"] .shop-badge{background:#B3261E}
+html[data-theme="dark"] .shop-badge span{color:#FDF8EC}
+html[data-theme="dark"] .pprice, html[data-theme="dark"] .pprice.cur, html[data-theme="dark"] .aprice,
+html[data-theme="dark"] .aprice.cur, html[data-theme="dark"] .price, html[data-theme="dark"] .price.cur,
+html[data-theme="dark"] .yes, html[data-theme="dark"] .tno, html[data-theme="dark"] .chev, html[data-theme="dark"] .ptag,
+html[data-theme="dark"] .est-total span, html[data-theme="dark"] .hero h1, html[data-theme="dark"] .tbl-note b,
+html[data-theme="dark"] .fsite a, html[data-theme="dark"] ol.num > li, html[data-theme="dark"] li > strong,
+html[data-theme="dark"] .ntitle{color:#F08A7E}
+html[data-theme="dark"] .nbox.check h4{color:#8FD3A8}
+html[data-theme="dark"] .badge.g{background:#5A3B00;color:#FDF3D8}
+html[data-theme="dark"] .pprice, html[data-theme="dark"] td, html[data-theme="dark"] .bx-pay,
+html[data-theme="dark"] .bx-pay label{background:var(--stock-deep);color:var(--ink)}
+html[data-theme="dark"] table caption, html[data-theme="dark"] td, html[data-theme="dark"] th{color:var(--ink)}
+html[data-theme="dark"] td.tag-off{color:#B9B2A4}
+html[data-theme="dark"] .dlbtn{color:#F6EFE0}
+html[data-theme="dark"] .min-note, html[data-theme="dark"] .sec-num, html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .val, html[data-theme="dark"] .n-en, html[data-theme="dark"] .mast-brand,
+html[data-theme="dark"] .mast-brand span, html[data-theme="dark"] .lang-switch a{color:#9EC1FF}
+
+/* ---------- night mode part 3: highlight surfaces and page accents ---------- */
+html[data-theme="dark"] td.pprice.cur, html[data-theme="dark"] td.pname, html[data-theme="dark"] div.acc.reveal,
+html[data-theme="dark"] div.card.addon.reveal, html[data-theme="dark"] div.card.reveal, html[data-theme="dark"] div.card.est-panel,
+html[data-theme="dark"] p.min-note, html[data-theme="dark"] .tbl-wrap table, html[data-theme="dark"] table td, html[data-theme="dark"] table th{background:#2E251C;color:var(--ink)}
+html[data-theme="dark"] b, html[data-theme="dark"] strong, html[data-theme="dark"] div.fsite a{color:#F08A7E}
+html[data-theme="dark"] a.val, html[data-theme="dark"] span.amp{color:#9EC1FF}
+html[data-theme="dark"] span.accent, html[data-theme="dark"] p.min-note{color:#F0E7D4}
+html[data-theme="dark"] div.dl a.dlbtn{background:#F0E7D4;color:#141414;border-color:#F0E7D4}
+html[data-theme="dark"] a.app-get, html[data-theme="dark"] a.app-get span, html[data-theme="dark"] a.app-get span bdi{background:#F0E7D4;color:#141414;border-color:#F0E7D4}
+html[data-theme="dark"] a.go-book{background:#B3261E;color:#F6EFE0;border-color:#F0E7D4}
+html[data-theme="dark"] button.btn, html[data-theme="dark"] button.btn span{background:#F0E7D4;color:#141414;border-color:#F0E7D4}
+html[data-theme="dark"] .bx-price s, html[data-theme="dark"] .bx-price s bdi{color:#B9B2A4}
+
+/* ---------- night mode part 4: table text, price accents, coupon buttons ---------- */
+html[data-theme="dark"] table td, html[data-theme="dark"] table th, html[data-theme="dark"] table caption,
+html[data-theme="dark"] table td *, html[data-theme="dark"] table th *{color:#F0E7D4}
+html[data-theme="dark"] td.pprice, html[data-theme="dark"] td.pprice.cur, html[data-theme="dark"] td.pprice.cur b,
+html[data-theme="dark"] .yes, html[data-theme="dark"] .tno, html[data-theme="dark"] .chev, html[data-theme="dark"] .ptag,
+html[data-theme="dark"] .price.cur, html[data-theme="dark"] .aprice.cur, html[data-theme="dark"] .est-total span,
+html[data-theme="dark"] div.meta span b, html[data-theme="dark"] .meta b{color:#F08A7E}
+html[data-theme="dark"] td.tag-off, html[data-theme="dark"] td.tag-off *{color:#B9B2A4}
+html[data-theme="dark"] .coupon-actions button, html[data-theme="dark"] .coupon-actions button.btn,
+html[data-theme="dark"] .coupon-actions button span{background:#F0E7D4;color:#141414;border-color:#F0E7D4}
+
+/* ---------- night mode part 5: one text colour for the page, accents re-asserted ---------- */
+html[data-theme="dark"] main, html[data-theme="dark"] main *, html[data-theme="dark"] section, html[data-theme="dark"] section *,
+html[data-theme="dark"] article, html[data-theme="dark"] article *, html[data-theme="dark"] form, html[data-theme="dark"] form *,
+html[data-theme="dark"] .sheet, html[data-theme="dark"] .sheet *, html[data-theme="dark"] .acc.reveal, html[data-theme="dark"] .acc.reveal *{color:#F0E7D4}
+html[data-theme="dark"] a:not(.btn):not(.go-book):not(.app-get), html[data-theme="dark"] a:not(.btn):not(.go-book):not(.app-get) *,
+html[data-theme="dark"] .val, html[data-theme="dark"] .amp, html[data-theme="dark"] .ctag, html[data-theme="dark"] .sec-num,
+html[data-theme="dark"] .eyebrow, html[data-theme="dark"] .n-en{color:#9EC1FF}
+html[data-theme="dark"] .pprice, html[data-theme="dark"] .pprice *, html[data-theme="dark"] .aprice, html[data-theme="dark"] .aprice *,
+html[data-theme="dark"] .price, html[data-theme="dark"] .price *, html[data-theme="dark"] .yes, html[data-theme="dark"] .tno,
+html[data-theme="dark"] .chev, html[data-theme="dark"] .ptag, html[data-theme="dark"] .est-total span, html[data-theme="dark"] .est-total b,
+html[data-theme="dark"] b, html[data-theme="dark"] strong, html[data-theme="dark"] .fsite a, html[data-theme="dark"] .ntitle{color:#F08A7E}
+html[data-theme="dark"] td.pprice{background:#2E251C}
+html[data-theme="dark"] .nbox.check h4, html[data-theme="dark"] h4{color:#8FD3A8}
+html[data-theme="dark"] .btn, html[data-theme="dark"] .btn *, html[data-theme="dark"] a.go-book, html[data-theme="dark"] a.go-book *,
+html[data-theme="dark"] a.app-get, html[data-theme="dark"] a.app-get *{background:#F0E7D4;color:#141414}
+html[data-theme="dark"] a.go-book, html[data-theme="dark"] a.go-book *{background:#B3261E;color:#F6EFE0}
+html[data-theme="dark"] .btn.line, html[data-theme="dark"] .btn.line *, html[data-theme="dark"] .btn.on-dark.line, html[data-theme="dark"] .btn.on-dark.line *{background:transparent;color:#F0E7D4;border-color:#F0E7D4}
+html[data-theme="dark"] .on-ink, html[data-theme="dark"] .on-ink *{color:#E9E1CF}
+
+/* ---------- night mode part 6: segmented controls, chips, table labels ---------- */
+html[data-theme="dark"] .seg button{background:transparent;color:#F0E7D4;border-color:#F0E7D4}
+html[data-theme="dark"] .seg button[aria-pressed="true"]{background:#F0E7D4;color:#141414}
+html[data-theme="dark"] .g-conf{background:#B3261E;color:#F6EFE0}
+html[data-theme="dark"] .shop-badge{background:#B3261E}
+html[data-theme="dark"] .shop-badge, html[data-theme="dark"] .shop-badge *{color:#FDF8EC}
+html[data-theme="dark"] td.pname, html[data-theme="dark"] td.pname *, html[data-theme="dark"] .tbl-wrap td:not(.pprice):not(.tag-off),
+html[data-theme="dark"] .tbl-wrap td:not(.pprice):not(.tag-off) *{color:#F0E7D4}
+html[data-theme="dark"] .tbl-wrap .ptag{color:#F08A7E}
+
+/* ---------- night mode part 7: red surfaces, selects, notices ---------- */
+html[data-theme="dark"] .on-red, html[data-theme="dark"] .on-red *, html[data-theme="dark"] .show-all,
+html[data-theme="dark"] .show-all *, html[data-theme="dark"] .book.on-red, html[data-theme="dark"] .book.on-red *{background:#B3261E;color:#F6EFE0}
+html[data-theme="dark"] .shop-badge, html[data-theme="dark"] .shop-badge *{background:#B3261E;color:#FDF8EC}
+html[data-theme="dark"] select, html[data-theme="dark"] option{background:#2E251C;color:#F0E7D4}
+html[data-theme="dark"] .notice.reveal, html[data-theme="dark"] .notice{background:#2E251C}
+html[data-theme="dark"] .notice .ntitle, html[data-theme="dark"] .notice.reveal .ntitle{color:#F08A7E}
+html[data-theme="dark"] div.dl a.dlbtn, html[data-theme="dark"] div.dl a.dlbtn *{background:#F0E7D4;color:#141414}
+html[data-theme="dark"] h2, html[data-theme="dark"] .est-out span, html[data-theme="dark"] .est-panel span{color:#F08A7E}
 </style>
 </head>
 <body>

@@ -34,4 +34,65 @@
     upd();
     window.addEventListener('scroll', upd, { passive: true });
   }
+
+  /* day / night switch: Auto, Day, Night */
+  var MODES = ['auto', 'light', 'dark'];
+  var LABEL = { auto: 'Auto', light: 'Day', dark: 'Night' };
+  var ICON = { auto: '\u25D0', light: '\u2600', dark: '\u263E' };
+  var themeBtn = document.createElement('button');
+  themeBtn.id = 'zs-theme-btn';
+  themeBtn.className = 'theme-btn';
+  themeBtn.type = 'button';
+
+  function currentMode() {
+    var m = document.documentElement.getAttribute('data-theme-mode');
+    return MODES.indexOf(m) >= 0 ? m : 'auto';
+  }
+  function systemDark() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function applyTheme(theme, mode) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+    themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', 'Colour theme: ' + LABEL[mode] + '. Switch to ' + LABEL[MODES[(MODES.indexOf(mode) + 1) % 3]] + '.');
+    themeBtn.title = 'Colour theme: ' + LABEL[mode];
+    themeBtn.innerHTML = '<span aria-hidden="true">' + ICON[mode] + '</span><span class="tb-txt">' + LABEL[mode] + '</span>';
+  }
+  function setMode(mode, remember) {
+    var theme = mode === 'auto' ? (systemDark() ? 'dark' : 'light') : mode;
+    applyTheme(theme, mode);
+    if (remember) { try { localStorage.setItem('zs-theme', mode); } catch (e) {} }
+  }
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'light', currentMode());
+  themeBtn.addEventListener('click', function () {
+    var next = MODES[(MODES.indexOf(currentMode()) + 1) % 3];
+    setMode(next, true);
+  });
+
+  /* ambient light, only in Auto and only where the browser offers it */
+  var sensor = null, lastLux = null;
+  function stopSensor() { if (sensor) { try { sensor.stop(); } catch (e) {} sensor = null; } }
+  function startSensor() {
+    if (currentMode() !== 'auto' || sensor || !('AmbientLightSensor' in window)) return;
+    try {
+      sensor = new window.AmbientLightSensor({ frequency: 1 });
+      sensor.addEventListener('reading', function () {
+        if (currentMode() !== 'auto') return;
+        lastLux = sensor.illuminance;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (!dark && lastLux < 40) applyTheme('dark', 'auto');
+        else if (dark && lastLux > 80) applyTheme('light', 'auto');
+      });
+      sensor.addEventListener('error', function () { stopSensor(); });
+      sensor.start();
+    } catch (e) { sensor = null; }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopSensor(); else startSensor();
+  });
+  startSensor();
+
+  var brandRow = document.querySelector('.mast-in') || document.querySelector('.mast') || document.querySelector('.mast-navrow');
+  if (brandRow) brandRow.appendChild(themeBtn);
 })();
