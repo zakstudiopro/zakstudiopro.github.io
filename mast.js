@@ -29,7 +29,7 @@
   var sb = document.querySelector('.sticky-book');
   if (sb) {
     var upd = function () {
-      if (window.scrollY > 8) sb.classList.add('sb-on'); else sb.classList.remove('sb-on');
+      var on = window.scrollY > 8; sb.classList.toggle('sb-on', on); document.body.classList.toggle('sb-shown', on);
     };
     upd();
     window.addEventListener('scroll', upd, { passive: true });
