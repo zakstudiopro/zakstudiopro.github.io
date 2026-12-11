@@ -463,7 +463,8 @@ body:has(.pf-box) main p a { text-decoration: underline; text-underline-offset: 
 
 /* P2-3: one signal per bill row - the thumbnail square goes, the play circle stays */
 .act-thumb { display: none; }
-.act-row { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) auto 52px; }
+@media (min-width: 861px) { .act-row { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) auto 52px; } }
+@media (max-width: 860px) { .act-row { grid-template-columns: minmax(0,1fr) 48px; grid-template-areas: "m g" "a g" "w g"; } }
 
 /* Audit 4: the client logo strip sits in a full-width clipping box and wraps instead of being cut */
 .acts-wrap { overflow: hidden; width: 100%; }
