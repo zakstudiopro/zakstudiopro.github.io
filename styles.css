@@ -524,6 +524,7 @@ body:has(.pf-box) main p a { text-decoration: underline; text-underline-offset: 
 .app-get { min-height: 44px; }
 .mast-links a { min-width: 44px; justify-content: center; }
 input:not([type="radio"]):not([type="checkbox"]), select, textarea { min-height: 44px; }
+.field input, .field select, .field textarea { min-height: 44px; }
 
 /* the header menu stays on one row: 14px step, no extra width */
 @media (min-width: 861px) {
