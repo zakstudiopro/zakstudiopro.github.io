@@ -154,7 +154,7 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
 
 /* P0-3: price line, trust badges, three-step strip, form targets */
 .bx-price{align-items:center;gap:4px 14px}
-.bx-price .now{font-size:44px;line-height:1.1;color:var(--red);font-family:var(--slab)}
+.bx-price .now{font-size:clamp(28px,9vw,44px);line-height:1.1;color:var(--red);font-family:var(--slab)}
 .bx-price s{font-size:18px;color:#6B6257}
 .bx-badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .bx-badges li{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:2px solid var(--ink);border-radius:3px;font-family:var(--slab);font-size:14px;background:var(--stock);white-space:nowrap}
@@ -171,6 +171,10 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
 .bx-err.on{display:block}
 .coupon-actions .btn{height:56px;font-size:18px;font-weight:700}
 @media (max-width:560px){.coupon-actions .btn{width:100%}}
+
+html[data-lang="en"] .bx-badges[data-l="ar"],html[data-lang="ar"] .bx-badges[data-l="en"],html[data-lang="en"] .bx-strip[data-l="ar"],html[data-lang="ar"] .bx-strip[data-l="en"]{display:none}
+html[data-lang="en"] .bx-badges[data-l="en"],html[data-lang="ar"] .bx-badges[data-l="ar"]{display:flex}
+html[data-lang="en"] .bx-strip[data-l="en"],html[data-lang="ar"] .bx-strip[data-l="ar"]{display:grid}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zak VO Chain", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "VST3 audio plugin", "operatingSystem": "Windows, macOS", "softwareVersion": "1.5.0", "softwareRequirements": "any DAW and standalone", "author": {"@type": "Person", "name": "Khaled Zaki", "alternateName": ["Zak", "Zak Voice", "خالد زكي"], "url": "https://zakvoice.com/"}, "url": "https://zakvoice.com/buy/", "description": "One VST3 plugin for the whole voice-over chain. List price $47, now $23.50 until 31 December 2026. Free 30-day trial."}</script>
 </head>
