@@ -550,3 +550,5 @@ input:not([type="radio"]):not([type="checkbox"]), select, textarea { min-height:
 .book-sub{font-size:28px}
 .coupon h3{font-size:28px}
 }
+
+.vh { font-size: var(--fs-14); }
