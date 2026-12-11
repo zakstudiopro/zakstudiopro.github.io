@@ -571,5 +571,7 @@ label { display: flex; align-items: center; }
 .book-fab:hover, .book-fab:focus-visible { background: #8F1D18; color: #E9E1CF; }
 .book-fab:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 body { padding-bottom: 96px; }
+main, footer, .sheet, .pf-box, .pr-card, .est-panel, .notice, .acc, .tbl-wrap { padding-bottom: 24px; }
+main, footer { margin-bottom: 72px; }
 .sticky-book { display: none !important; }
 @media (max-width: 820px) { body.sb-shown { padding-bottom: 96px; } }
