@@ -1,10 +1,16 @@
-# Zak Studio — every deploy reaches every visitor.
-# HTML is always revalidated; images and fonts may sit in the browser cache briefly.
+# Zak Studio - every deploy reaches every visitor.
+# HTML always revalidates; css/js revalidate every five minutes; images and fonts may sit in the browser cache.
 
 /*
   Cache-Control: no-cache
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+/*.css
+  Cache-Control: public, max-age=300, must-revalidate
+
+/*.js
+  Cache-Control: public, max-age=300, must-revalidate
 
 /assets/fonts/*
   Cache-Control: public, max-age=2592000
