@@ -575,3 +575,11 @@ main, footer, .sheet, .pf-box, .pr-card, .est-panel, .notice, .acc, .tbl-wrap { 
 main, footer { margin-bottom: 72px; }
 .sticky-book { display: none !important; }
 @media (max-width: 820px) { body.sb-shown { padding-bottom: 96px; } }
+
+/* desktop header back to 100px after the bigger tap targets */
+@media (min-width: 861px) {
+  header.mast { height: 100px; }
+  header.mast .mast-in { height: 100px; min-height: 100px; align-items: center; }
+  header.mast .mast-brand img { height: 84px; width: auto; }
+  header.mast .mast-links a { min-height: 44px; padding: 0 3px; }
+}
