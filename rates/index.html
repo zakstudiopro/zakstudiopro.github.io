@@ -262,6 +262,11 @@ input:not([type=radio]):not([type=checkbox]),select{min-height:44px}
 /* no white blocks in the header: the language switch sits on the paper */
 .lang-switch a,.lang-switch button{background:transparent}
 .lang-switch button.on{background:var(--ink);color:var(--stock)}
+
+/* every option row is a full-size target */
+.est-field{min-height:56px;display:flex;flex-direction:column;justify-content:center}
+.est-field>label{display:flex;align-items:center;min-height:24px}
+.est-check{min-height:56px}
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
