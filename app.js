@@ -178,6 +178,16 @@
       links.innerHTML = '<a class="btn on-dark line" target="_blank" rel="noreferrer" href="' + li.dataset.href + '">Open on ' + where + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-3V10.1L6.6 19.5 4.5 17.4 13.9 8H7z"/></svg></a>';
       li.appendChild(stage);
       box._size();
+    } else if (li.dataset.video) {
+      var vid = document.createElement('video');
+      vid.className = 'act-video';
+      vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
+      vid.width = 1280; vid.height = 720;
+      if (li.dataset.poster) vid.poster = li.dataset.poster;
+      vid.src = li.dataset.video;
+      stage.appendChild(vid);
+      if (li.dataset.reel) links.innerHTML = '<a class="btn on-dark line" target="_blank" rel="noreferrer" href="' + li.dataset.reel + '">Open on Instagram<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-3V10.1L6.6 19.5 4.5 17.4 13.9 8H7z"/></svg></a>';
+      li.appendChild(stage);
     } else {
       stage.appendChild(buildPlayer(li.dataset.audio));
       li.appendChild(stage);
