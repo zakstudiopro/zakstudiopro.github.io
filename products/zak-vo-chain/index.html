@@ -171,13 +171,14 @@ html[data-lang="ar"] .mast-links a,html[data-lang="ar"] .mast .btn,html[data-lan
 html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
 
 /* P1-1: sticky product bar + the sales sheet inside a closed details */
-.pbar{position:sticky;top:0;z-index:41;height:64px;background:#E9E1CF;border-bottom:2px solid #141414;display:flex;align-items:center;gap:14px;padding:0 clamp(12px,3vw,24px)}
+.pbar{position:sticky;top:100px;z-index:41;height:64px;background:#E9E1CF;border-bottom:2px solid #141414;display:flex;align-items:center;gap:14px;padding:0 clamp(12px,3vw,24px)}
 .pbar-name{font-family:var(--slab);font-size:18px;letter-spacing:.02em}
 .pbar-price{font-size:18px;font-weight:700}
 .pbar-price s{opacity:.55;font-weight:400;margin-inline-end:.25em}
 .pbar-buy{margin-inline-start:auto;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;background:#B3261E;color:#E9E1CF;border:2px solid #141414;border-radius:3px;font-family:var(--slab);font-size:16px;text-decoration:none}
 .pbar-buy:hover{background:#8F1D18}
 .sh-details{margin:26px 0 0}
+@media(max-width:820px){.pbar{top:64px}}
 .sh-details>summary{cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 12px;border:2px solid #141414;border-radius:3px;background:var(--stock);font-family:var(--slab);font-size:16px;letter-spacing:.04em}
 .sh-details[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .sh-details .sh-figs{display:grid;gap:18px;padding-top:18px}
