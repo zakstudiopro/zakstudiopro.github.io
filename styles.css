@@ -522,3 +522,5 @@ body:has(.pf-box) main p a { text-decoration: underline; text-underline-offset: 
 
 /* touch targets: inline text links inside the product cards */
 .ap-card p a, .ap-card li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
+.app-get { min-height: 44px; }
+.mast-links a { min-width: 44px; justify-content: center; }
