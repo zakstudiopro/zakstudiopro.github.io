@@ -267,6 +267,11 @@ input:not([type=radio]):not([type=checkbox]),select{min-height:44px}
 .est-field{min-height:56px;display:flex;flex-direction:column;justify-content:center}
 .est-field>label{display:flex;align-items:center;min-height:44px}
 .est-check{min-height:56px}
+
+.est-check{position:relative}
+.est-check input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.est-check::before{content:"";width:20px;height:20px;border:2px solid var(--ink);border-radius:3px;background:var(--stock);flex:0 0 auto}
+.est-check:has(input:checked)::before{background:var(--ink)}
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
