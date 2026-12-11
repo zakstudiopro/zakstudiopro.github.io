@@ -2288,7 +2288,7 @@ window.addEventListener('scroll',function(){
  var lang='en', L=LOC.en;
  function setTheme(t){root.setAttribute('data-theme',t);try{localStorage.setItem(KEY,t)}catch(e){}}
  var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
- setTheme(saved||'dark');
+ setTheme(saved||'light');
  var bar=document.querySelector('.topbar'), spacer=bar.querySelector('.spacer');
  var s=document.createElement('div');s.className='search';
  s.innerHTML='<input type="search"><span class="count"></span>';
