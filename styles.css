@@ -457,7 +457,7 @@ a.btn.line:hover { background: #1F3F8A; color: #E9E1CF; }
 main a:not(.btn) { color: #1F3F8A; }
 :focus-visible { outline: 3px solid #1F3F8A; outline-offset: 2px; }
 @media (max-width: 720px) { header.mast a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; } }
-footer a, .pf-links a, .pf-box a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
+footer a, .pf-links a, .pf-box a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 8px; }
 body:has(.pf-box) main p { line-height: 1.8; }
 body:has(.pf-box) main p a { text-decoration: underline; text-underline-offset: 3px; }
 
