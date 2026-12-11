@@ -460,3 +460,7 @@ header.mast a { display: inline-flex; align-items: center; min-height: 44px; pad
 footer a, .pf-links a, .pf-box a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
 main p { line-height: 1.8; }
 main p a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* P2-3: one signal per bill row - the thumbnail square goes, the play circle stays */
+.act-thumb { display: none; }
+.act-row { grid-template-columns: minmax(0,1fr) auto; }
