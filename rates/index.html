@@ -53,7 +53,7 @@ a{color:var(--red);text-decoration:none}
 .mast-brand{display:flex;align-items:center;gap:10px;font-family:var(--slab);font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
 .mast-brand img{height:46px;width:89px;object-fit:contain;position:relative;z-index:6}
 .lang-switch{position:fixed;top:6px;inset-inline-end:clamp(16px,3vw,44px);z-index:1000;display:flex;gap:0;height:52px;align-items:center}
-.lang-switch button,.lang-switch a{font-family:var(--slab);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;background:var(--stock);color:var(--ink);border:2px solid var(--ink);padding:9px 12px;margin-inline-start:-2px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;line-height:1}
+.lang-switch button,.lang-switch a{font-family:var(--slab);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;background:var(--stock);color:var(--ink);border:2px solid var(--ink);padding:9px 12px;margin-inline-start:-2px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;line-height:1}
 html[lang="ar"] .lang-switch button,html[lang="ar"] .lang-switch a{font-family:var(--ar-display);font-size:.95rem}
 .lang-switch button.on{background:var(--ink);color:var(--stock)}
 .lang-switch a:hover,.lang-switch button:not(.on):hover{background:#fff}
@@ -72,7 +72,7 @@ a.val{color:var(--blue);border-bottom:2px solid var(--blue)}
 a.val:hover{color:var(--red);border-color:var(--red)}
 /* nav */
 .nav{position:sticky;top:64px;z-index:50;display:flex;align-items:center;gap:2px;flex-wrap:wrap;background:var(--stock);border-top:2px solid var(--ink);border-bottom:6px solid var(--ink);padding:4px 0;margin:8px 0 36px}
-.nav a.nl{font-family:var(--slab);color:var(--ink);font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase;padding:9px 10px;min-height:40px;display:inline-flex;align-items:center}
+.nav a.nl{font-family:var(--slab);color:var(--ink);font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase;padding:9px 10px;min-height:44px;display:inline-flex;align-items:center}
 .nav a.nl:hover,.nav a.nl.active{color:var(--red)}
 .nav .spacer{flex:1}
 .cur-toggle{display:flex;border:2px solid var(--ink)}
@@ -222,6 +222,10 @@ html[lang="ar"] .mast-navrow .mast-links a{font-family:var(--ar-text);font-size:
 
 /* contrast: notice title red on paper */
 .notice .ntitle{color:#8F1D18}
+
+/* P1-4: every control on this page meets 44px */
+a.val{display:inline-flex;align-items:center;min-height:44px}
+.seg button,.tabs button,.chips button{min-height:44px}
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
