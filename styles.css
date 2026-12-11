@@ -737,3 +737,9 @@ html[data-theme="dark"] .notice.reveal, html[data-theme="dark"] .notice{backgrou
 html[data-theme="dark"] .notice .ntitle, html[data-theme="dark"] .notice.reveal .ntitle{color:#F08A7E}
 html[data-theme="dark"] div.dl a.dlbtn, html[data-theme="dark"] div.dl a.dlbtn *{background:#F0E7D4;color:#141414}
 html[data-theme="dark"] h2, html[data-theme="dark"] .est-out span, html[data-theme="dark"] .est-panel span{color:#F08A7E}
+
+/* ---------- night mode part 9: last coloured children ---------- */
+html[data-theme="dark"] .shop-badge a, html[data-theme="dark"] .shop-badge span, html[data-theme="dark"] .shop-badge a span{background:#B3261E;color:#FDF8EC}
+html[data-theme="dark"] div.dl a.dlbtn, html[data-theme="dark"] div.dl a.dlbtn span{background:#F0E7D4;color:#141414}
+html[data-theme="dark"] .btn span, html[data-theme="dark"] .btn bdi, html[data-theme="dark"] a.btn span, html[data-theme="dark"] button.btn span{color:inherit}
+html[data-theme="dark"] a.go-book span, html[data-theme="dark"] a.go-book bdi{background:#B3261E;color:#F6EFE0}
