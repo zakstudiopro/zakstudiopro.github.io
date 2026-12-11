@@ -555,6 +555,12 @@ td.tag-off,.tag-off{color:#4A453D}
 
 html[data-theme="light"] .ttl{color:#1F3F8A}
 html[data-theme="light"] .insight,html[data-theme="light"] .insight *{--x:0}
+
+/* narrow screens: long headings and the top bar must wrap, not clip */
+h1,h2,h3{overflow-wrap:anywhere}
+.topbar,.search{min-width:0;flex-wrap:wrap}
+.search input,.search *{max-width:100%}
+@media(max-width:430px){h1{font-size:var(--fs-28)}}
 </style>
 </head>
 <body>
