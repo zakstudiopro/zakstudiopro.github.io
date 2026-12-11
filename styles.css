@@ -520,14 +520,15 @@ body:has(.pf-box) main p a { text-decoration: underline; text-underline-offset: 
 .pbar-buy:hover { background: #8F1D18; color: #E9E1CF; }
 @media (max-width: 820px) { .pbar { top: 64px; } }
 
-/* touch targets: inline text links inside the product cards */
-.ap-card p a, .ap-card li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
+/* touch targets: buttons and fields reach 44px; inline links in a sentence keep their line box */
 .app-get { min-height: 44px; }
 .mast-links a { min-width: 44px; justify-content: center; }
+input:not([type="radio"]):not([type="checkbox"]), select, textarea { min-height: 44px; }
 
 /* the header menu stays on one row: 14px step, no extra width */
 @media (min-width: 861px) {
-  .mast-links a { font-size: var(--fs-14); min-width: 0; }
+  header.mast .mast-links a { font-size: var(--fs-14); min-width: 0; }
+  header.mast .mast-links { gap: 4px 12px; }
 }
 /* the bottom book bar only reserves space when it is on */
 @media (max-width: 820px) { body { padding-bottom: 0; } body.sb-shown { padding-bottom: 60px; } }
