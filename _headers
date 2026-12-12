@@ -1,5 +1,6 @@
 # Zak Studio - every deploy reaches every visitor.
-# HTML always revalidates; css/js revalidate every five minutes; images and fonts may sit in the browser cache.
+# HTML always revalidates. Versioned assets (css, js, the webp shots) may be cached for a year,
+# because their URLs change whenever their contents do. Images without a version in the URL get a week.
 
 /*
   Cache-Control: no-cache
@@ -7,24 +8,22 @@
   Referrer-Policy: strict-origin-when-cross-origin
 
 /*.css
-  ! Cache-Control
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=31536000, immutable
 
 /*.js
-  ! Cache-Control
-  Cache-Control: no-cache
-
-/assets/fonts/*
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=31536000, immutable
 
 /*.webp
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /*.png
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800
 
 /*.jpg
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800
 
 /*.svg
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800
