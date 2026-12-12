@@ -495,8 +495,8 @@ body:has(.pf-box) main p a { text-decoration: underline; text-underline-offset: 
   header.mast .mast-brand img { height: 40px; width: auto; }
   header.mast .mast-links { display: none; }
   header.mast .mast-mini { display: none; }
-  header.mast .mast-burger { display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; margin-left: auto; padding: 0; border: 0; background: transparent; cursor: pointer; }
-  header.mast .mast-burger span { display: block; width: 20px; height: 2px; background: var(--ink); margin: 2px 0; }
+  header.mast .mast-burger { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; width: 44px; height: 44px; min-width: 44px; margin-left: auto; position: relative; top: -4px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  header.mast .mast-burger span { display: block; width: 20px; height: 2px; background: var(--ink); margin: 0; }
   header.mast .mast-in > .btn { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; font-size:var(--fs-14); }
   /* pages whose header nests brand + nav in .mast-navrow */
   header.mast .mast-navrow { display: contents; }
