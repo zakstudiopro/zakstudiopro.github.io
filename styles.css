@@ -792,3 +792,4 @@ html[data-theme="dark"] .pr-badge, html[data-theme="dark"] .pr-badge *, html[dat
 .lede em{color:#B3261E!important}
 html[data-theme="dark"] .lede em{color:#E4675A!important}
 .book-fab.fab-hidden{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+html[data-theme="dark"] img[data-plate]{background:#EFE6D2;border-radius:10px;padding:8px;box-sizing:content-box}

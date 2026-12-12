@@ -142,7 +142,10 @@
     window.addEventListener('scroll', anyActiveUnder, { passive: true });
     window.addEventListener('resize', anyActiveUnder);
     window.addEventListener('load', anyActiveUnder);
-    setTimeout(anyActiveUnder, 300);
-    setTimeout(anyActiveUnder, 1200);
+    setTimeout(anyActiveUnder, 200);
+    setTimeout(anyActiveUnder, 700);
+    setTimeout(anyActiveUnder, 1500);
+    setTimeout(anyActiveUnder, 3000);
+    setInterval(anyActiveUnder, 700);
   }
 })();
