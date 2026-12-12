@@ -95,56 +95,33 @@
   var brandRow = document.querySelector('.mast-in') || document.querySelector('.mast') || document.querySelector('.mast-navrow');
   if (brandRow) brandRow.appendChild(themeBtn);
 
-  var fab = document.querySelector('.book-fab');
-  if (fab) {
-    var lastY = window.scrollY, idle = null;
-    var wake = function () { fab.classList.remove('fab-quiet'); };
-    window.addEventListener('scroll', function () {
-      var y = window.scrollY;
-      if (y > lastY + 8) fab.classList.add('fab-quiet');
-      else if (y < lastY - 8) wake();
-      lastY = y;
-      clearTimeout(idle); idle = setTimeout(wake, 700);
-    }, { passive: true });
-  }
 
-  var fabEl = document.querySelector('.book-fab');
-  if (fabEl && 'IntersectionObserver' in window) {
-    var seen = [];
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var i = seen.indexOf(e.target);
-        if (e.isIntersecting && i < 0) seen.push(e.target);
-        if (!e.isIntersecting && i >= 0) seen.splice(i, 1);
-      });
-      fabEl.classList.toggle('fab-hidden', seen.length > 0);
-    }, { rootMargin: '-40px 0px -40px 0px' });
-    [].slice.call(document.querySelectorAll('#demo-video, .headliner-media, #clients .acts, video')).forEach(function (el) { io.observe(el); });
-  }
 
-  var fabEl2 = document.querySelector('.book-fab');
-  if (fabEl2) {
-    var anyActiveUnder = function () {
-      var f = fabEl2.getBoundingClientRect();
-      var hit = false;
-      var list = document.querySelectorAll('a,button,input,select,textarea,[role="button"]');
-      for (var i = 0; i < list.length; i++) {
-        var e = list[i];
-        if (e === fabEl2 || fabEl2.contains(e)) continue;
-        var r = e.getBoundingClientRect();
-        if (!r.width || !r.height) continue;
-        if (r.bottom < f.top || r.top > f.bottom || r.right < f.left || r.left > f.right) continue;
-        hit = true; break;
+
+  var fabHit = document.querySelector('.book-fab');
+  if (fabHit) {
+    var pending = false;
+    var checkFab = function () {
+      pending = false;
+      var r = fabHit.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var els = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      var blocked = false;
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i];
+        if (e === fabHit || fabHit.contains(e) || e.closest('.book-fab')) continue;
+        if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) { blocked = true; break; }
+        if (e.getAttribute && (e.getAttribute('role') === 'button' || e.hasAttribute('onclick'))) { blocked = true; break; }
+        if (e.textContent && e.textContent.trim()) { blocked = true; break; }
       }
-      fabEl2.classList.toggle('fab-hidden', hit);
+      fabHit.classList.toggle('fab-hidden', blocked);
     };
-    window.addEventListener('scroll', anyActiveUnder, { passive: true });
-    window.addEventListener('resize', anyActiveUnder);
-    window.addEventListener('load', anyActiveUnder);
-    setTimeout(anyActiveUnder, 200);
-    setTimeout(anyActiveUnder, 700);
-    setTimeout(anyActiveUnder, 1500);
-    setTimeout(anyActiveUnder, 3000);
-    setInterval(anyActiveUnder, 700);
+    var queueFab = function () { if (!pending) { pending = true; requestAnimationFrame(checkFab); } };
+    window.addEventListener('scroll', queueFab, { passive: true });
+    window.addEventListener('resize', queueFab);
+    window.addEventListener('load', queueFab);
+    setInterval(queueFab, 600);
+    setTimeout(queueFab, 200);
+    setTimeout(queueFab, 1000);
   }
 })();
