@@ -53,7 +53,7 @@ document.documentElement.setAttribute('data-theme-mode',mode);
 <link href="logo.png" rel="icon"/>
 <link as="font" crossorigin="" href="assets/fonts/league-gothic-400-latin.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="assets/fonts/alfa-slab-one-400-latin.woff2" rel="preload" type="font/woff2"/>
-<link href="styles.css?v=nm56" rel="stylesheet"/>
+<link href="styles.css?v=nm57" rel="stylesheet"/>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Person",
@@ -792,7 +792,7 @@ document.documentElement.setAttribute('data-theme-mode',mode);
 <p class="book-sub"><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg><span>Arabic. English. Recorded and mixed.</span><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg></p>
 <form class="coupon" id="book-form" novalidate="">
 <h3>Send the brief</h3>
-<p>Fill in what you know and send it. Zak gets your brief by email and writes back to you on the number you give.</p>
+<p>Fill in what you know, then send it from your own mail app. Zak gets the brief by email and writes back to you on the number you give.</p>
 <div class="fields">
 <div class="field"><label for="f-name">Your name</label><input autocomplete="name" id="f-name" name="name" required="" type="text"/></div>
 <div class="field full"><label for="f-phone">Your phone number (WhatsApp if you can)</label><input autocomplete="tel" id="f-phone" inputmode="tel" name="phone" placeholder="+20 10 1234 5678" required="" type="tel"/></div>
@@ -809,16 +809,16 @@ document.documentElement.setAttribute('data-theme-mode',mode);
 <label><input name="kind" type="radio" value="Other"/><span>Other</span></label>
 </div></fieldset>
 <div class="field"><label for="f-length">Script length</label><input id="f-length" name="length" placeholder="30 seconds, or 120 words" type="text"/></div>
-<div class="field"><label for="f-deadline">Deadline (dd/mm/yyyy)</label><input autocomplete="off" id="f-deadline" inputmode="numeric" name="deadline" pattern="\d{2}/\d{2}/\d{4}" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="field"><label for="f-deadline">Deadline</label><input autocomplete="off" id="f-deadline" maxlength="60" name="deadline" placeholder="Next week, or 20/12/2026" type="text"/></div>
 <div class="field full"><label for="f-notes">Anything else</label><textarea id="f-notes" name="notes" placeholder="Tone, dialect, where it will run"></textarea></div>
 </div>
 <div class="coupon-actions">
-<button class="btn" id="book-send" type="submit">Send the brief</button>
-<button class="btn line" hidden="" id="book-email" type="button">Send by email</button>
+<button class="btn" id="book-email" type="button">Send the brief by email</button>
 <a class="btn line" href="https://api.whatsapp.com/send?phone=201016081474" rel="noreferrer" target="_blank">Just chat on WhatsApp</a>
 </div>
+<p class="coupon-hint">This opens your own mail app with the brief already written. You press send there, from your own address.</p>
 <p aria-live="polite" class="coupon-status" hidden="" id="book-status" role="status" tabindex="-1"></p>
-<p class="coupon-note">This site stores nothing. When you send, your brief goes by email to Zak through Web3Forms, a free form service. The email and WhatsApp buttons use your own apps instead.</p>
+<p class="coupon-note">This site stores nothing and sends nothing by itself. The button above opens your own mail app with the brief filled in, and you press send there. WhatsApp opens your own WhatsApp.</p>
 </form>
 </div>
 </section>
@@ -833,7 +833,7 @@ document.documentElement.setAttribute('data-theme-mode',mode);
 </div>
 </div>
 <nav aria-label="More" class="foot-more"><a href="/rates/">Rates</a><a href="/guide/">Guide</a><a href="/terms/">T&amp;C</a><a href="/khaled-zaki/">Khaled Zaki</a></nav></footer>
-<script defer="" src="app.js?v=1796600600"></script>
+<script defer="" src="app.js?v=1797100000"></script>
 <script>
 (function(){
   document.querySelectorAll('.bill-group').forEach(function(g){

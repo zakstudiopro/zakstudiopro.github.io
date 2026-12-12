@@ -292,48 +292,24 @@
     if (f.notes.value.trim()) lines.push('', f.notes.value.trim());
     return lines.join('\n');
   }
-  var FORM_ENDPOINT = 'https://api.web3forms.com/submit';
-  var FORM_KEY = '28d88114-f115-4d25-839a-f4a492428b97';
-  var sendBtn = $('#book-send'), statusEl = $('#book-status');
-  function say(kind, msg) {
-    statusEl.hidden = false; statusEl.className = 'coupon-status ' + kind; statusEl.textContent = msg;
+  var statusEl = $('#book-status');
+  function say(kind, html) {
+    statusEl.hidden = false;
+    statusEl.className = 'coupon-status ' + kind;
+    statusEl.innerHTML = html;
     statusEl.focus({ preventScroll: true });
     if (statusEl.scrollIntoView) statusEl.scrollIntoView({ block: 'nearest' });
   }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var text = brief(); if (!text) return;
-    if (sendBtn.disabled) return;
-    var f = form.elements, kind = form.querySelector('input[name="kind"]:checked'), lang = form.querySelector('input[name="language"]:checked');
-    var len = f.namedItem('length');
-    var data = {
-      access_key: FORM_KEY,
-      subject: 'New booking brief from ' + f.name.value.trim() + ' (zakvoice.com)',
-      from_name: 'Zak Voice booking form',
-      Name: f.name.value.trim(), Phone: f.phone.value.trim(),
-      Language: lang ? lang.value : '', 'Kind of work': kind ? kind.value : '',
-      'Script length': len ? len.value.trim() : '', Deadline: f.deadline.value, Notes: f.notes.value.trim()
-    };
-    var label = sendBtn.textContent;
-    sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
-    statusEl.hidden = true;
-    fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (res) {
-        if (res.ok && String(res.j.success) === 'true') {
-          say('ok', 'Sent successfully. Zak has your brief and will write to you on ' + data.Phone + '.');
-          form.reset();
-        } else { throw new Error('send failed'); }
-      })
-      .catch(function () {
-        say('bad', 'Could not send your brief. Please try again, or use Send by email or Just chat on WhatsApp.');
-      })
-      .then(function () { sendBtn.disabled = false; sendBtn.textContent = label; });
-  });
-  emailBtn.addEventListener('click', function () {
-    var text = brief(); if (!text) return;
-    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Session booking') + '&body=' + encodeURIComponent(text);
-  });
+  /* the brief leaves the page only through the visitor's own mail app */
+  function openMail() {
+    var text = brief(); if (!text) return false;
+    var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Session booking') + '&body=' + encodeURIComponent(text);
+    say('note', 'Your brief is ready in your mail app. Press send there, and it reaches Zak. Until you press send nothing has been sent. If no mail app opened, write to <a href="mailto:' + EMAIL + '">' + EMAIL + '</a> and paste the brief in.');
+    location.href = href;
+    return true;
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); openMail(); });
+  emailBtn.addEventListener('click', function () { openMail(); });
   form.addEventListener('input', function (e) { if (e.target.name === 'name' && e.target.value.trim()) setErr(e.target, ''); });
   form.addEventListener('change', function (e) { if (e.target.name === 'language') setErr(e.target, ''); });
   var dl = form.elements.deadline; if (dl) dl.min = new Date().toISOString().slice(0, 10);
