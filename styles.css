@@ -757,7 +757,7 @@ html[data-theme="dark"] img[data-invert]{filter:brightness(0) invert(1)}
 html[data-theme="dark"] #clients .acts, html[data-theme="dark"] .acts-wrap .acts{background:rgba(240,231,212,.11);border-radius:12px;padding:16px 12px}
 
 /* ---------- the existing bill line, bigger ---------- */
-.lede{grid-column:1/-1;font-family:var(--gothic);font-weight:400;text-transform:uppercase;line-height:0.9;letter-spacing:0;color:var(--ink);margin:0 0 0.2em}
+.lede{grid-column:1/-1;font-family:var(--gothic);font-weight:400;text-transform:uppercase;line-height:1.18;letter-spacing:.015em;color:var(--ink);font-size:clamp(15px,1.6vw,23px);margin:20px 0 28px;max-width:none}
 .lede em{font-style:normal;color:var(--red)}
 
 /* ---------- night contrast: floating button, buy bars, badges ---------- */
@@ -780,3 +780,9 @@ html[data-theme="dark"] a.btn span, html[data-theme="dark"] a.btn bdi, html[data
 html[data-theme="dark"] a.btn.line span, html[data-theme="dark"] a.btn.line bdi, html[data-theme="dark"] a.btn.on-dark.line span{background:transparent!important;color:#F0E7D4!important}
 .book-fab{transition:opacity 180ms ease,transform 180ms ease}
 .book-fab.fab-quiet{opacity:.22;transform:translateX(-50%) scale(.86);pointer-events:none}
+/* ---------- night: cream buttons invert, text on light red goes deep ---------- */
+html[data-theme="dark"] .btn:not(.line):not(.on-dark):not(.book-fab):not(.go-book):not(.pbar-buy),
+html[data-theme="dark"] a.btn:not(.line):not(.on-dark):not(.book-fab):not(.go-book):not(.pbar-buy){background:#B3261E!important;color:#F6EFE0!important;border-color:#F0E7D4!important}
+html[data-theme="dark"] .btn:not(.line):not(.on-dark):not(.book-fab):not(.go-book):not(.pbar-buy) *{background:transparent!important;color:#F6EFE0!important}
+html[data-theme="dark"] .app-meta, html[data-theme="dark"] .app-dev, html[data-theme="dark"] .app-meta *, html[data-theme="dark"] .app-dev *{background:#B3261E!important;color:#F6EFE0!important}
+html[data-theme="dark"] .band-tonight b, html[data-theme="dark"] .ntitle, html[data-theme="dark"] .app-warn{color:#E4675A!important}
