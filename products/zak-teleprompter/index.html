@@ -368,6 +368,12 @@ html[data-theme="dark"] .pr-badge, html[data-theme="dark"] .pr-badge *, html[dat
 /* ---------- the floating button clears the fixed bottom bars on small screens ---------- */
 @media (max-width: 820px){ .book-fab{ bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important } }
 .book-fab.fab-hidden{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+/* the book button is the bar */
+@media (max-width:820px){
+  .book-fab{display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;min-height:56px!important;border-radius:0!important;transform:none!important;justify-content:center!important;align-items:center!important;border-left:0!important;border-right:0!important;border-bottom:0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;z-index:960!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+  .book-fab.fab-away{opacity:1!important;transform:none!important;pointer-events:auto!important}
+  .sticky-book{display:none!important}
+}
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
