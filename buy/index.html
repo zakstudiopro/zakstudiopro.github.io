@@ -392,17 +392,17 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 <p class="pr-intro">ترخيص دفعة واحدة لـ <bdi dir="ltr">Zak VO Chain</bdi> الإصدار <bdi dir="ltr">1.5.0</bdi>. الدفع بإنستاباي أو محفظة موبايل أو <bdi dir="ltr">USDT</bdi> أو <bdi dir="ltr">Binance Pay</bdi>. دفعة واحدة، بدون اشتراك.</p>
 </div>
 <div data-l="en"><div class="bx-price"><span><s>$47</s></span><span class="now">$23.50 · EGP <span id="egp-en">1,270</span></span><span>50% launch discount, lifetime licence. Ends 31 Dec 2026 (Cairo time).</span></div></div>
-<ul class="bx-badges" data-l="en"><li>One payment</li><li>Lifetime licence</li><li>Key within one working hour</li><li>7-day refund</li></ul>
+<ul class="bx-badges" data-l="en"><li>One payment</li><li>Lifetime licence</li><li>7-day refund</li></ul>
 <div data-l="ar" dir="rtl" lang="ar"><div class="bx-price"><span><s><bdi dir="ltr">$47</bdi></s></span><span class="now"><bdi dir="ltr">$23.50</bdi> · <span id="egp-ar">1,270</span> جنيه</span><span>خصم إطلاق 50%، ترخيص مدى الحياة. ينتهي يوم 31 ديسمبر 2026 (بتوقيت القاهرة).</span></div></div>
-<ul class="bx-badges" data-l="ar" dir="rtl" lang="ar"><li>دفعة واحدة</li><li>ترخيص دائم</li><li>التسليم خلال ساعة عمل</li><li>استرداد 7 أيام</li></ul>
-<form class="coupon bx-form" id="buy-form" novalidate="">
-<label><span data-l="en">Email (your key is sent here)</span><span data-l="ar" dir="rtl" lang="ar">الإيميل (المفتاح هيتبعت عليه)</span><input autocomplete="email" name="email" required="" type="email"/><span class="bx-err" id="err-email"></span></label>
-<label><span data-l="en">Confirm email (check it twice: the key only works for this exact address)</span><span data-l="ar" dir="rtl" lang="ar">أكّد الإيميل (راجعه كويس: المفتاح بيشتغل على الإيميل ده بالظبط)</span><input autocomplete="off" name="email2" required="" type="email"/><span class="bx-err" id="err-email2"></span></label>
-<label><span data-l="en">WhatsApp number</span><span data-l="ar" dir="rtl" lang="ar">رقم واتساب</span><input autocomplete="tel" inputmode="tel" name="phone" placeholder="+20 10 1234 5678" required="" type="tel"/><span class="bx-err" id="err-phone"></span></label>
+<ul class="bx-badges" data-l="ar" dir="rtl" lang="ar"><li>دفعة واحدة</li><li>ترخيص دائم</li><li>استرداد 7 أيام</li></ul>
+<form class="coupon bx-form" id="buy-form" novalidate="" data-product="Zak VO Chain" data-price="USD 23.50 / EGP 1,270">
+<input aria-hidden="true" autocomplete="off" name="botcheck" style="display:none" tabindex="-1" type="checkbox"/>
+<label><span data-l="en">Email (your key is sent here)</span><span data-l="ar" dir="rtl" lang="ar">الإيميل (المفتاح هيتبعت عليه)</span><input autocomplete="email" name="email" required="" type="email"/></label>
+<label><span data-l="en">WhatsApp number</span><span data-l="ar" dir="rtl" lang="ar">رقم واتساب</span><input autocomplete="tel" inputmode="tel" name="phone" placeholder="+20 10 1234 5678" required="" type="tel"/></label>
 <div class="bx-lbl"><b data-l="en">Payment method</b><b data-l="ar" dir="rtl" lang="ar">طريقة الدفع</b>
 <div class="bx-pay"><label><input name="method" required="" type="radio" value="InstaPay"/> InstaPay</label><label><input name="method" type="radio" value="Mobile wallet"/> <span data-l="en">Mobile wallet</span><span data-l="ar" dir="rtl" lang="ar">محفظة موبايل</span></label><label><input name="method" type="radio" value="USDT"/> USDT</label><label><input name="method" type="radio" value="Binance Pay"/> Binance Pay</label></div></div>
-<div class="coupon-actions"><button class="btn" type="submit"><span data-l="en">Send order</span><span data-l="ar" dir="rtl" lang="ar">ابعت الطلب</span></button></div>
-<div class="coupon-status" hidden="" id="buy-status" role="status"></div>
+<div class="coupon-actions"><button class="btn" id="buy-send" type="submit"><span data-l="en">Send order</span><span data-l="ar" dir="rtl" lang="ar">ابعت الطلب</span></button></div>
+<p class="coupon-hint" id="buy-status" role="status" tabindex="-1" hidden=""></p>
 </form>
 <div data-l="en">
 <ol class="bx-strip" data-l="en"><li>Send the order</li><li>Pay the way you choose</li><li>The key arrives by email</li></ol>
@@ -428,33 +428,45 @@ if(!s){s=((navigator.language||navigator.userLanguage||'en').toLowerCase().index
   if(location.hash==='#ar')s='ar';
   set(s==='ar'?'ar':'en');
   bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
-  /* Ordering is OFF until the fake-order test passes. Flip to true only on Khaled's go-ahead. */
-  var ORDERING_ENABLED=true;
-  var ENDPOINT='https://api.web3forms.com/submit';
-  var FORM_KEY='28d88114-f115-4d25-839a-f4a492428b97';
-  var f=document.getElementById('buy-form'),st=document.getElementById('buy-status'),sendBtn=f.querySelector('button[type=submit]');
-  function say(en,ar){st.hidden=false;st.innerHTML='<span data-l="en">'+en+'</span><span data-l="ar" lang="ar" dir="rtl">'+ar+'</span>'}
-  f.addEventListener('submit',function(e){
+  })();
+</script>
+<script defer="" src="/mast.js?v=24"></script>
+<a aria-label="Book a session احجز جلسة" class="btn book-fab" href="../#book"><span data-l="en">Book a session</span><span data-l="ar" dir="rtl" lang="ar">احجز جلسة</span></a>
+<script>
+(function(){
+  var f=document.getElementById('buy-form'); if(!f) return;
+  var st=document.getElementById('buy-status');
+  var btn=document.getElementById('buy-send');
+  var EMAIL='zakstudioassistant@gmail.com';
+  var PRODUCT=f.getAttribute('data-product')||'Zak VO Chain';
+  var PRICE=f.getAttribute('data-price')||'$23.50 (EGP 1,270)';
+  function say(en,ar){ st.hidden=false; st.textContent='';
+    var a=document.createElement('span'); a.setAttribute('data-l','en'); a.textContent=en;
+    var b=document.createElement('span'); b.setAttribute('data-l','ar'); b.lang='ar'; b.dir='rtl'; b.textContent=ar;
+    st.appendChild(a); st.appendChild(b); if(st.focus) st.focus({preventScroll:true}); }
+  var EM=/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+  f.addEventListener('submit', function(e){
     e.preventDefault();
-    if(sendBtn.disabled)return;
-    if(!ORDERING_ENABLED){say('Ordering opens soon.','الطلب هيفتح قريب.');return}
-    var d={access_key:FORM_KEY,subject:'Zak VO Chain order',from_name:'Zak Voice order form',price_shown:'EGP '+document.getElementById('egp-en').textContent+' or USD 23.50 (50% launch discount off USD 47, ends 31 Dec 2026 Cairo time)',order_no:'ZVC-'+Date.now().toString(36).toUpperCase()};
-    new FormData(f).forEach(function(v,k){d[k]=v});
-    function mark(id,en,ar){var el=document.getElementById(id);if(!el)return;el.textContent=document.documentElement.getAttribute('data-lang')==='ar'?ar:en;el.classList.add('on')}
-    ['err-email','err-email2','err-phone'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('on')});
-    if(!d.email){mark('err-email','Enter your email.','اكتب إيميلك.');return}
-    if(!d.phone){mark('err-phone','WhatsApp number is missing.','رقم الواتساب ناقص.');return}
-    if(d.email.trim().toLowerCase()!==(d.email2||'').trim().toLowerCase()){mark('err-email2','The two emails do not match.','الإيميلين مش زي بعض.');return}
-    if(!d.method){say('Please fill every field.','من فضلك املا كل الخانات.');return}
-    delete d.email2;d.email=d.email.trim();d.replyto=d.email;
-    sendBtn.disabled=true;
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
-     .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
-     .then(function(res){if(!(res.ok&&String(res.j.success)==='true'))throw 0;say('Order '+d.order_no+' received for '+d.email+'. We will message you with payment details.','وصلنا الطلب '+d.order_no+' على '+d.email+'. هنكلمك ببيانات الدفع.');f.reset()})
-     .catch(function(){say('Could not send. Please message us on WhatsApp.','مقدرناش نبعت. كلمنا على واتساب.')})
-     .then(function(){sendBtn.disabled=false});
+    var email=(f.elements.email.value||'').trim();
+    var phone=(f.elements.phone.value||'').trim();
+    var m=f.querySelector('input[name="method"]:checked');
+    if(!email){ say('Enter your email.','اكتب إيميلك.'); f.elements.email.focus(); return; }
+    if(!EM.test(email)){ say('That email address does not look complete.','الإيميل ده مش كامل.'); f.elements.email.focus(); return; }
+    if(!phone){ say('Enter your WhatsApp number.','اكتب رقم الواتساب.'); f.elements.phone.focus(); return; }
+    if(!m){ say('Choose how you will pay.','اختار طريقة الدفع.'); return; }
+    var order='ZVC-'+Date.now().toString(36).toUpperCase();
+    if(btn) btn.disabled=true;
+    say('Sending your order\u2026','بنبعت طلبك\u2026');
+    fetch('/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({order_no:order,product:PRODUCT,price:PRICE,email:email,phone:phone,method:m.value,
+        botcheck:(f.elements.botcheck&&f.elements.botcheck.checked)?'yes':''})})
+    .then(function(r){ return r.json().catch(function(){return {ok:false};}).then(function(j){ if(!r.ok||!j.ok) throw new Error('send'); return j; }); })
+    .then(function(j){ if(btn) btn.disabled=false; f.reset();
+      say('Order '+j.order_no+' reached Zak. We will message you the payment details on WhatsApp, and your key goes to '+email+' by email.',
+          'طلبك '+j.order_no+' وصل لزاك. هنبعتلك بيانات الدفع على واتساب، والمفتاح هيوصلك على '+email+' بالإيميل.'); })
+    .catch(function(){ if(btn) btn.disabled=false;
+      say('The order did not send. Please try again, or message us on WhatsApp.','الطلب ما اتبعتش. جرّب تاني، أو كلّمنا على واتساب.'); });
   });
 })();
 </script>
-<script defer="" src="/mast.js?v=24"></script>
-<a aria-label="Book a session احجز جلسة" class="btn book-fab" href="../#book"><span data-l="en">Book a session</span><span data-l="ar" dir="rtl" lang="ar">احجز جلسة</span></a></body></html>
+</body></html>

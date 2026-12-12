@@ -1,8 +1,9 @@
-// Server-side delivery for the home-page booking brief.
+// Server-side delivery for the site's forms (home-page booking brief + order pages).
 // The Resend key lives in a Pages secret (RESEND_API_KEY); nothing secret reaches the page.
 const TO = 'zakstudioassistant@gmail.com';
 const CC = 'snake.bdf@gmail.com';
 const FROM = 'Zak Studio site <brief@zakvoice.com>';
+const METHODS = ['InstaPay', 'Mobile wallet', 'USDT', 'Binance Pay'];
 
 function out(obj, status) {
   return new Response(JSON.stringify(obj), {
@@ -12,11 +13,60 @@ function out(obj, status) {
 }
 const s = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 
+async function send(env, msg) {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify(Object.assign({ from: FROM, to: [TO], cc: [CC] }, msg))
+  });
+  return res.ok;
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   let d;
   try { d = await request.json(); } catch (e) { return out({ ok: false, error: 'bad-request' }, 400); }
 
+  // honeypot: bots fill it, humans never see it
+  if (s(d.company, 40) || s(d.botcheck, 10)) return out({ ok: true, order_no: s(d.order_no, 40) || undefined });
+
+  if (d && (d.order_no || d.method || d.product)) return order(env, d);
+  return brief(env, d);
+}
+
+async function order(env, d) {
+  const orderNo = s(d.order_no, 40) || 'ZVC-' + Date.now().toString(36).toUpperCase();
+  const product = s(d.product, 80) || 'Zak VO Chain';
+  const price = s(d.price, 60);
+  const email = s(d.email, 160);
+  const phone = s(d.phone, 40);
+  const method = s(d.method, 60);
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) return out({ ok: false, error: 'email' }, 400);
+  if (!phone || !/^[+0-9][0-9 ()-]{5,24}$/.test(phone)) return out({ ok: false, error: 'phone' }, 400);
+  if (METHODS.indexOf(method) < 0) return out({ ok: false, error: 'method' }, 400);
+
+  const lines = [
+    'Hi Zak, I would like to order ' + product + '.', '',
+    'Order: ' + orderNo,
+    'Product: ' + product,
+    'Price: ' + (price || 'as on the page'),
+    'Email for the key: ' + email,
+    'WhatsApp: ' + phone,
+    'Payment method: ' + method, '',
+    'Reply to this email to answer the buyer directly.'
+  ];
+
+  const ok = await send(env, {
+    to: [TO], cc: [CC], reply_to: email,
+    subject: 'Order ' + orderNo + ' - ' + product,
+    text: lines.join('\n')
+  });
+  if (!ok) return out({ ok: false, error: 'send' }, 502);
+  return out({ ok: true, order_no: orderNo });
+}
+
+async function brief(env, d) {
   const name = s(d.name, 120);
   const phone = s(d.phone, 40);
   const language = s(d.language, 40);
@@ -27,7 +77,6 @@ export async function onRequestPost(context) {
 
   if (!name || !phone || !language) return out({ ok: false, error: 'missing' }, 400);
   if (!/^[+0-9][0-9 ()-]{5,24}$/.test(phone)) return out({ ok: false, error: 'phone' }, 400);
-  if (s(d.company, 40)) return out({ ok: true }); // honeypot: accept and drop
 
   const lines = ['Hi Zak, I would like to book a session.', '', 'Name: ' + name, 'Phone: ' + phone, 'Language: ' + language];
   if (kind) lines.push('Type: ' + kind);
@@ -35,15 +84,7 @@ export async function onRequestPost(context) {
   if (deadline) lines.push('Deadline: ' + deadline);
   if (notes) lines.push('', notes);
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
-    body: JSON.stringify({
-      from: FROM, to: [TO], cc: [CC],
-      subject: 'Session booking: ' + name,
-      text: lines.join('\n')
-    })
-  });
-  if (!res.ok) return out({ ok: false, error: 'send' }, 502);
+  const ok = await send(env, { subject: 'Session booking: ' + name, text: lines.join('\n') });
+  if (!ok) return out({ ok: false, error: 'send' }, 502);
   return out({ ok: true });
 }
