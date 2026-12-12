@@ -870,5 +870,8 @@ html[data-theme="dark"] .mast-book:hover, html[data-theme="dark"] .mast-book:foc
 #headliner .bio-mobile .bm-ar{font-size:1.05rem;line-height:1.9}
 @media (max-width:860px){
   #headliner .headliner-copy{display:contents}
+  #headliner .bio-mobile{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center;text-align:center;margin-top:1.1em}
+  #headliner .bio-mobile .bm-en{max-width:32ch;text-align:center}
+  #headliner .bio-mobile .bm-ar{max-width:32ch;text-align:center}
   #headliner p.bio:not(.bio-long):not(.bio-ar):not(.bio-mobile){margin-top:calc(1em - clamp(20px,3vw,44px))}
 }
