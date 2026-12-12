@@ -846,7 +846,7 @@ html[data-theme="dark"] .mast-book:hover, html[data-theme="dark"] .mast-book:foc
 /* ---------- the demo section: layout (desktop) + the 4 December typography ---------- */
 #headliner .bio-ar a, #headliner .bio-ar a:visited{color:inherit!important;text-decoration:none!important;border-bottom:0!important;font-weight:inherit}
 @media (min-width:861px){
-  #headliner .headliner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"copy media";gap:clamp(20px,3vw,44px);align-items:start}
+  #headliner .headliner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"copy media";gap:clamp(20px,3vw,44px);align-items:start;border-top-width:8px}
   #headliner .headliner-media{grid-area:media;margin:0}
   #headliner .headliner-copy{grid-area:copy;display:flex;flex-direction:column;gap:0}
   #headliner .plate-cap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:2px solid var(--ink)}
@@ -855,9 +855,9 @@ html[data-theme="dark"] .mast-book:hover, html[data-theme="dark"] .mast-book:foc
 /* typography, exactly the values the demo section shipped with on 4 Dec 2026 (git 749f8a0) */
 /* the section heading, same size as 4 December: clamp(3.2rem,11vw,10rem) = 158.4px at 1440 */
 #headliner .sec-head{font-size:clamp(3.2rem,11vw,10rem)}
-#headliner .lede{font-family:var(--slab);font-weight:400;font-size:clamp(1.5rem,2.6vw,2.5rem);line-height:1.12;letter-spacing:0;text-transform:none;color:var(--ink);text-wrap:balance;margin:0 0 16px;padding:0 0 12px;border-bottom:1px solid var(--ink)}
+#headliner .lede{font-family:var(--slab);font-weight:400;font-size:clamp(1.5rem,2.6vw,2.5rem);line-height:1.12;letter-spacing:0;text-transform:none;color:var(--ink);text-wrap:balance;margin:0 0 14px;padding:0;border-bottom:0}
 #headliner .lede em{font-style:normal;color:var(--red)!important}
-#headliner .bio-long{font-size:1.2rem;line-height:1.5;max-width:38ch;margin:1em 0 0}
+#headliner .bio-long{font-size:1.75rem;line-height:1.5;max-width:540px;margin:1em 0 0}
 #headliner .bio-ar{font-size:1.05rem;line-height:1.9;max-width:38ch;margin:.8em 0 0;padding:0;border-bottom:0;text-align:right}
 #headliner p.bio:not(.bio-long):not(.bio-ar):not(.bio-mobile){display:block;font-family:inherit;font-size:1.2rem;font-weight:inherit;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--ink);padding:0;margin-top:1em}
 #headliner p.bio:not(.bio-long):not(.bio-ar):not(.bio-mobile)::before{content:none}
