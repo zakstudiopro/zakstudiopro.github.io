@@ -112,7 +112,7 @@
   /* one floating WhatsApp button, desktop only, above the book button in the corner */
   if (!document.querySelector('.wa-fab')) {
     var waStyle = document.createElement('style');
-    waStyle.textContent = '.wa-fab{position:fixed;right:24px;bottom:78px;z-index:965;display:inline-flex;width:56px;height:56px;border-radius:50%;background:#B3261E;color:#F6EFE0;border:2px solid #141414;box-shadow:0 8px 20px -10px rgba(20,20,20,.6);align-items:center;justify-content:center;text-decoration:none;transition:background 140ms ease,transform 140ms ease}'
+    waStyle.textContent = '.wa-fab{position:fixed;right:24px;bottom:24px;z-index:965;display:inline-flex;width:56px;height:56px;border-radius:50%;background:#B3261E;color:#F6EFE0;border:2px solid #141414;box-shadow:0 8px 20px -10px rgba(20,20,20,.6);align-items:center;justify-content:center;text-decoration:none;transition:background 140ms ease,transform 140ms ease}'
       + '.wa-fab:hover,.wa-fab:focus-visible{background:#141414;color:#F6EFE0}'
       + '.wa-fab:focus-visible{outline:3px solid #93b4f2;outline-offset:3px}'
       + '.wa-fab svg{width:27px;height:27px;display:block}';
