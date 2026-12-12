@@ -53,7 +53,7 @@ async function alert(env, rec, type) {
     'Order placed: ' + (rec.at || ''),
     'Resend message id: ' + (rec.resend_id || ''),
     '',
-    'Nothing has been sent to the buyer. Contact them on WhatsApp.'
+    'Nothing has been sent to the buyer; the buyer\'s WhatsApp number is above.'
   ];
   try {
     await fetch('https://api.resend.com/emails', {
