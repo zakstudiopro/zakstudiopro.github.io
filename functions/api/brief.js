@@ -81,7 +81,7 @@ async function order(env, d) {
     'Email for the key: ' + email,
     'WhatsApp: ' + phone,
     'Payment method: ' + method, '',
-    'Reply to this email to answer the buyer directly.'
+    'Reply-To is the buyer\'s address.'
   ];
 
   const sent = await send(env, {
