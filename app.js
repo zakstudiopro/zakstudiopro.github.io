@@ -330,7 +330,7 @@
     }).then(function () {
       form.reset();
       if (sendBtn) sendBtn.disabled = false;
-      say('ok', 'Your brief reached Zak. He writes back to you on the number you gave.');
+      say('ok', 'Your brief was received. Zak writes back to you on the number you gave.');
     }).catch(function () {
       if (sendBtn) sendBtn.disabled = false;
       say('err', 'The brief did not send. Please try again, or write to <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.');
