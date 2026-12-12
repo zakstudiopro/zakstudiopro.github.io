@@ -749,3 +749,10 @@ html[data-theme="dark"] a.go-book span, html[data-theme="dark"] a.go-book bdi{ba
 .band-bill b{font-weight:400;color:var(--red)}
 html[data-theme="dark"] .band-bill{color:var(--ink)}
 html[data-theme="dark"] img[data-invert]{filter:brightness(0) invert(1)}
+
+/* ---------- audit batch: equal cards, 44px footer links, night plate for the client strip ---------- */
+.shop-grid > .app-card, .shop-grid > .shop-card, .shop-grid > li > .app-card, .shop-grid > li > .shop-card,
+.shop-grid > article > .app-card, .shop-grid > article > .shop-card{height:100%}
+.app-card > .app-get:last-child, .shop-card > .shop-foot:last-child, .app-card > .btn:last-child{margin-top:auto}
+.foot-more a, .foot-links a{display:inline-flex;align-items:center;min-height:44px}
+html[data-theme="dark"] #clients .acts, html[data-theme="dark"] .acts-wrap .acts{background:rgba(240,231,212,.11);border-radius:12px;padding:16px 12px}
