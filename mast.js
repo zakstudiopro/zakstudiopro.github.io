@@ -95,4 +95,17 @@
 
   var brandRow = document.querySelector('.mast-in') || document.querySelector('.mast') || document.querySelector('.mast-navrow');
   if (brandRow) brandRow.appendChild(themeBtn);
+
+  var fab = document.querySelector('.book-fab');
+  if (fab) {
+    var lastY = window.scrollY, idle = null;
+    var wake = function () { fab.classList.remove('fab-quiet'); };
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (y > lastY + 8) fab.classList.add('fab-quiet');
+      else if (y < lastY - 8) wake();
+      lastY = y;
+      clearTimeout(idle); idle = setTimeout(wake, 700);
+    }, { passive: true });
+  }
 })();
