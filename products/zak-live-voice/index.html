@@ -639,6 +639,11 @@ if(!s){s=((navigator.language||navigator.userLanguage||'en').toLowerCase().index
 #buy-live .bx-pay label:has(input:checked){border-color:var(--red);background:#F6E7E3}
 #buy-live .bx-pay input{width:20px;height:20px;flex:none;margin:0}
 #buy-live .coupon-actions .btn{width:100%;height:56px;font-size:var(--fs-16);font-weight:700}
+/* the Live Voice column is narrower than the buy pages, so on phones the payment options stack */
+@media (max-width:420px){
+  #buy-live .bx-pay{grid-template-columns:1fr;gap:8px}
+  #buy-live .bx-pay label{min-height:52px}
+}
 html[data-theme="dark"] #buy-live .bx-pay, html[data-theme="dark"] #buy-live .bx-pay label{background:var(--stock-deep);color:var(--ink)}
 </style>
 </body>
