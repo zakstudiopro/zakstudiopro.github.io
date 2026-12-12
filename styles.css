@@ -745,7 +745,6 @@ html[data-theme="dark"] .btn span, html[data-theme="dark"] .btn bdi, html[data-t
 html[data-theme="dark"] a.go-book span, html[data-theme="dark"] a.go-book bdi{background:#B3261E;color:#F6EFE0}
 
 /* ---------- the bill line and black logos at night ---------- */
-.band-bill{color:var(--ink);font-family:var(--slab);font-weight:400;letter-spacing:0}
 .band-bill b{font-weight:400;color:var(--red)}
 html[data-theme="dark"] .band-bill{color:var(--ink)}
 html[data-theme="dark"] img[data-invert]{filter:brightness(0) invert(1)}
@@ -756,3 +755,7 @@ html[data-theme="dark"] img[data-invert]{filter:brightness(0) invert(1)}
 .app-card > .app-get:last-child, .shop-card > .shop-foot:last-child, .app-card > .btn:last-child{margin-top:auto}
 .foot-more a, .foot-links a{display:inline-flex;align-items:center;min-height:44px}
 html[data-theme="dark"] #clients .acts, html[data-theme="dark"] .acts-wrap .acts{background:rgba(240,231,212,.11);border-radius:12px;padding:16px 12px}
+
+/* ---------- the existing bill line, bigger ---------- */
+.lede{text-transform:uppercase;font-size:clamp(26px,4.6vw,72px);line-height:1;letter-spacing:0;color:var(--ink)}
+.lede em{font-style:normal;color:var(--red)}
