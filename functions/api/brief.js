@@ -14,12 +14,25 @@ function out(obj, status) {
 const s = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 
 async function send(env, msg) {
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
-    body: JSON.stringify(Object.assign({ from: FROM, to: [TO], cc: [CC] }, msg))
-  });
-  return res.ok;
+  // Any failure - network error, missing key, rejected sender, rate limit - must reach the page as
+  // ok:false, so nobody sees a success message for a message that never left.
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify(Object.assign({ from: FROM, to: [TO], cc: [CC] }, msg))
+    });
+    if (!res.ok) {
+      let why = '';
+      try { why = (await res.text()).slice(0, 300); } catch (e) {}
+      console.log('resend rejected: ' + res.status + ' ' + why);
+      return false;
+    }
+    return true;
+  } catch (e) {
+    console.log('resend threw: ' + (e && e.message));
+    return false;
+  }
 }
 
 export async function onRequestPost(context) {

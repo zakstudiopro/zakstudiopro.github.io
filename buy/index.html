@@ -462,8 +462,8 @@ if(!s){s=((navigator.language||navigator.userLanguage||'en').toLowerCase().index
         botcheck:(f.elements.botcheck&&f.elements.botcheck.checked)?'yes':''})})
     .then(function(r){ return r.json().catch(function(){return {ok:false};}).then(function(j){ if(!r.ok||!j.ok) throw new Error('send'); return j; }); })
     .then(function(j){ if(btn) btn.disabled=false; f.reset();
-      say('Order '+j.order_no+' reached Zak. We will message you the payment details on WhatsApp, and your key goes to '+email+' by email.',
-          'طلبك '+j.order_no+' وصل لزاك. هنبعتلك بيانات الدفع على واتساب، والمفتاح هيوصلك على '+email+' بالإيميل.'); })
+      say('Order '+j.order_no+' received. We will message you the payment details on WhatsApp, and your key goes to '+email+' by email.',
+          'طلبك '+j.order_no+' وصل. هنبعتلك بيانات الدفع على واتساب، والمفتاح هيوصلك على '+email+' بالإيميل.'); })
     .catch(function(){ if(btn) btn.disabled=false;
       say('The order did not send. Please try again, or message us on WhatsApp.','الطلب ما اتبعتش. جرّب تاني، أو كلّمنا على واتساب.'); });
   });
