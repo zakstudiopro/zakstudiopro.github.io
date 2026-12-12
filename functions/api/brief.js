@@ -26,12 +26,26 @@ async function send(env, msg) {
       let why = '';
       try { why = (await res.text()).slice(0, 300); } catch (e) {}
       console.log('resend rejected: ' + res.status + ' ' + why);
-      return false;
+      return { ok: false };
     }
-    return true;
+    let id = '';
+    try { const j = await res.json(); id = (j && j.id) || ''; } catch (e) {}
+    return { ok: true, id: id };
   } catch (e) {
     console.log('resend threw: ' + (e && e.message));
-    return false;
+    return { ok: false };
+  }
+}
+
+// Every accepted order is written to the ORDERS KV namespace before the page is told ok, so an
+// order cannot vanish: the record carries the provider message id that the webhook later matches.
+async function record(env, rec) {
+  if (!env || !env.ORDERS) { console.log('ORDERS binding missing, order not recorded'); return; }
+  try {
+    await env.ORDERS.put('order:' + rec.order_no, JSON.stringify(rec));
+    if (rec.resend_id) await env.ORDERS.put('msg:' + rec.resend_id, rec.order_no);
+  } catch (e) {
+    console.log('kv write failed: ' + (e && e.message));
   }
 }
 
@@ -70,12 +84,16 @@ async function order(env, d) {
     'Reply to this email to answer the buyer directly.'
   ];
 
-  const ok = await send(env, {
+  const sent = await send(env, {
     to: [TO], cc: [CC], reply_to: email,
     subject: 'Order ' + orderNo + ' - ' + product,
     text: lines.join('\n')
   });
-  if (!ok) return out({ ok: false, error: 'send' }, 502);
+  if (!sent.ok) return out({ ok: false, error: 'send' }, 502);
+  await record(env, {
+    order_no: orderNo, product: product, price: price, email: email, phone: phone,
+    method: method, at: new Date().toISOString(), resend_id: sent.id || '', status: 'accepted'
+  });
   return out({ ok: true, order_no: orderNo });
 }
 
@@ -97,7 +115,7 @@ async function brief(env, d) {
   if (deadline) lines.push('Deadline: ' + deadline);
   if (notes) lines.push('', notes);
 
-  const ok = await send(env, { subject: 'Session booking: ' + name, text: lines.join('\n') });
-  if (!ok) return out({ ok: false, error: 'send' }, 502);
+  const sent = await send(env, { subject: 'Session booking: ' + name, text: lines.join('\n') });
+  if (!sent.ok) return out({ ok: false, error: 'send' }, 502);
   return out({ ok: true });
 }
