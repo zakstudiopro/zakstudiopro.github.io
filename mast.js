@@ -108,4 +108,14 @@
       clearTimeout(idle); idle = setTimeout(wake, 700);
     }, { passive: true });
   }
+
+  var fabEl = document.querySelector('.book-fab');
+  if (fabEl && 'IntersectionObserver' in window) {
+    var near = 0;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { near += e.isIntersecting ? 1 : -1; if (near < 0) near = 0; });
+      fabEl.classList.toggle('fab-hidden', near > 0);
+    }, { rootMargin: '-40px 0px -40px 0px' });
+    [].slice.call(document.querySelectorAll('#demo-video, .headliner-media, #clients .acts, video')).forEach(function (el) { io.observe(el); });
+  }
 })();
