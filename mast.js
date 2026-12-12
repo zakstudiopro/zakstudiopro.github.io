@@ -1,30 +1,16 @@
 /* P1-3: one-row mobile header with a menu button, and the bottom book bar only after scrolling */
 (function () {
-  var fabHit = document.querySelector('.book-fab');
-  if (fabHit) {
-    var pending = false;
-    var checkFab = function () {
-      pending = false;
-      var r = fabHit.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      var els = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      var blocked = false;
-      for (var i = 0; i < els.length; i++) {
-        var e = els[i];
-        if (e === fabHit || fabHit.contains(e) || e.closest('.book-fab')) continue;
-        if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) { blocked = true; break; }
-        if (e.getAttribute && (e.getAttribute('role') === 'button' || e.hasAttribute('onclick'))) { blocked = true; break; }
-        if (e.textContent && e.textContent.trim()) { blocked = true; break; }
-      }
-      fabHit.classList.toggle('fab-hidden', blocked);
-    };
-    var queueFab = function () { if (!pending) { pending = true; requestAnimationFrame(checkFab); } };
-    window.addEventListener('scroll', queueFab, { passive: true });
-    window.addEventListener('resize', queueFab);
-    window.addEventListener('load', queueFab);
-    setInterval(queueFab, 600);
-    setTimeout(queueFab, 200);
-    setTimeout(queueFab, 1000);
+  var fabBtn = document.querySelector('.book-fab');
+  if (fabBtn) {
+    var lastY = window.scrollY, idle = null, away = false;
+    var show = function () { if (away) { away = false; fabBtn.classList.remove('fab-away'); } };
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY, d = y - lastY;
+      if (d > 6 && y > 120) { if (!away) { away = true; fabBtn.classList.add('fab-away'); } }
+      else if (d < -6) { show(); }
+      lastY = y;
+      clearTimeout(idle); idle = setTimeout(show, 600);
+    }, { passive: true });
   }
 
   var h = document.querySelector('header.mast');

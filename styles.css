@@ -795,3 +795,12 @@ html[data-theme="dark"] .lede em{color:#E4675A!important}
 html[data-theme="dark"] img[data-plate]{background:#EFE6D2;border-radius:10px;padding:8px;box-sizing:content-box}
 /* ---------- the floating button clears the fixed bottom bars on small screens ---------- */
 @media (max-width: 820px){ .book-fab{ bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important } }
+
+/* ---------- the book button: in the bar on mobile, a quiet corner button on desktop ---------- */
+.book-fab{transition:opacity 180ms ease,transform 180ms ease!important}
+.book-fab.fab-away{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important}
+.book-fab.fab-hidden{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+@media (min-width:821px){
+  .book-fab{left:auto!important;right:14px!important;transform:none!important;bottom:22px!important;min-height:40px!important;padding:0 14px!important;font-size:var(--fs-14)!important;box-shadow:none!important}
+}
+@media (max-width:820px){ .book-fab{display:none!important} }
