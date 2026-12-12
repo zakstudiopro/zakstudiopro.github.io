@@ -111,4 +111,13 @@
 
 
 
+
+  var mastIn = document.querySelector('.mast-in');
+  if (mastIn && !mastIn.querySelector('.mast-book')) {
+    var bookA = document.createElement('a');
+    bookA.className = 'mast-book';
+    bookA.href = '/#book';
+    bookA.textContent = 'Book a session';
+    mastIn.appendChild(bookA);
+  }
 })();
