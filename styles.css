@@ -757,7 +757,7 @@ html[data-theme="dark"] img[data-invert]{filter:brightness(0) invert(1)}
 html[data-theme="dark"] #clients .acts, html[data-theme="dark"] .acts-wrap .acts{background:rgba(240,231,212,.11);border-radius:12px;padding:16px 12px}
 
 /* ---------- the existing bill line, bigger ---------- */
-.lede{grid-column:1/-1;font-family:var(--gothic);font-weight:400;text-transform:uppercase;line-height:1.18;letter-spacing:.015em;color:var(--ink);font-size:clamp(15px,1.6vw,23px);margin:20px 0 28px;max-width:none}
+.lede{grid-column:1/-1;font-family:var(--gothic);font-weight:400;text-transform:uppercase;line-height:1.2;letter-spacing:.015em;color:var(--ink);font-size:clamp(21px,2.2vw,32px);margin:20px 0 28px;max-width:none}
 .lede em{font-style:normal;color:var(--red)}
 
 /* ---------- night contrast: floating button, buy bars, badges ---------- */
