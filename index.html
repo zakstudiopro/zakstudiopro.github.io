@@ -789,8 +789,9 @@ document.documentElement.setAttribute('data-theme-mode',mode);
 <h2 class="fit" data-fit="" id="book-h">Book a session</h2>
 <p class="book-sub"><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg><span>Arabic. English. Recorded and mixed.</span><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg></p>
 <form class="coupon" id="book-form" novalidate="">
+<input aria-hidden="true" autocomplete="off" name="company" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" tabindex="-1" type="text"/>
 <h3>Send the brief</h3>
-<p>Fill in what you know, then send it from your own mail app. Zak gets the brief by email and writes back to you on the number you give.</p>
+<p>Fill in what you know, then send it. Zak gets the brief by email and writes back to you on the number you give.</p>
 <div class="fields">
 <div class="field"><label for="f-name">Your name</label><input autocomplete="name" id="f-name" name="name" required="" type="text"/></div>
 <div class="field full"><label for="f-phone">Your phone number (WhatsApp if you can)</label><input autocomplete="tel" id="f-phone" inputmode="tel" name="phone" placeholder="+20 10 1234 5678" required="" type="tel"/></div>
@@ -811,10 +812,10 @@ document.documentElement.setAttribute('data-theme-mode',mode);
 <div class="field full"><label for="f-notes">Anything else</label><textarea id="f-notes" name="notes" placeholder="Tone, dialect, where it will run"></textarea></div>
 </div>
 <div class="coupon-actions">
-<button class="btn" id="book-email" type="button">Send the brief by email</button>
+<button class="btn" id="book-email" type="button">Send the brief</button>
 <a class="btn line" href="https://api.whatsapp.com/send?phone=201016081474" rel="noreferrer" target="_blank">Just chat on WhatsApp</a>
 </div>
-<p class="coupon-hint">This opens your own mail app with the brief already written. You press send there, from your own address.</p>
+<p class="coupon-hint">It goes straight to Zak from the site. You do not need a mail app.</p>
 <p aria-live="polite" class="coupon-status" hidden="" id="book-status" role="status" tabindex="-1"></p>
 <p class="coupon-note">This site stores nothing and sends nothing by itself. The button above opens your own mail app with the brief filled in, and you press send there. WhatsApp opens your own WhatsApp.</p>
 </form>
@@ -831,7 +832,7 @@ document.documentElement.setAttribute('data-theme-mode',mode);
 </div>
 </div>
 <nav aria-label="More" class="foot-more"><a href="/rates/">Rates</a><a href="/terms/">T&amp;C</a><a href="/khaled-zaki/">Khaled Zaki</a></nav></footer>
-<script defer="" src="app.js?v=1797100000"></script>
+<script defer="" src="app.js?v=1797200000"></script>
 <script>
 (function(){
   document.querySelectorAll('.bill-group').forEach(function(g){

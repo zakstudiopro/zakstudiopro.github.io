@@ -300,16 +300,45 @@
     statusEl.focus({ preventScroll: true });
     if (statusEl.scrollIntoView) statusEl.scrollIntoView({ block: 'nearest' });
   }
-  /* the brief leaves the page only through the visitor's own mail app */
-  function openMail() {
+  /* the brief goes to Zak from the site's own server, so nobody has to open a mail app */
+  var sendBtn = document.getElementById('book-email');
+  function sendBrief() {
     var text = brief(); if (!text) return false;
-    var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Session booking') + '&body=' + encodeURIComponent(text);
-    say('note', 'Your brief is ready in your mail app. Press send there, and it reaches Zak. Until you press send nothing has been sent. If no mail app opened, write to <a href="mailto:' + EMAIL + '">' + EMAIL + '</a> and paste the brief in.');
-    location.href = href;
+    var el = form.elements;
+    var hp = el.namedItem('company');
+    var pick = function (n) { var x = form.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ''; };
+    if (sendBtn) sendBtn.disabled = true;
+    say('note', 'Sending your brief\u2026');
+    fetch('/api/brief', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: el.namedItem('name').value.trim(),
+        phone: el.namedItem('phone').value.trim(),
+        language: pick('language'),
+        kind: pick('kind'),
+        length: (el.namedItem('length') || { value: '' }).value.trim(),
+        deadline: el.namedItem('deadline').value,
+        notes: el.namedItem('notes').value.trim(),
+        company: hp ? hp.value : ''
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return { ok: false }; }).then(function (j) {
+        if (!r.ok || !j.ok) throw new Error('send');
+        return j;
+      });
+    }).then(function () {
+      form.reset();
+      if (sendBtn) sendBtn.disabled = false;
+      say('ok', 'Your brief reached Zak. He writes back to you on the number you gave.');
+    }).catch(function () {
+      if (sendBtn) sendBtn.disabled = false;
+      say('err', 'The brief did not send. Please try again, or write to <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.');
+    });
     return true;
   }
-  form.addEventListener('submit', function (e) { e.preventDefault(); openMail(); });
-  emailBtn.addEventListener('click', function () { openMail(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); sendBrief(); });
+  emailBtn.addEventListener('click', function () { sendBrief(); });
   form.addEventListener('input', function (e) { if (e.target.name === 'name' && e.target.value.trim()) setErr(e.target, ''); });
   form.addEventListener('change', function (e) { if (e.target.name === 'language') setErr(e.target, ''); });
   var dl = form.elements.deadline; if (dl) dl.min = new Date().toISOString().slice(0, 10);
