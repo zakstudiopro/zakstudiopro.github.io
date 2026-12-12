@@ -839,5 +839,6 @@ html[data-theme="dark"] .mast-book:hover, html[data-theme="dark"] .mast-book:foc
   header.mast .mast-links a{white-space:nowrap;font-size:var(--fs-14)}
   header.mast .mast-in > .mast-book{position:static;transform:none;order:2;flex:0 0 auto}
   header.mast .mast-in > .theme-btn{position:static;transform:none;order:3;flex:0 0 auto}
-  header.mast .mast-in > .theme-btn{min-width:93px;justify-content:center}
+  header.mast .mast-in > .theme-btn{width:44px;min-width:44px;padding:0;justify-content:center}
+  header.mast .mast-in > .theme-btn .tb-txt{display:none}
 }
