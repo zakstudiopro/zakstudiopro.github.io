@@ -48,7 +48,7 @@ document.documentElement.setAttribute('data-theme-mode',mode);
 <meta content="#e9e1cf" name="theme-color"/>
 <link href="../logo.png" rel="icon"/>
 <link as="font" crossorigin="" href="../assets/fonts/league-gothic-400-latin.woff2" rel="preload" type="font/woff2"/>
-<link href="../styles.css?v=nm19" rel="stylesheet"/>
+<link href="../styles.css?v=nm20" rel="stylesheet"/>
 <style>:root{--fs-14:14px;--fs-16:16px;--fs-20:20px;--fs-28:28px;--fs-44:44px}
 @font-face { font-family: "League Gothic"; font-weight: 400; font-display: swap; src: url("../assets/fonts/league-gothic-400-latin.woff2") format("woff2"); }
 @font-face { font-family: "Alfa Slab One"; font-weight: 400; font-display: swap; src: url("../assets/fonts/alfa-slab-one-400-latin.woff2") format("woff2"); }
@@ -223,6 +223,14 @@ html[data-theme="dark"] .shop-badge a, html[data-theme="dark"] .shop-badge span,
 html[data-theme="dark"] div.dl a.dlbtn, html[data-theme="dark"] div.dl a.dlbtn span{background:#F0E7D4;color:#141414}
 html[data-theme="dark"] .btn span, html[data-theme="dark"] .btn bdi, html[data-theme="dark"] a.btn span, html[data-theme="dark"] button.btn span{color:inherit}
 html[data-theme="dark"] a.go-book span, html[data-theme="dark"] a.go-book bdi{background:#B3261E;color:#F6EFE0}
+
+/* ---------- night contrast: floating button, buy bars, badges ---------- */
+html[data-theme="dark"] a.book-fab, html[data-theme="dark"] a.book-fab *, html[data-theme="dark"] .btn.book-fab,
+html[data-theme="dark"] .btn.book-fab *{background:#B3261E;color:#F6EFE0;border-color:#F0E7D4}
+html[data-theme="dark"] a.pbar-buy, html[data-theme="dark"] a.pbar-buy *, html[data-theme="dark"] .pbar-buy{background:#B3261E;color:#F6EFE0}
+html[data-theme="dark"] .app-beta, html[data-theme="dark"] .app-beta *{background:#B3261E;color:#F6EFE0}
+html[data-theme="dark"] a.app-get, html[data-theme="dark"] a.app-get *, html[data-theme="dark"] a.app-get span bdi{background:#F0E7D4;color:#141414}
+html[data-theme="dark"] div.dl a.dlbtn, html[data-theme="dark"] div.dl a.dlbtn *{background:#F0E7D4;color:#141414}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"Zak Studio Voice-Over Processing Guide","inLanguage":["en","ar"],"author":[{"@type":"Person","name":"Khaled Zaki"},{"@type":"Person","name":"Ali Emara"}],"isAccessibleForFree":true,"url":"https://zakvoice.com/guide/","publisher":{"@type":"Organization","name":"Zak Studio","url":"https://zakvoice.com/"}}</script>
 <script type="application/ld+json">{
