@@ -122,4 +122,27 @@
     }, { rootMargin: '-40px 0px -40px 0px' });
     [].slice.call(document.querySelectorAll('#demo-video, .headliner-media, #clients .acts, video')).forEach(function (el) { io.observe(el); });
   }
+
+  var fabEl2 = document.querySelector('.book-fab');
+  if (fabEl2) {
+    var anyActiveUnder = function () {
+      var f = fabEl2.getBoundingClientRect();
+      var hit = false;
+      var list = document.querySelectorAll('a,button,input,select,textarea,[role="button"]');
+      for (var i = 0; i < list.length; i++) {
+        var e = list[i];
+        if (e === fabEl2 || fabEl2.contains(e)) continue;
+        var r = e.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        if (r.bottom < f.top || r.top > f.bottom || r.right < f.left || r.left > f.right) continue;
+        hit = true; break;
+      }
+      fabEl2.classList.toggle('fab-hidden', hit);
+    };
+    window.addEventListener('scroll', anyActiveUnder, { passive: true });
+    window.addEventListener('resize', anyActiveUnder);
+    window.addEventListener('load', anyActiveUnder);
+    setTimeout(anyActiveUnder, 300);
+    setTimeout(anyActiveUnder, 1200);
+  }
 })();
