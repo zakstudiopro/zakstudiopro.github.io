@@ -743,3 +743,9 @@ html[data-theme="dark"] .shop-badge a, html[data-theme="dark"] .shop-badge span,
 html[data-theme="dark"] div.dl a.dlbtn, html[data-theme="dark"] div.dl a.dlbtn span{background:#F0E7D4;color:#141414}
 html[data-theme="dark"] .btn span, html[data-theme="dark"] .btn bdi, html[data-theme="dark"] a.btn span, html[data-theme="dark"] button.btn span{color:inherit}
 html[data-theme="dark"] a.go-book span, html[data-theme="dark"] a.go-book bdi{background:#B3261E;color:#F6EFE0}
+
+/* ---------- the bill line and black logos at night ---------- */
+.band-bill{color:var(--ink);font-family:var(--slab);font-weight:400;letter-spacing:0}
+.band-bill b{font-weight:400;color:var(--red)}
+html[data-theme="dark"] .band-bill{color:var(--ink)}
+html[data-theme="dark"] img[data-invert]{filter:brightness(0) invert(1)}
