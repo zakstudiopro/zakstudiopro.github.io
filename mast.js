@@ -1,8 +1,7 @@
 /* P1-3: one-row mobile header with a menu button, and the bottom book bar only after scrolling */
 (function () {
   var h = document.querySelector('header.mast');
-  if (!h) return;
-  var inner = h.querySelector('.mast-in') || h.querySelector('.mast-navrow') || h;
+  var inner = h ? (h.querySelector('.mast-in') || h.querySelector('.mast-navrow') || h) : null;
   var mini = h.querySelector('.mast-mini');
   if (inner && mini && !inner.querySelector('.mast-burger')) {
     mini.id = 'mast-menu';
