@@ -50,7 +50,11 @@
   /* day / night switch: Auto, Day, Night */
   var MODES = ['auto', 'light', 'dark'];
   var LABEL = { auto: 'Auto', light: 'Day', dark: 'Night' };
-  var ICON = { auto: '\u25D0', light: '\u2600', dark: '\u263E' };
+  var ICON = {
+    auto: '<svg class="tb-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8.1"/><path d="M12 3.9a8.1 8.1 0 0 1 0 16.2z" fill="currentColor" stroke="none"/></svg>',
+    light: '<svg class="tb-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.9v2.5M12 18.6v2.5M2.9 12h2.5M18.6 12h2.5M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/></svg>',
+    dark: '<svg class="tb-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+  };
   var themeBtn = document.createElement('button');
   themeBtn.id = 'zs-theme-btn';
   themeBtn.className = 'theme-btn';
@@ -69,7 +73,7 @@
     themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     themeBtn.setAttribute('aria-label', 'Colour theme: ' + LABEL[mode] + '. Switch to ' + LABEL[MODES[(MODES.indexOf(mode) + 1) % 3]] + '.');
     themeBtn.title = 'Colour theme: ' + LABEL[mode];
-    themeBtn.innerHTML = '<span aria-hidden="true">' + ICON[mode] + '</span><span class="tb-txt">' + LABEL[mode] + '</span>';
+    themeBtn.innerHTML = ICON[mode] + '<span class="tb-txt">' + LABEL[mode] + '</span>';
   }
   function setMode(mode, remember) {
     var theme = mode === 'auto' ? (systemDark() ? 'dark' : 'light') : mode;
