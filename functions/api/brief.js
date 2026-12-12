@@ -1,7 +1,7 @@
 // Server-side delivery for the site's forms (home-page booking brief + order pages).
 // The Resend key lives in a Pages secret (RESEND_API_KEY); nothing secret reaches the page.
 const TO = 'zakstudioassistant@gmail.com';
-const CC = 'snake.bdf@gmail.com';
+const CC = ['snake.bdf@gmail.com', 'zakcloud001@gmail.com'];
 const FROM = 'Zak Studio site <brief@zakvoice.com>';
 const METHODS = ['InstaPay', 'Mobile wallet', 'USDT', 'Binance Pay'];
 
@@ -20,7 +20,7 @@ async function send(env, msg) {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
-      body: JSON.stringify(Object.assign({ from: FROM, to: [TO], cc: [CC] }, msg))
+      body: JSON.stringify(Object.assign({ from: FROM, to: [TO], cc: CC }, msg))
     });
     if (!res.ok) {
       let why = '';
@@ -85,7 +85,7 @@ async function order(env, d) {
   ];
 
   const sent = await send(env, {
-    to: [TO], cc: [CC], reply_to: email,
+    to: [TO], cc: CC, reply_to: email,
     subject: 'Order ' + orderNo + ' - ' + product,
     text: lines.join('\n')
   });

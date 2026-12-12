@@ -2,7 +2,7 @@
 // Pages secret RESEND_WEBHOOK_SECRET and is never in the repo.
 // On bounced / complained the order record in KV is marked and an alert email goes to Zak.
 const TO = 'zakstudioassistant@gmail.com';
-const CC = 'snake.bdf@gmail.com';
+const CC = ['snake.bdf@gmail.com', 'zakcloud001@gmail.com'];
 const FROM = 'Zak Studio site <brief@zakvoice.com>';
 
 function out(obj, status) {
@@ -60,7 +60,7 @@ async function alert(env, rec, type) {
       method: 'POST',
       headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
       body: JSON.stringify({
-        from: FROM, to: [TO], cc: [CC],
+        from: FROM, to: [TO], cc: CC,
         subject: 'BOUNCE: order ' + rec.order_no + ' did not reach the inbox',
         text: lines.join('\n')
       })
