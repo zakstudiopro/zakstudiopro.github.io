@@ -843,7 +843,7 @@ document.documentElement.setAttribute('data-theme-mode',mode);
     rest.forEach(function(x){x.classList.add('is-hidden')});
     var b=document.createElement('button');
     b.type='button'; b.className='show-all';
-    b.textContent='Show all '+items.length+' · اعرض الكل ('+items.length+')';
+    b.innerHTML='<span data-l="en">Show all '+items.length+'</span><span data-l="ar" dir="rtl" lang="ar">اعرض الكل ('+items.length+')</span>';
     b.addEventListener('click',function(){rest.forEach(function(x){x.classList.remove('is-hidden')});b.remove()});
     ul.parentNode.insertBefore(b, ul.nextSibling);
   });
