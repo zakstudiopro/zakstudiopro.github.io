@@ -443,7 +443,11 @@ if(!s){s=((navigator.language||navigator.userLanguage||'en').toLowerCase().index
   function say(en,ar){ st.hidden=false; st.textContent='';
     var a=document.createElement('span'); a.setAttribute('data-l','en'); a.textContent=en;
     var b=document.createElement('span'); b.setAttribute('data-l','ar'); b.lang='ar'; b.dir='rtl'; b.textContent=ar;
-    st.appendChild(a); st.appendChild(b); if(st.focus) st.focus({preventScroll:true}); }
+    st.appendChild(a); st.appendChild(b);
+    var fab=document.querySelector('.book-fab');
+    st.style.scrollMarginBottom=((fab?fab.offsetHeight:0)+20)+'px';
+    if(st.focus) st.focus({preventScroll:true});
+    if(st.scrollIntoView) st.scrollIntoView({block:'nearest'}); }
   var EM=/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
   f.addEventListener('submit', function(e){
     e.preventDefault();
