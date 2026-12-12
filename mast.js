@@ -111,10 +111,14 @@
 
   var fabEl = document.querySelector('.book-fab');
   if (fabEl && 'IntersectionObserver' in window) {
-    var near = 0;
+    var seen = [];
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { near += e.isIntersecting ? 1 : -1; if (near < 0) near = 0; });
-      fabEl.classList.toggle('fab-hidden', near > 0);
+      entries.forEach(function (e) {
+        var i = seen.indexOf(e.target);
+        if (e.isIntersecting && i < 0) seen.push(e.target);
+        if (!e.isIntersecting && i >= 0) seen.splice(i, 1);
+      });
+      fabEl.classList.toggle('fab-hidden', seen.length > 0);
     }, { rootMargin: '-40px 0px -40px 0px' });
     [].slice.call(document.querySelectorAll('#demo-video, .headliner-media, #clients .acts, video')).forEach(function (el) { io.observe(el); });
   }
