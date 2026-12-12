@@ -47,11 +47,8 @@
     window.addEventListener('scroll', upd, { passive: true });
   }
 
-  /* day / night switch: Auto, Day, Night */
-  var MODES = ['auto', 'light', 'dark'];
-  var LABEL = { auto: 'Auto', light: 'Day', dark: 'Night' };
+  /* day / night switch: the icon shows the theme in use, a tap flips it */
   var ICON = {
-    auto: '<svg class="tb-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8.1"/><path d="M12 3.9a8.1 8.1 0 0 1 0 16.2z" fill="currentColor" stroke="none"/></svg>',
     light: '<svg class="tb-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.9v2.5M12 18.6v2.5M2.9 12h2.5M18.6 12h2.5M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/></svg>',
     dark: '<svg class="tb-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
   };
@@ -62,28 +59,28 @@
 
   function currentMode() {
     var m = document.documentElement.getAttribute('data-theme-mode');
-    return MODES.indexOf(m) >= 0 ? m : 'auto';
+    return (m === 'light' || m === 'dark') ? m : 'auto';
   }
   function systemDark() {
     return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   }
   function applyTheme(theme, mode) {
+    var dark = theme === 'dark';
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.setAttribute('data-theme-mode', mode);
-    themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-    themeBtn.setAttribute('aria-label', 'Colour theme: ' + LABEL[mode] + '. Switch to ' + LABEL[MODES[(MODES.indexOf(mode) + 1) % 3]] + '.');
-    themeBtn.title = 'Colour theme: ' + LABEL[mode];
-    themeBtn.innerHTML = ICON[mode] + '<span class="tb-txt">' + LABEL[mode] + '</span>';
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', dark ? 'Night mode on. Switch to day.' : 'Day mode on. Switch to night.');
+    themeBtn.title = dark ? 'Night' : 'Day';
+    themeBtn.innerHTML = dark ? ICON.dark : ICON.light;
   }
-  function setMode(mode, remember) {
-    var theme = mode === 'auto' ? (systemDark() ? 'dark' : 'light') : mode;
-    applyTheme(theme, mode);
-    if (remember) { try { localStorage.setItem('zs-theme', mode); } catch (e) {} }
+  function setTheme(theme, remember) {
+    applyTheme(theme, theme);
+    if (remember) { try { localStorage.setItem('zs-theme', theme); } catch (e) {} }
   }
-  applyTheme(document.documentElement.getAttribute('data-theme') || 'light', currentMode());
+  /* before anyone taps, the page's own script has already resolved the device default */
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', currentMode());
   themeBtn.addEventListener('click', function () {
-    var next = MODES[(MODES.indexOf(currentMode()) + 1) % 3];
-    setMode(next, true);
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
   });
 
   /* ambient light, only in Auto and only where the browser offers it */
