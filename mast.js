@@ -56,7 +56,9 @@
     themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     themeBtn.setAttribute('aria-label', 'Colour theme: ' + LABEL[mode] + '. Switch to ' + LABEL[MODES[(MODES.indexOf(mode) + 1) % 3]] + '.');
     themeBtn.title = 'Colour theme: ' + LABEL[mode];
-    themeBtn.innerHTML = '<span aria-hidden="true">' + ICON[mode] + '</span><span class="tb-txt">' + LABEL[mode] + '</span>';
+    themeBtn.innerHTML = (theme === 'dark'
+      ? '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20.7 14.3A8.5 8.5 0 0 1 9.7 3.3a8.5 8.5 0 1 0 11 11z"/></svg>'
+      : '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></g></svg>');
   }
   function setMode(mode, remember) {
     var theme = mode === 'auto' ? (systemDark() ? 'dark' : 'light') : mode;
