@@ -218,6 +218,11 @@ html[lang="ar"] .mast-navrow .mast-links a{font-family:var(--ar-text);font-size:
  .foot-more{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;padding:18px 12px 40px;border-top:2px solid var(--ink)}
  .foot-more a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--fs-14);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);text-decoration:none}
  html[lang="ar"] .foot-more a{font-family:var(--ar-text);letter-spacing:0;text-transform:none;font-size:var(--fs-14)}
+/* clickable affordances */
+a,button,summary,[role="button"]{cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.nav a.nl:hover,.nav a.nl:focus-visible{background:var(--stock-deep);color:var(--red);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.foot-more a:hover,.foot-more a:focus-visible,.footer a:hover,.footer a:focus-visible,.fsite a:hover,.fsite a:focus-visible,.meta a:hover,.meta a:focus-visible{color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 }
 
 /* P1-3: this page carries its own CSS, so the one-row 64px mobile header lives here */
@@ -254,12 +259,15 @@ button{min-height:44px}
 .dlbtn .zk-load-sm{display:none;width:34px;height:34px}
 .dlbtn.is-busy .zk-load-sm{display:inline-block}
 
-.rt-more{margin:26px 0 0;border-top:2px solid var(--ink);padding-top:10px}
-.rt-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;font-family:var(--slab);font-size:var(--fs-16);letter-spacing:.04em}
+.rt-more{margin:26px 0 0;border-top:2px solid var(--ink);padding-top:14px}
+.rt-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;border:2px solid var(--ink);background:var(--stock);font-family:var(--slab);font-size:var(--fs-16);font-weight:400;letter-spacing:.08em;text-transform:uppercase;transition:background .14s ease,color .14s ease,box-shadow .14s ease,transform .14s ease}
 .rt-more>summary::-webkit-details-marker{display:none}
-.rt-more>summary::before{content:"+";font-size:var(--fs-20);line-height:1}
-.rt-more[open]>summary::before{content:"\2013"}
-.rt-more[lang="ar"]>summary{font-family:var(--ar-text)}
+.rt-more>summary::after{content:"";flex:0 0 auto;width:10px;height:10px;margin-inline-start:auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .18s ease}
+.rt-more[open]>summary::after{transform:rotate(-135deg)}
+.rt-more>summary:hover{background:var(--ink);color:var(--stock);box-shadow:4px 4px 0 var(--red)}
+.rt-more>summary:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--red)}
+.rt-more>summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.rt-more[lang="ar"]>summary{font-family:var(--ar-text);text-transform:none;letter-spacing:0}
 .card{min-height:220px;display:flex;flex-direction:column;gap:6px}
 .price{font-size:var(--fs-44);line-height:1.05}
 .seg button{min-height:44px;font-size:var(--fs-14);padding:0 16px}
@@ -696,6 +704,12 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 <td class="pdur" data-label="Typical Duration">1 hr+; custom quote for full projects</td>
 </tr>
 <tr>
+<td class="pname" data-label="Project Type">Audiobooks · per finished hour</td>
+<td data-label="Modifier">Long-form</td>
+<td class="pprice cur" data-egp="21,600 L.E." data-label="Rate / Min" data-usd="$400">$400</td>
+<td class="pdur" data-label="Typical Duration">1 hr+</td>
+</tr>
+<tr>
 <td class="pname" data-label="Project Type">IVR / Phone System Prompts</td>
 <td data-label="Modifier">Per prompt</td>
 <td class="pprice cur" data-egp="2,000 – 3,000 /prompt" data-label="Rate / Min" data-usd="$36 – $58 /prompt">$36 – $58 /prompt</td>
@@ -734,6 +748,7 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 </tbody>
 </table>
 </div>
+<p class="tbl-note"><b>Audiobooks:</b> priced per finished hour of delivered audio, not recording time. Includes editing and mastering to ACX specs.</p>
 </section><section id="licensing">
 <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Usage License Fees</h2></div>
 <p class="sec-sub">Applied on top of the recording fee — the usage period begins from the delivery date.</p>
@@ -1027,6 +1042,12 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 <td class="pdur" data-label="المدة المعتادة">+1 ساعة؛ تسعير خاص للمشاريع الكاملة</td>
 </tr>
 <tr>
+<td class="pname" data-label="نوع المشروع">الكتب الصوتية · بالساعة النهائية</td>
+<td data-label="المعامل">سرد طويل</td>
+<td class="pprice cur" data-egp="21,600 ج.م" data-label="السعر / ساعة" data-usd="$400">$400</td>
+<td class="pdur" data-label="المدة المعتادة">+1 ساعة</td>
+</tr>
+<tr>
 <td class="pname" data-label="نوع المشروع">رد آلي IVR / رسائل هاتفية</td>
 <td data-label="المعامل">بالرسالة</td>
 <td class="pprice cur" data-egp="2,000 – 3,000 /رسالة" data-label="السعر / دقيقة" data-usd="$36 – $58 /رسالة">$36 – $58 /رسالة</td>
@@ -1065,6 +1086,7 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 </tbody>
 </table>
 </div>
+<p class="tbl-note"><b>الكتب الصوتية:</b> السعر على الساعة النهائية من الصوت المسلَّم، لا على وقت التسجيل. شامل التعديل والماسترنج على مواصفات ACX.</p>
 </section><section id="ar-licensing">
 <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">رسوم تراخيص الاستخدام</h2></div>
 <p class="sec-sub">تُضاف فوق أجر التسجيل — وتبدأ فترة الاستخدام من تاريخ التسليم.</p>
