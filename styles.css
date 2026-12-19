@@ -898,3 +898,10 @@ html[data-theme="dark"] .mast-book:hover, html[data-theme="dark"] .mast-book:foc
 /* ZAK'S DEMO: the name in the Arabic line, in the heading's accent red */
 #headliner .bio-ar .ar-name,
 #headliner .bio-mobile .bm-ar .ar-name{font-style:normal;color:var(--red)}
+
+/* ZAK'S DEMO, phone: the two paragraphs stack, centred, on the breaks they already have */
+@media (max-width:860px){
+  #headliner .bio-mobile{display:block;text-align:center}
+  #headliner .bio-mobile .bm-en{display:block;width:calc(50% - 7px);max-width:none;margin:0 auto;text-align:center}
+  #headliner .bio-mobile .bm-ar{display:block;width:calc(50% - 7px);max-width:none;margin:.6em auto 0;text-align:center}
+}
