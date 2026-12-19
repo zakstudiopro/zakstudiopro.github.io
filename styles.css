@@ -883,3 +883,10 @@ html[data-theme="dark"] .mast-book:hover, html[data-theme="dark"] .mast-book:foc
 #headliner .bio-mobile .bm-en{font-family:var(--slab)}
 #headliner .bio-ar,
 #headliner .bio-mobile .bm-ar{font-family:var(--ar-display)}
+
+/* ZAK'S DEMO: the paragraph takes the heading's typographic setting */
+#headliner .bio-long,
+#headliner .bio-mobile .bm-en{line-height:1.12;letter-spacing:0}
+#headliner .bio-ar,
+#headliner .bio-mobile .bm-ar{line-height:1.12;letter-spacing:0}
+#headliner .bio-ar{text-align:left}
