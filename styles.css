@@ -877,3 +877,9 @@ html[data-theme="dark"] .mast-book:hover, html[data-theme="dark"] .mast-book:foc
   #headliner .bio-mobile .bm-ar{max-width:none;text-align:right;font-size:clamp(10px,3.05vw,11px);line-height:1.5}
   #headliner p.bio:not(.bio-long):not(.bio-ar):not(.bio-mobile){margin-top:calc(1em - clamp(20px,3vw,44px))}
 }
+
+/* ZAK'S DEMO: the paragraph under the heading takes the heading's face */
+#headliner .bio-long,
+#headliner .bio-mobile .bm-en{font-family:var(--slab)}
+#headliner .bio-ar,
+#headliner .bio-mobile .bm-ar{font-family:var(--ar-display)}
