@@ -917,3 +917,6 @@ html[data-theme="dark"] .mast-book:hover, html[data-theme="dark"] .mast-book:foc
   #headliner .plate-cap{flex-direction:column;align-items:center;justify-content:center;gap:8px}
   #headliner .plate-cap strong{font-size:13px}
 }
+
+/* clients in night mode: the four Zak named keep no cream plate, and the dark marks get a light rim */
+html[data-theme="dark"] img[data-halo]{filter:drop-shadow(0 0 1.5px rgba(240,231,212,.85)) drop-shadow(0 0 3px rgba(240,231,212,.45))}
