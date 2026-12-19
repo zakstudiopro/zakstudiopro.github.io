@@ -905,3 +905,9 @@ html[data-theme="dark"] .mast-book:hover, html[data-theme="dark"] .mast-book:foc
   #headliner .bio-mobile .bm-en{display:block;width:calc(50% - 7px);max-width:none;margin:0 auto;text-align:center}
   #headliner .bio-mobile .bm-ar{display:block;width:calc(50% - 7px);max-width:none;margin:.6em auto 0;text-align:center}
 }
+
+/* ZAK'S DEMO, phone: the paragraph sits closer under the heading */
+@media (max-width:860px){
+  #headliner .lede{margin-bottom:0}
+  #headliner .bio-mobile{margin-top:-8px}
+}
