@@ -911,3 +911,9 @@ html[data-theme="dark"] .mast-book:hover, html[data-theme="dark"] .mast-book:foc
   #headliner .lede{margin-bottom:0}
   #headliner .bio-mobile{margin-top:-8px}
 }
+
+/* ZAK'S DEMO, phone: OFFICIAL DEMO sits above the language toggle, both centred, the label a shade smaller */
+@media (max-width:860px){
+  #headliner .plate-cap{flex-direction:column;align-items:center;justify-content:center;gap:8px}
+  #headliner .plate-cap strong{font-size:13px}
+}
