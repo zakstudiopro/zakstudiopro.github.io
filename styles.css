@@ -894,3 +894,7 @@ html[data-theme="dark"] .mast-book:hover, html[data-theme="dark"] .mast-book:foc
 /* ZAK'S DEMO: the Arabic line a step up, a lot on desktop, a little on the phone */
 #headliner .bio-ar{font-size:22px}
 #headliner .bio-mobile .bm-ar{font-size:12px}
+
+/* ZAK'S DEMO: the name in the Arabic line, in the heading's accent red */
+#headliner .bio-ar .ar-name,
+#headliner .bio-mobile .bm-ar .ar-name{font-style:normal;color:var(--red)}
