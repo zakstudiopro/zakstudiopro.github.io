@@ -1,3 +1,8 @@
 # /about/ was a meta-refresh stub. It is a real permanent redirect now, to the same page.
 /about/  /khaled-zaki/  301
 /about   /khaled-zaki/  301
+# IVR service retired 22 Dec 2026. The two IVR pages are gone; old URLs go to the nearest live service page.
+/ivr-voice-over/  /english-commercial-voice-over/  301
+/ivr-voice-over  /english-commercial-voice-over/  301
+/arabic-ivr-voice-over/  /arabic-voice-over/  301
+/arabic-ivr-voice-over  /arabic-voice-over/  301
