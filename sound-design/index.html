@@ -91,7 +91,7 @@ document.documentElement.setAttribute('data-theme-mode',mode);
 /* Arabic-only page: Arabic typography, same palette and shapes as the rest of the site */
 body{font-family:var(--ar-text);font-weight:500;letter-spacing:normal;text-transform:none}
 .sec-head,.g-box h2,.btn{font-family:var(--ar-display);letter-spacing:normal;text-transform:none;font-weight:400}
-.g-box h3,.g-by,.toc .tt,.g-kick,.toc .no{font-family:var(--ar-text);letter-spacing:normal;text-transform:none;font-weight:700}
+
 .g-box h2{font-size:var(--fs-44);line-height:1.15}
 .g-box h3{font-size:var(--fs-20);color:var(--red)}
 .g-kick{font-size:var(--fs-16)}
@@ -99,7 +99,7 @@ p,li{line-height:1.75}
 .toc .tt{font-size:var(--fs-16)}
 .toc .dd{font-size:var(--fs-16)}
 .g-desc,.g-sub{font-size:var(--fs-20);line-height:1.8}
-.mast-links a,.mast-mini a,.foot-more a,.mast-brand span{font-family:var(--ar-text);letter-spacing:normal;text-transform:none;font-weight:700}
+
 .stars,.clients{display:flex;flex-wrap:wrap;gap:8px 10px;margin:12px 0 0;padding:0;list-style:none}
 .clients li{border:3px solid var(--ink);background:var(--stock);padding:6px 12px;font-size:var(--fs-16)}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -291,16 +291,9 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 <div class="sheet mast-in">
 <a aria-label="Zak Studio, home" class="mast-brand" href="../"><img alt="Zak Voice logo" height="92" src="../zak-sticker.webp?v=1796400300" width="92"/><span>Zak Studio</span></a>
 <nav aria-label="Sections" class="mast-links">
-<a href="../#headliner">Demo</a><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg>
-<a href="../#bill">Work</a><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg>
-<a href="../#clients">Clients</a><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg>
-<a href="../products/">Software</a><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg>
-<a href="../khaled-zaki/">Khaled Zaki</a><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg>
-<a href="../terms/">T&amp;C</a>
+<a href="../#headliner">Demo</a><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg><a href="../arabic-sound-design/">Arabic</a><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg><a aria-current="page" style="color:var(--red)" href="../sound-design/">English</a><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg><a href="../#clients">Clients</a><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg><a href="../products/">Software</a><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg><a href="../khaled-zaki/">Khaled Zaki</a><svg aria-hidden="true" class="star" viewbox="0 0 24 24"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"></path></svg><a href="../terms/">T&amp;C</a>
 </nav>
-<nav aria-label="Sections" class="mast-mini">
-<a href="../#headliner">Demo</a><a href="../#bill">Work</a><a href="../products/">Software</a><a href="../#book">Book</a>
-</nav>
+<nav aria-label="Sections" class="mast-mini"><a href="../#headliner">Demo</a><a href="../#bill">Work</a><a href="../products/">Software</a><a href="../#book">Book</a></nav>
 </div>
 </header>
 <main id="main">
