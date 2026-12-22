@@ -705,18 +705,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 <td class="pdur" data-label="Typical Duration">1 hr+</td>
 </tr>
 <tr>
-<td class="pname" data-label="Project Type">IVR / Phone System Prompts</td>
-<td data-label="Modifier">Per prompt</td>
-<td class="pprice cur" data-egp="2,000 – 3,000 /prompt" data-label="Rate / Min" data-usd="$36 – $58 /prompt">$36 – $58 /prompt</td>
-<td class="pdur" data-label="Typical Duration">Short phrases, menus; min. 5 prompts</td>
-</tr>
-<tr>
-<td class="pname" data-label="Project Type">IVR / Phone System Prompts<span class="ptag">Bulk</span></td>
-<td data-label="Modifier">Per line, 50+ lines</td>
-<td class="pprice cur" data-egp="1,000 /line" data-label="Rate / Min" data-usd="$18 /line">$18 /line</td>
-<td class="pdur" data-label="Typical Duration">Volume rate, e.g. 53 lines = 53,000 L.E.</td>
-</tr>
-<tr>
 <td class="pname" data-label="Project Type">Social Media / Digital Ad</td>
 <td data-label="Modifier">Starter</td>
 <td class="pprice cur" data-egp="6,500 – 7,500" data-label="Rate / Min" data-unit=" /min" data-usd="$120 – $140">$120 – $140</td>
@@ -883,13 +871,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 <p class="sec-sub">A quick estimate built from the published rates. Every project is quoted individually — the final price is confirmed at booking.</p>
 <div class="est">
 <div class="card est-panel">
-<div class="est-field">
-<label>Pricing mode</label>
-<div class="cur-toggle est-mode">
-<button class="on" id="est-mode-min" type="button">Per minute</button>
-<button id="est-mode-line" type="button">Per line — IVR prompts</button>
-</div>
-</div>
 <div class="est-field" id="est-voice-field">
 <label for="est-voice">Voice / language</label>
 <select id="est-voice">
@@ -901,10 +882,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 <div class="est-field" id="est-mins-field">
 <label for="est-mins">Finished minutes</label>
 <input id="est-mins" min="0.5" step="0.5" type="number" value="1"/>
-</div>
-<div class="est-field" id="est-lines-field" style="display:none">
-<label for="est-lines">Lines (prompts) — min. 5</label>
-<input id="est-lines" min="5" step="1" type="number" value="5"/>
 </div>
 <div class="est-field">
 <label for="est-lic">Usage license</label>
@@ -933,7 +910,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 <div class="est-out-title">Estimate</div>
 <div id="est-rows"></div>
 <div class="est-total"><span>Estimated total</span><span id="est-total"></span></div>
-<p class="est-note" id="est-line-note" style="display:none">Per-line pricing applies to IVR / phone system prompts: one line = one prompt, at the published per-prompt rate (min. 5). Other project types are quoted per minute.</p>
 <p class="est-note">Estimate only, based on the published rate card. License fees apply on top of the recording fee; the final quote is confirmed at booking.</p>
 </div>
 </div>
@@ -1035,18 +1011,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 <td data-label="المعامل">سرد طويل</td>
 <td class="pprice cur" data-egp="21,600 ج.م" data-label="السعر / ساعة" data-usd="$400">$400</td>
 <td class="pdur" data-label="المدة المعتادة">+1 ساعة</td>
-</tr>
-<tr>
-<td class="pname" data-label="نوع المشروع">رد آلي IVR / رسائل هاتفية</td>
-<td data-label="المعامل">بالرسالة</td>
-<td class="pprice cur" data-egp="2,000 – 3,000 /رسالة" data-label="السعر / دقيقة" data-usd="$36 – $58 /رسالة">$36 – $58 /رسالة</td>
-<td class="pdur" data-label="المدة المعتادة">عبارات قصيرة وقوائم؛ بحد أدنى 5 رسائل</td>
-</tr>
-<tr>
-<td class="pname" data-label="نوع المشروع">رد آلي IVR / رسائل هاتفية<span class="ptag">كمية</span></td>
-<td data-label="المعامل">بالسطر، 50 سطر فأكثر</td>
-<td class="pprice cur" data-egp="1,000 /سطر" data-label="السعر / دقيقة" data-usd="$18 /سطر">$18 /سطر</td>
-<td class="pdur" data-label="المدة المعتادة">سعر الكميات، مثال: 53 سطر = 53,000 ج.م</td>
 </tr>
 <tr>
 <td class="pname" data-label="نوع المشروع">سوشيال ميديا / إعلان رقمي</td>
@@ -1215,13 +1179,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 <p class="sec-sub">تقدير سريع مبني على الأسعار المنشورة. كل مشروع يُسعَّر على حدة — والسعر النهائي يُؤكد عند الحجز.</p>
 <div class="est">
 <div class="card est-panel">
-<div class="est-field">
-<label>طريقة التسعير</label>
-<div class="cur-toggle est-mode">
-<button class="on" id="ar-est-mode-min" type="button">بالدقيقة</button>
-<button id="ar-est-mode-line" type="button">بالسطر — رسائل IVR</button>
-</div>
-</div>
 <div class="est-field" id="ar-est-voice-field">
 <label for="ar-est-voice">الصوت / اللغة</label>
 <select id="ar-est-voice">
@@ -1233,10 +1190,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 <div class="est-field" id="ar-est-mins-field">
 <label for="ar-est-mins">الدقائق النهائية</label>
 <input id="ar-est-mins" min="0.5" step="0.5" type="number" value="1"/>
-</div>
-<div class="est-field" id="ar-est-lines-field" style="display:none">
-<label for="ar-est-lines">السطور (الرسائل) — بحد أدنى 5</label>
-<input id="ar-est-lines" min="5" step="1" type="number" value="5"/>
 </div>
 <div class="est-field">
 <label for="ar-est-lic">ترخيص الاستخدام</label>
@@ -1265,7 +1218,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
 <div class="est-out-title">التقدير</div>
 <div id="ar-est-rows"></div>
 <div class="est-total"><span>الإجمالي التقديري</span><span id="ar-est-total"></span></div>
-<p class="est-note" id="ar-est-line-note" style="display:none">تسعير السطر ينطبق على رسائل الرد الآلي IVR: السطر الواحد = رسالة واحدة، بالسعر المنشور لكل رسالة (بحد أدنى 5). باقي أنواع المشاريع تُسعَّر بالدقيقة.</p>
 <p class="est-note">تقدير فقط، استنادًا إلى قائمة الأسعار المنشورة. رسوم الترخيص تُضاف فوق أجر التسجيل؛ والعرض النهائي يُؤكد عند الحجز.</p>
 </div>
 </div>
@@ -1324,9 +1276,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
   }
 
   var RATES = { egyptian: {usd:120, egp:6500}, english: {usd:140, egp:7500}, msa: {usd:140, egp:7500} };
-  var IVR = {usd: [36, 58], egp: [2000, 3000]};
-  var BULK = {usd: 18, egp: 1000};
-  var estMode = 'min';
   var FLAT = { priority: {usd:30, egp:1600, n:'Priority / same-day delivery'}, source: {usd:12, egp:650, n:'Source file / raw audio'}, proof: {usd:7, egp:400, n:'Script proofreading & timing'}, formats: {usd:6, egp:300, n:'Multiple format delivery'} };
   var DIRECTED = {usd:24, egp:1300};
   function fmt(v) {
@@ -1339,22 +1288,13 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
     var licPct = parseFloat(document.getElementById('est-lic').value) || 0;
     var rows = [];
     var rec, recB, total, totalB;
-    if (estMode === 'line') {
-      var lines = Math.max(5, parseInt(document.getElementById('est-lines').value) || 5);
-      var bulk = lines >= 50;
-      var lo = bulk ? BULK[cur] : IVR[cur][0], hi = bulk ? BULK[cur] : IVR[cur][1];
-      rec = lines * lo;
-      recB = lines * hi;
-      rows.push(['IVR prompts · ' + lines + ' lines × ' + fmtR(lo, hi) + ' /prompt' + (bulk ? ' · bulk rate' : ''), [rec, recB]]);
-    } else {
-      var voice = document.getElementById('est-voice').value;
-      var mins = parseFloat(document.getElementById('est-mins').value) || 0;
-      var billed = Math.max(1, mins);
-      var rate = RATES[voice][cur];
-      rec = rate * billed;
-      recB = rec;
-      rows.push(['Recording fee · ' + fmt(rate) + ' × ' + billed + ' min' + (mins < 1 ? ' · billed as 1 min minimum' : ''), [rec, recB]]);
-    }
+    var voice = document.getElementById('est-voice').value;
+    var mins = parseFloat(document.getElementById('est-mins').value) || 0;
+    var billed = Math.max(1, mins);
+    var rate = RATES[voice][cur];
+    rec = rate * billed;
+    recB = rec;
+    rows.push(['Recording fee · ' + fmt(rate) + ' × ' + billed + ' min' + (mins < 1 ? ' · billed as 1 min minimum' : ''), [rec, recB]]);
     if (licPct > 0) rows.push(['Usage license · +' + licPct + '%', [rec * licPct / 100, recB * licPct / 100]]);
     total = rec + (licPct > 0 ? rec * licPct / 100 : 0);
     totalB = recB + (licPct > 0 ? recB * licPct / 100 : 0);
@@ -1389,21 +1329,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
     }).join('');
     document.getElementById('est-total').textContent = fmtR(total, totalB);
   }
-  function setMode(m) {
-    estMode = m;
-    document.getElementById('est-mode-min').classList.toggle('on', m === 'min');
-    document.getElementById('est-mode-line').classList.toggle('on', m === 'line');
-    document.getElementById('est-voice-field').style.display = m === 'line' ? 'none' : '';
-    document.getElementById('est-mins-field').style.display = m === 'line' ? 'none' : '';
-    document.getElementById('est-lines-field').style.display = m === 'line' ? '' : 'none';
-    document.getElementById('est-line-note').style.display = m === 'line' ? '' : 'none';
-    renderEst();
-  }
-  document.getElementById('est-mode-min').addEventListener('click', function() { setMode('min'); });
-  document.getElementById('est-mode-line').addEventListener('click', function() { setMode('line'); });
-  document.getElementById('est-lines').addEventListener('input', renderEst);
-  if (params.get('mode') === 'line') setMode('line');
-  if (params.get('lines')) document.getElementById('est-lines').value = params.get('lines');
   ['est-voice','est-mins','est-lic','est-priority','est-source','est-proof','est-formats','est-directed','est-hours','est-revision','est-rounds','est-excl'].forEach(function(id) {
     var el = document.getElementById(id);
     el.addEventListener('input', renderEst);
@@ -1471,9 +1396,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
   }
 
   var RATES = { egyptian: {usd:120, egp:6500}, english: {usd:140, egp:7500}, msa: {usd:140, egp:7500} };
-  var IVR = {usd: [36, 58], egp: [2000, 3000]};
-  var BULK = {usd: 18, egp: 1000};
-  var estMode = 'min';
   var FLAT = { priority: {usd:30, egp:1600, n:'تسليم أولوية / نفس اليوم'}, source: {usd:12, egp:650, n:'الملف المصدري / الصوت الخام'}, proof: {usd:7, egp:400, n:'تدقيق النص وضبط التوقيت'}, formats: {usd:6, egp:300, n:'التسليم بصيغ متعددة'} };
   var DIRECTED = {usd:24, egp:1300};
   function fmt(v) {
@@ -1486,22 +1408,13 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
     var licPct = parseFloat(document.getElementById('ar-est-lic').value) || 0;
     var rows = [];
     var rec, recB, total, totalB;
-    if (estMode === 'line') {
-      var lines = Math.max(5, parseInt(document.getElementById('ar-est-lines').value) || 5);
-      var bulk = lines >= 50;
-      var lo = bulk ? BULK[cur] : IVR[cur][0], hi = bulk ? BULK[cur] : IVR[cur][1];
-      rec = lines * lo;
-      recB = lines * hi;
-      rows.push(['رسائل IVR · ' + lines + ' سطر × ' + fmtR(lo, hi) + ' /رسالة' + (bulk ? ' · سعر الكميات' : ''), [rec, recB]]);
-    } else {
-      var voice = document.getElementById('ar-est-voice').value;
-      var mins = parseFloat(document.getElementById('ar-est-mins').value) || 0;
-      var billed = Math.max(1, mins);
-      var rate = RATES[voice][cur];
-      rec = rate * billed;
-      recB = rec;
-      rows.push(['أجر التسجيل · ' + fmt(rate) + ' × ' + billed + ' دقيقة' + (mins < 1 ? ' · تُحتسب دقيقة كاملة كحد أدنى' : ''), [rec, recB]]);
-    }
+    var voice = document.getElementById('ar-est-voice').value;
+    var mins = parseFloat(document.getElementById('ar-est-mins').value) || 0;
+    var billed = Math.max(1, mins);
+    var rate = RATES[voice][cur];
+    rec = rate * billed;
+    recB = rec;
+    rows.push(['أجر التسجيل · ' + fmt(rate) + ' × ' + billed + ' دقيقة' + (mins < 1 ? ' · تُحتسب دقيقة كاملة كحد أدنى' : ''), [rec, recB]]);
     if (licPct > 0) rows.push(['ترخيص الاستخدام · +' + licPct + '%', [rec * licPct / 100, recB * licPct / 100]]);
     total = rec + (licPct > 0 ? rec * licPct / 100 : 0);
     totalB = recB + (licPct > 0 ? recB * licPct / 100 : 0);
@@ -1536,21 +1449,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
     }).join('');
     document.getElementById('ar-est-total').textContent = fmtR(total, totalB);
   }
-  function setMode(m) {
-    estMode = m;
-    document.getElementById('ar-est-mode-min').classList.toggle('on', m === 'min');
-    document.getElementById('ar-est-mode-line').classList.toggle('on', m === 'line');
-    document.getElementById('ar-est-voice-field').style.display = m === 'line' ? 'none' : '';
-    document.getElementById('ar-est-mins-field').style.display = m === 'line' ? 'none' : '';
-    document.getElementById('ar-est-lines-field').style.display = m === 'line' ? '' : 'none';
-    document.getElementById('ar-est-line-note').style.display = m === 'line' ? '' : 'none';
-    renderEst();
-  }
-  document.getElementById('ar-est-mode-min').addEventListener('click', function() { setMode('min'); });
-  document.getElementById('ar-est-mode-line').addEventListener('click', function() { setMode('line'); });
-  document.getElementById('ar-est-lines').addEventListener('input', renderEst);
-  if (params.get('mode') === 'line') setMode('line');
-  if (params.get('lines')) document.getElementById('ar-est-lines').value = params.get('lines');
   ['ar-est-voice','ar-est-mins','ar-est-lic','ar-est-priority','ar-est-source','ar-est-proof','ar-est-formats','ar-est-directed','ar-est-hours','ar-est-revision','ar-est-rounds','ar-est-excl'].forEach(function(id) {
     var el = document.getElementById(id);
     el.addEventListener('input', renderEst);
@@ -1584,7 +1482,7 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
   var docAr = document.getElementById('doc-ar');
   var bEn = document.getElementById('lang-en');
   var bAr = document.getElementById('lang-ar');
-  var FIELDS = ['est-voice','est-mins','est-lic','est-priority','est-source','est-proof','est-formats','est-directed','est-hours','est-revision','est-rounds','est-excl','est-lines'];
+  var FIELDS = ['est-voice','est-mins','est-lic','est-priority','est-source','est-proof','est-formats','est-directed','est-hours','est-revision','est-rounds','est-excl'];
   function clickIf(el, want) { if (el && want) el.click(); }
   function sync(fromRoot, toRoot, prefixFrom, prefixTo) {
     FIELDS.forEach(function(f) {
@@ -1596,9 +1494,6 @@ html[data-theme="dark"] .mast-book{background:#B3261E!important;color:#F6EFE0!im
     var egpOn = fromRoot.querySelector('#' + prefixFrom + 'btn-egp').classList.contains('on');
     clickIf(toRoot.querySelector('#' + prefixTo + 'btn-egp'), egpOn);
     clickIf(toRoot.querySelector('#' + prefixTo + 'btn-usd'), !egpOn);
-    var lineOn = fromRoot.querySelector('#' + prefixFrom + 'est-mode-line').classList.contains('on');
-    clickIf(toRoot.querySelector('#' + prefixTo + 'est-mode-line'), lineOn);
-    clickIf(toRoot.querySelector('#' + prefixTo + 'est-mode-min'), !lineOn);
     var lic = toRoot.querySelector('#' + prefixTo + 'est-lic');
     if (lic) lic.dispatchEvent(new Event('input', { bubbles: true }));
     var accA = fromRoot.querySelectorAll('.acc-item'), accB = toRoot.querySelectorAll('.acc-item');
