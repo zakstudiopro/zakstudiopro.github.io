@@ -326,5 +326,33 @@ html[data-lang="ar"] .close { margin-top: 64px; }
 html[data-lang="ar"] .close p { font-size: 16.5px; line-height: 1.9; }
 html[data-lang="ar"] .foot { font-size: 14px; line-height: 1.7; }
 
+/* ---------- Arabic composition: one centred axis ----------
+   Khaled asked for the page to be centralised. Every constrained block sits on the
+   same axis, short lines are centred, and longer paragraphs keep a readable
+   right-aligned measure inside a centred block. English is untouched. */
+html[data-lang="ar"] .hero { text-align: center; }
+html[data-lang="ar"] .kicker { text-align: center; }
+html[data-lang="ar"] h1 { margin-inline: auto; max-width: 18ch; text-wrap: balance; }
+html[data-lang="ar"] .lede { margin-inline: auto; max-width: 34ch; text-align: center; text-wrap: balance; }
+html[data-lang="ar"] .console { text-align: center; }
+html[data-lang="ar"] .phase { text-align: center; margin-inline: auto; }
+html[data-lang="ar"] .alt { text-align: center; margin-inline: auto; max-width: 34ch; }
+html[data-lang="ar"] .hint { text-align: center; margin-inline: auto; }
+html[data-lang="ar"] .privacy { margin-inline: auto; text-align: start; max-width: 36ch; }
+html[data-lang="ar"] .verdict { text-align: center; }
+html[data-lang="ar"] .verdict h2 { margin-inline: auto; max-width: 20ch; text-wrap: balance; }
+html[data-lang="ar"] .verdict p { margin-inline: auto; max-width: 38ch; }
+html[data-lang="ar"] .f-head { justify-content: center; }
+html[data-lang="ar"] .f-body { text-align: start; }
+html[data-lang="ar"] .f-ar p { margin-inline: auto; max-width: 34ch; }
+html[data-lang="ar"] .footnote { margin-inline: auto; text-align: center; }
+html[data-lang="ar"] .faq { margin-inline: auto; border-top: 1px solid rgba(20,20,20,.16); }
+html[data-lang="ar"] .faq h2 { text-align: center; }
+html[data-lang="ar"] .faq summary { text-align: start; justify-content: flex-start; gap: 12px; }
+html[data-lang="ar"] .faq p { text-align: start; }
+html[data-lang="ar"] .faq p { margin-inline: auto; }
+html[data-lang="ar"] .close { margin-inline: auto; }
+html[data-lang="ar"] .close p { text-align: start; max-width: 34ch; margin-inline: auto; }
+
 /* a number and its unit stay together and read left-to-right inside an Arabic sentence */
 .num { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-variant-numeric: tabular-nums; }
