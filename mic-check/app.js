@@ -127,7 +127,12 @@ async function startRecording() {
   } catch (err) {
     console.error('MC-ANALYSE-FAILED', (err && err.stack) || String(err));
     setState('idle');
-    if (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showHint(
+        'This browser will not give the page a microphone, and in-app browsers usually block it. Open this page in Safari or Chrome, or check a file instead.',
+        'هذا المتصفح لا يمنح الصفحة ميكروفونًا، والمتصفحات داخل التطبيقات تمنعه عادة. افتح هذه الصفحة في Safari أو Chrome، أو افحص ملفًا بدلًا من ذلك.'
+      );
+    } else if (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) {
       showHint(
         'Your browser blocked the microphone. Allow the mic for this page and press again — or check a file instead.',
         'المتصفح منع الميكروفون. اسمح بالوصول للمايك لهذه الصفحة واضغط مرة أخرى، أو افحص ملفًا بدلًا من ذلك.'
