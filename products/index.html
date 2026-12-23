@@ -440,32 +440,42 @@ html[data-lang="ar"] .app-card.no-badge .app-head{grid-template-columns:minmax(0
 .app-card.no-badge .app-name,.app-card.no-badge .app-dev{white-space:nowrap}
 }.app-card .app-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Zak Studio software", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zak VO Chain", "url": "https://zakvoice.com/products/zak-vo-chain/"}, {"@type": "ListItem", "position": 2, "name": "Zak Vocal Chain", "url": "https://zakvoice.com/products/zak-vocal-chain/"}, {"@type": "ListItem", "name": "Zak Reverb", "url": "https://zakvoice.com/products/zak-reverb/", "position": 3}, {"@type": "ListItem", "position": 4, "name": "Zak Live Voice", "url": "https://zakvoice.com/products/zak-live-voice/"}, {"@type": "ListItem", "position": 5, "name": "Zak text to mins", "url": "https://zakvoice.com/products/zak-text-to-mins/"}, {"@type": "ListItem", "position": 6, "name": "Zak Teleprompter", "url": "https://zakvoice.com/products/zak-teleprompter/"}, {"@type": "ListItem", "position": 7, "name": "Zak Take Log", "url": "https://zakvoice.com/products/zak-take-log/"}, {"@type": "ListItem", "position": 8, "name": "Zak Wav Export Meter", "url": "https://zakvoice.com/products/zak-wav-export-meter/"}, {"@type": "ListItem", "position": 9, "name": "Warm Up", "url": "https://zakvoice.com/products/warm-up/"}, {"@type": "ListItem", "position": 10, "name": "Zak Tashkeel", "url": "https://zakvoice.com/products/zak-tashkeel/"}]}</script>
-
 <style>
-/* Products: full-width "glimpse" cards on phones and tablets, up to desktop */
-html .app-card a.app-head{display:grid}
-.shop-cta{display:none}
-@media (max-width:999px){
-  .shop-grid-products,.app-grid{grid-template-columns:1fr}
-  .shop-grid,.app-grid{grid-auto-rows:auto}
-  .shop-grid-products .shop-card,.app-grid .app-card{min-height:0;height:auto}
-  .shop-grid-products .shop-shot{padding:0;aspect-ratio:auto}
-  .shop-grid-products .shop-shot img{width:100%;height:auto;object-fit:contain;filter:none}
-  .shop-grid-products .shop-body{padding:clamp(16px,3.4vw,26px);gap:8px}
-  .shop-grid-products .shop-name{font-size:clamp(24px,4.6vw,32px);line-height:1.02}
-  .shop-grid-products .shop-line{font-size:var(--fs-16);line-height:1.55}
-  .shop-grid-products .shop-foot{margin-top:14px;padding-top:14px;border-top:1px solid rgba(20,20,20,.14);gap:10px 14px;align-items:center}
-  .shop-grid-products .shop-coach{order:-1;flex:1 1 100%;max-width:none;text-align:start;font-size:var(--fs-16);line-height:1.6;color:rgba(20,20,20,.7)}
-  .shop-grid-products .shop-price{margin:0;padding-top:0;font-size:clamp(20px,4.2vw,26px)}
-  .shop-grid-products .shop-cta{margin-top:0}
-  .app-grid .app-desc,.app-grid .app-spec{max-width:68ch}
-  .shop-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fdf8ec;font-family:var(--slab);font-size:var(--fs-14);letter-spacing:.1em;text-transform:uppercase;line-height:1;text-decoration:none}
-  .shop-cta span[data-l]{display:none}
-  html:not([data-lang]) .shop-cta span[data-l="en"],html[data-lang="en"] .shop-cta span[data-l="en"]{display:inline}
-  html[data-lang="ar"] .shop-cta span[data-l="ar"]{display:inline}
-  .shop-cta span[data-l="ar"]{font-family:var(--ar-text);letter-spacing:0;text-transform:none}
-  .shop-card:hover .shop-cta,.shop-card:focus-visible .shop-cta{background:var(--red);border-color:var(--red)}
+/* Mic Check: one full-width block, with a glimpse of the tool inside it */
+#tools .app-grid{grid-template-columns:1fr}
+html #mic-check a.app-head{display:grid}
+#mic-check{padding:clamp(18px,3.2vw,32px)}
+#mic-check .mc-copy{display:flex;flex-direction:column;gap:12px;min-width:0}
+#mic-check .mc-glance{min-width:0;background:var(--stock);border:1px solid rgba(20,20,20,.16);border-radius:14px;padding:clamp(16px,2.6vw,26px)}
+@media (min-width:820px){
+  #mic-check{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(26px,4.2vw,56px);align-items:center}
+  html[data-lang="ar"] #mic-check{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
+  html[data-lang="ar"] #mic-check .mc-copy{grid-column:2;grid-row:1}
+  html[data-lang="ar"] #mic-check .mc-glance{grid-column:1;grid-row:1}
 }
+#mic-check .mc-glance [data-l]{display:none}
+html:not([data-lang]) #mic-check .mc-glance [data-l="en"],html[data-lang="en"] #mic-check .mc-glance [data-l="en"]{display:inline}
+html[data-lang="ar"] #mic-check .mc-glance [data-l="ar"]{display:inline}
+#mic-check .mc-dial{width:clamp(104px,16vw,146px);aspect-ratio:1;margin:2px auto 0;border:2px solid var(--ink);border-radius:50%;background:var(--stock-deep);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(20,20,20,.045),0 0 0 24px rgba(20,20,20,.028)}
+#mic-check .mc-dial i{display:block;width:clamp(18px,2.6vw,24px);height:clamp(18px,2.6vw,24px);border-radius:50%;background:var(--red)}
+#mic-check .mc-phase{margin:14px 0 0;text-align:center;font-family:var(--slab);font-size:var(--fs-14);letter-spacing:.06em;text-transform:uppercase;color:rgba(20,20,20,.6)}
+#mic-check .mc-reads{list-style:none;margin:14px 0 0;padding:0}
+#mic-check .mc-reads li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(20,20,20,.13)}
+#mic-check .mc-reads li:last-child{border-bottom:0}
+#mic-check .mc-k{min-width:0;font-family:var(--slab);font-size:var(--fs-14);letter-spacing:.05em;text-transform:uppercase;color:rgba(20,20,20,.62)}
+#mic-check .mc-v{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-family:var(--gothic);font-size:var(--fs-16);letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+#mic-check .mc-v::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--ink)}
+#mic-check .mc-v[data-tone="fix"]{color:var(--red)}
+#mic-check .mc-v[data-tone="fix"]::before{background:var(--red)}
+#mic-check .mc-cap{margin:14px 0 0;text-align:center;font-family:var(--slab);font-size:var(--fs-14);letter-spacing:.03em;color:rgba(20,20,20,.42)}
+html[data-lang="ar"] #mic-check .mc-k,html[data-lang="ar"] #mic-check .mc-phase,html[data-lang="ar"] #mic-check .mc-cap{font-family:var(--ar-text);letter-spacing:0;text-transform:none}
+html[data-lang="ar"] #mic-check .mc-v{font-family:var(--ar-text);letter-spacing:0;text-transform:none;font-weight:700}
+html[data-lang="ar"] #mic-check .mc-reads li{direction:rtl}
+html[data-theme="dark"] #mic-check .mc-glance{border-color:rgba(240,231,212,.18)}
+html[data-theme="dark"] #mic-check .mc-k,html[data-theme="dark"] #mic-check .mc-phase{color:rgba(240,231,212,.6)}
+html[data-theme="dark"] #mic-check .mc-cap{color:rgba(240,231,212,.42)}
+html[data-theme="dark"] #mic-check .mc-reads li{border-bottom-color:rgba(240,231,212,.14)}
+html[data-theme="dark"] #mic-check .mc-dial{box-shadow:0 0 0 12px rgba(240,231,212,.05),0 0 0 24px rgba(240,231,212,.03)}
 </style>
 </head>
 <body>
@@ -511,7 +521,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="shop-price"><s class="shop-was"><bdi dir="ltr">$47</bdi></s><bdi dir="ltr">$23.50</bdi> <span data-l="en">one-time</span><span data-l="ar" dir="rtl" lang="ar">دفعة واحدة</span></p>
 <p class="shop-coach" data-l="en">Nine knobs and one Auto Push that lands the take at -12 LUFS. Classic DSP, no AI anywhere near your voice.</p>
 <p class="shop-coach" data-l="ar" dir="rtl" lang="ar">تسع مفاتيح وزر Auto Push بيوصّل التسجيل لـ <bdi dir="ltr">-12 LUFS</bdi>. معالجة كلاسيكية، من غير ذكاء اصطناعي في صوتك.</p>
-<span class="shop-cta"><span data-l="en">See it</span><span data-l="ar" dir="rtl" lang="ar">شوفه</span></span>
 </div>
 </div></a>
 </article>
@@ -528,7 +537,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="shop-price"><s class="shop-was"><bdi dir="ltr">$47</bdi></s><bdi dir="ltr">$23.50</bdi> <span data-l="en">one-time</span><span data-l="ar" dir="rtl" lang="ar">دفعة واحدة</span></p>
 <p class="shop-coach" data-l="en">The Coach listens as you record and gives you one line at a time: hot, low, noisy, plosives, sibilance, or All clear.</p>
 <p class="shop-coach" data-l="ar" dir="rtl" lang="ar">الكوتش بيسمع وانت بتسجل وبيقولك سطر واحد كل مرة: عالي، واطي، فيه وشوشة، حروف انفجارية، سين حادة، أو كله تمام.</p>
-<span class="shop-cta"><span data-l="en">See it</span><span data-l="ar" dir="rtl" lang="ar">شوفه</span></span>
 </div>
 </div></a>
 </article>
@@ -545,7 +553,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="shop-price"><s class="shop-was"><bdi dir="ltr">$47</bdi></s><bdi dir="ltr">$23.50</bdi> <span data-l="en">one-time</span><span data-l="ar" dir="rtl" lang="ar">دفعة واحدة</span></p>
 <p class="shop-coach" data-l="en">Pre-delay, decay, damping, modulation and width, with the dry voice left where it is.</p>
 <p class="shop-coach" data-l="ar" dir="rtl" lang="ar">بري-ديلاي وداكاي ودامبينج وموديوليشن وويدث، والصوت الناشف سايبه في مكانه.</p>
-<span class="shop-cta"><span data-l="en">See it</span><span data-l="ar" dir="rtl" lang="ar">شوفه</span></span>
 </div>
 </div></a>
 </article>
@@ -562,7 +569,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="shop-price"><bdi dir="ltr">$9</bdi> <span data-l="en">a year</span><span data-l="ar" dir="rtl" lang="ar">في السنة</span></p>
 <p class="shop-coach" data-l="en">Five personas on your live mic in Discord or on stream, with an A/B rocker and a live meter.</p>
 <p class="shop-coach" data-l="ar" dir="rtl" lang="ar">خمس شخصيات على المايك اللايف في ديسكورد أو على البث، مع زر مقارنة A/B وميتر لايف.</p>
-<span class="shop-cta"><span data-l="en">See it</span><span data-l="ar" dir="rtl" lang="ar">شوفه</span></span>
 </div>
 </div></a>
 </article>
@@ -572,6 +578,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="shop-group-label" id="g2"><span data-l="en">Free, in the browser — nothing to install.</span><span data-l="ar" dir="rtl" lang="ar">مجاني، في المتصفح — من غير أي تحميل.</span></p>
 <div class="app-grid">
 <article class="app-card no-badge" id="mic-check">
+<div class="mc-copy">
 <a class="app-head" href="/mic-check/">
 <img alt="Mic Check icon: the round Record dial, ink ring and red dot on cream" class="app-icon" height="144" loading="lazy" src="apps/mic-check.png" width="144"/>
 <h3 class="app-name">Mic Check</h3>
@@ -587,6 +594,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="app-get" href="/mic-check/"><span data-l="en">Open Mic Check</span><span data-l="ar" dir="rtl" lang="ar">افتح فحص المايك</span></a>
 <p class="app-note" data-l="en">In Arabic: <a href="/arabic-mic-check/">افحص المايك بالعربي</a></p>
 <p class="app-note" data-l="ar" dir="rtl" lang="ar">بالإنجليزي: <a href="/mic-check/">Mic Check in English</a></p>
+</div>
+<div class="mc-glance" aria-hidden="true">
+<div class="mc-dial"><i></i></div>
+<p class="mc-phase"><span data-l="en">Press to start the check.</span><span data-l="ar" dir="rtl" lang="ar">اضغط لبدء الفحص.</span></p>
+<ul class="mc-reads">
+<li><span class="mc-k"><span data-l="en">Room noise</span><span data-l="ar" dir="rtl" lang="ar">ضوضاء الغرفة</span></span><span class="mc-v" data-tone="good"><span data-l="en">quiet</span><span data-l="ar" dir="rtl" lang="ar">هادية</span></span></li>
+<li><span class="mc-k"><span data-l="en">Level</span><span data-l="ar" dir="rtl" lang="ar">المستوى</span></span><span class="mc-v" data-tone="good"><span data-l="en">good</span><span data-l="ar" dir="rtl" lang="ar">تمام</span></span></li>
+<li><span class="mc-k"><span data-l="en">Echo</span><span data-l="ar" dir="rtl" lang="ar">الصدى</span></span><span class="mc-v" data-tone="fix"><span data-l="en">some</span><span data-l="ar" dir="rtl" lang="ar">فيه شوية</span></span></li>
+<li><span class="mc-k"><span data-l="en">Esses</span><span data-l="ar" dir="rtl" lang="ar">حروف السين</span></span><span class="mc-v" data-tone="good"><span data-l="en">clean</span><span data-l="ar" dir="rtl" lang="ar">نضيفة</span></span></li>
+<li><span class="mc-k"><span data-l="en">Distance from the mic</span><span data-l="ar" dir="rtl" lang="ar">المسافة من المايك</span></span><span class="mc-v" data-tone="good"><span data-l="en">one hand</span><span data-l="ar" dir="rtl" lang="ar">كف</span></span></li>
+</ul>
+<p class="mc-cap"><span data-l="en">A reading looks like this.</span><span data-l="ar" dir="rtl" lang="ar">القراءة بتبان كده.</span></p>
+</div>
 </article>
 </div>
 </section>
