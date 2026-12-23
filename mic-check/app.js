@@ -456,12 +456,19 @@ function verdictCopy(v) {
 }
 
 /* -------------------------------------------------------------- render */
+/* A number and its unit stay on one line inside an Arabic sentence, and read
+   left-to-right, so "−88 dB" never breaks after the minus sign. */
+const arNum = (s) => String(s).replace(
+  /([\u2212-]?\d[\d.,]*)\s*(dBFS|dB|LUFS|ms|s|سم|ثانية|ث)\b/g,
+  '<span class="num">$1&nbsp;$2</span>'
+);
+
 function render(r, v, trimmed, fileName) {
   const vc = verdictCopy(v);
   const ar = L() === 'ar';
   verdictEl.innerHTML = `
-    <h2>${ar ? vc.ar : vc.en}</h2>
-    <p>${ar ? vc.subAr : vc.subEn}</p>
+    <h2${ar ? ' dir="rtl" lang="ar"' : ''}>${ar ? vc.ar : vc.en}</h2>
+    <p${ar ? ' dir="rtl" lang="ar"' : ''}>${ar ? vc.subAr : vc.subEn}</p>
   `;
 
   const list = findingsFor(r, v);
@@ -473,7 +480,7 @@ function render(r, v, trimmed, fileName) {
     el.style.animationDelay = `${i * 90}ms`;
     el.innerHTML = `
       <div class="f-head">
-        <span class="f-label">${ar ? f.labelAr : f.labelEn}</span>
+        <span class="f-label"${ar ? ' dir="rtl" lang="ar"' : ''}>${ar ? f.labelAr : f.labelEn}</span>
         <span class="f-value">${f.value}</span>
       </div>
       <div class="f-body">
@@ -482,8 +489,8 @@ function render(r, v, trimmed, fileName) {
           <p class="f-fix">${f.en.fix}</p>
         </div>
         <div class="f-ar" dir="rtl" lang="ar">
-          <p>${f.ar.reason}</p>
-          <p class="f-fix">${f.ar.fix}</p>
+          <p>${arNum(f.ar.reason)}</p>
+          <p class="f-fix">${arNum(f.ar.fix)}</p>
         </div>
       </div>
     `;
