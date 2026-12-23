@@ -12,6 +12,19 @@
   Link: </assets/fonts/zilla-slab-500-latin.woff2>; rel=preload; as=font; type=font/woff2; crossorigin, </assets/fonts/alexandria-var-arabic.woff2>; rel=preload; as=font; type=font/woff2; crossorigin
   Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.googletagmanager.com; form-action 'self'
 
+# Mic check (/mic-check/, /arabic-mic-check/) is the only part of the site that asks for the
+# microphone, and only when the visitor presses the dial. These rules detach the site-wide
+# denial above and restate it with microphone=(self) for these two paths only. Everything else
+# on the site keeps microphone=(), and no other directive changes. The detach must sit below
+# the /* rule: Cloudflare applies rules in file order.
+/mic-check/*
+  ! Permissions-Policy
+  Permissions-Policy: geolocation=(), microphone=(self), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=()
+
+/arabic-mic-check/*
+  ! Permissions-Policy
+  Permissions-Policy: geolocation=(), microphone=(self), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=()
+
 /*.css
   Cache-Control: public, max-age=31536000, immutable
 
