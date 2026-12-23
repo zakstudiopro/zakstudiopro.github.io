@@ -259,6 +259,76 @@ button{min-height:44px}
 .footer a,.fsite a,.meta a{display:inline-flex;align-items:center;min-height:44px}
 .mast-mini a,.foot-more a,.nav a.nl{min-width:44px;justify-content:center}
 .mast-navrow .mast-links a{min-height:44px}
+
+/* ===== Instant quotation (section 07) ===== */
+.quote-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.quote-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.quote-actions .dlbtn{cursor:pointer;font-size:var(--fs-14)}
+.quote-actions .dlbtn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.quote-actions .dlbtn.alt{background:var(--stock);color:var(--ink)}
+.quote-msg{margin:14px 0 0;font-size:var(--fs-14);line-height:1.5;min-height:1.2em}
+.quote-msg.ok{color:#1d6b3a}
+.quote-msg.err{color:var(--red)}
+html[data-theme="dark"] .quote-msg.ok{color:#8FD3A8}
+.quote-note{font-size:var(--fs-14);line-height:1.5;margin:12px 0 0;opacity:.85}
+.quote-sheet{background:var(--stock);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:26px 24px 20px;font-family:var(--text)}
+html[lang="ar"] .quote-sheet{font-family:var(--ar-text)}
+.qs-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:6px solid var(--ink);padding-bottom:14px;margin-bottom:16px}
+.qs-brand{display:flex;align-items:center;gap:10px}
+.qs-brand img{width:46px;height:auto;display:block}
+.qs-brand b{font-family:var(--slab);font-size:var(--fs-20);letter-spacing:.04em;line-height:1}
+html[lang="ar"] .qs-brand b{font-family:var(--ar-display)}
+.qs-brand span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-top:4px}
+.qs-doc{text-align:end}
+.qs-doc h3{font-family:var(--slab);font-size:var(--fs-20);margin:0 0 4px;color:var(--red)}
+html[lang="ar"] .qs-doc h3{font-family:var(--ar-display)}
+.qs-no{font-size:var(--fs-14);letter-spacing:.08em}
+.qs-date{font-size:var(--fs-14);opacity:.8}
+.qs-for{font-size:var(--fs-14);margin:0 0 14px}
+.qs-for b{font-family:var(--slab)}
+.qs-table{width:100%;border-collapse:collapse;font-size:var(--fs-14)}
+.qs-table th{font-family:var(--slab);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:start;padding:0 6px 6px;border-bottom:2px solid var(--ink)}
+.qs-table td{padding:7px 6px;border-bottom:1.5px solid rgba(20,20,20,.28);vertical-align:top}
+html[data-theme="dark"] .qs-table td{border-bottom-color:rgba(240,231,212,.28)}
+.qs-table .num{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qs-table td.desc small{display:block;font-size:11px;opacity:.75;margin-top:2px}
+.qs-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;padding-top:12px;border-top:6px solid var(--ink);font-family:var(--slab);font-size:var(--fs-16)}
+.qs-total b{font-family:var(--gothic);font-size:var(--fs-28);color:var(--red)}
+html[lang="ar"] .qs-total b{font-family:var(--ar-display)}
+.qs-terms{margin-top:18px;border-top:2px solid var(--ink);padding-top:12px}
+.qs-terms h4{font-family:var(--slab);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px;color:var(--blue)}
+html[lang="ar"] .qs-terms h4{font-family:var(--ar-display);font-size:13px}
+.qs-terms ul{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:1.55}
+.qs-terms li{margin-bottom:5px}
+.qs-foot{margin-top:16px;padding-top:10px;border-top:2px solid var(--ink);font-size:11px;letter-spacing:.06em;display:flex;justify-content:space-between;gap:10px;opacity:.85}
+.qs-empty{font-size:var(--fs-16);line-height:1.6;padding:10px 0}
+.qs-byquote{border:2px dashed var(--red);padding:12px 14px;margin-top:14px;font-size:var(--fs-14);line-height:1.55}
+.qs-byquote b{font-family:var(--slab)}
+@media(max-width:820px){
+  .quote-grid{grid-template-columns:1fr}
+}
+/* ===== print: the quotation sheet only ===== */
+@media print{
+  html,body{background:#fff!important}
+  body>:not(#doc-en):not(#doc-ar){display:none!important}
+  #doc-en[hidden],#doc-ar[hidden]{display:none!important}
+  .page>*:not(#quote):not(#ar-quote){display:none!important}
+  #quote>.sec-head,#quote>.sec-sub,#ar-quote>.sec-head,#ar-quote>.sec-sub{display:none!important}
+  .quote-grid{display:block}
+  .quote-grid>.est-panel,.quote-actions,.quote-msg,.quote-note{display:none!important}
+  .quote-sheet{--stock:#fff;--stock-deep:#fff;--ink:#141414;--red:#b3261e;--blue:#1f3f8a;background:#fff!important;color:#141414!important;border:0;box-shadow:none;padding:0;max-width:none}
+  .qs-table td{border-bottom-color:rgba(20,20,20,.28)!important}
+  .qs-head,.qs-total,.qs-terms,.qs-foot{border-color:#141414!important}
+  a{color:#141414!important;text-decoration:none}
+  @page{size:A4;margin:14mm}
+}
+.est-field input[type=text],.est-field input[type=email]{width:100%;background:#f3ecdb;border:2px solid var(--ink);border-radius:0;color:var(--ink);font-family:inherit;font-size:var(--fs-16);padding:10px 12px;outline:none}
+.est-field input[type=text]:focus,.est-field input[type=email]:focus{border-color:var(--blue);box-shadow:3px 3px 0 var(--blue)}
+html[data-theme="dark"] .est-field input[type=text],html[data-theme="dark"] .est-field input[type=email]{background:#f3ecdb;color:#141414}
+.quote-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+@media print{.quote-hp{display:none!important}}
+.qs-note{margin:10px 0 0;font-size:12.5px;line-height:1.55}
+.qs-note:empty{display:none}
 </style>
 <style>:root{--fs-14:14px;--fs-16:16px;--fs-20:20px;--fs-28:28px;--fs-44:44px}
 #zk-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--paper,#e8e0d0);transition:opacity .45s ease,visibility .45s}
@@ -646,6 +716,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="nl" href="#addons">04 Add-Ons</a>
 <a class="nl" href="#terms">05 Terms</a>
 <a class="nl" href="#estimator">06 Estimator</a>
+<a class="nl" href="#quote">07 Quotation</a>
 <span class="spacer"></span>
 <div class="cur-toggle">
 <button id="btn-usd">$ USD</button>
@@ -928,6 +999,81 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 </section>
+<section id="quote">
+<div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">Instant Quotation</h2></div>
+<p class="sec-sub">Build the job and get a numbered quotation priced from this card. Nothing leaves this page until you ask for it.</p>
+<div class="quote-grid">
+<div class="card est-panel">
+<div class="est-field">
+<label for="q-name">Client / company <span style="text-transform:none;letter-spacing:0;opacity:.7">(optional)</span></label>
+<input id="q-name" type="text" maxlength="80" autocomplete="organization" placeholder="Name on the quotation"/>
+</div>
+<div class="est-field">
+<label for="q-voice">Voice / language</label>
+<select id="q-voice">
+<option value="egyptian">Egyptian Arabic VO</option>
+<option value="english">English VO</option>
+<option value="msa">Standard Arabic VO · MSA</option>
+</select>
+</div>
+<div class="est-field">
+<label for="q-project">Project</label>
+<select id="q-project">
+<option value="commercial">TV / radio commercial</option>
+<option value="corporate">Corporate explainer / brand film</option>
+<option value="social">Social media / digital ad</option>
+<option value="elearning">E-learning / training module</option>
+<option value="documentary">Documentary / long-form narration</option>
+<option value="audiobook">Audiobook · per finished hour</option>
+<option value="character">Video game / animation character · +20%</option>
+<option value="promo">Promo / trailer · +25%</option>
+<option value="podcast">Podcast intro / outro · flat</option>
+<option value="other">Something else / not listed</option>
+</select>
+</div>
+<div class="est-field">
+<label for="q-len" id="q-len-label">Finished minutes</label>
+<input id="q-len" min="0.5" step="0.5" type="number" value="1"/>
+</div>
+<div class="est-field">
+<label for="q-lic">Usage license</label>
+<select id="q-lic">
+<option value="0">Basic Digital — included</option>
+<option value="25">Regional Broadcast — +25%</option>
+<option value="50">Global Standard — +50%</option>
+<option value="100">Global Perpetual — +100%</option>
+<option value="150">In-Perpetuity Buyout — +150%</option>
+</select>
+</div>
+<div class="est-field">
+<label>Add-ons</label>
+<div class="est-checks">
+<label class="est-check"><input id="q-priority" type="checkbox"/> Priority / same-day delivery</label>
+<label class="est-check"><input id="q-source" type="checkbox"/> Source file / raw audio</label>
+<label class="est-check"><input id="q-proof" type="checkbox"/> Script proofreading &amp; timing</label>
+<label class="est-check"><input id="q-formats" type="checkbox"/> Multiple format delivery</label>
+<label class="est-check"><input id="q-directed" type="checkbox"/> Online directed session · <input class="est-mini" id="q-dirhours" min="1" step="1" type="number" value="1"/> hr</label>
+<label class="est-check"><input id="q-revision" type="checkbox"/> Extra revision · <input class="est-mini" id="q-rounds" min="1" step="1" type="number" value="1"/> round(s)</label>
+<label class="est-check"><input id="q-excl" type="checkbox"/> Category exclusivity · <input class="est-mini" id="q-exyears" min="1" step="1" type="number" value="1"/> year(s)</label>
+<label class="est-check"><input id="q-adapt" type="checkbox"/> Translated script adaptation · by quote</label>
+</div>
+</div>
+<div class="est-field">
+<label for="q-email">Your email · to receive the quotation</label>
+<input id="q-email" type="email" maxlength="120" autocomplete="email" placeholder="name@company.com"/>
+<input class="quote-hp" id="q-company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+</div>
+<div class="quote-actions">
+<button class="dlbtn" id="q-mail" type="button">Email me this quotation</button>
+<button class="dlbtn alt" id="q-print" type="button">Print / save as PDF</button>
+</div>
+<p class="quote-msg" id="q-msg" role="status" aria-live="polite"></p>
+<p class="quote-note">The email goes to the address you type, with a copy to Zak Studio so the job is on record. Prices are the published rates on this card; the quotation is confirmed when the booking is agreed.</p>
+</div>
+<div class="quote-sheet" id="q-sheet"></div>
+</div>
+</section>
+
 <div class="notice reveal">
 <div class="ntitle">Important Notice</div>
 <p>All rates quoted are for the recording session and basic digital single-territory license only, unless otherwise specified. Usage fees are additional and depend on the scope of distribution agreed upon in the project brief. Rates are subject to change; confirmed bookings are honoured at the rate quoted at time of agreement. VAT/taxes may apply where required by Egyptian law. All currency conversions are approximate and subject to prevailing rates at time of invoicing.</p>
@@ -955,6 +1101,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="nl" href="#ar-addons">04 الإضافات</a>
 <a class="nl" href="#ar-terms">05 الشروط</a>
 <a class="nl" href="#ar-estimator">06 الحاسبة</a>
+<a class="nl" href="#ar-quote">07 عرض سعر</a>
 <span class="spacer"></span>
 <div class="cur-toggle">
 <button id="ar-btn-usd">$ دولار</button>
@@ -1236,6 +1383,81 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 </section>
+<section id="ar-quote">
+<div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">عرض سعر فوري</h2></div>
+<p class="sec-sub">حدّد تفاصيل الشغل وهتاخد عرض سعر برقم وتاريخ، بأسعار الكارت ده. مفيش حاجة بتتبعت من الصفحة دي غير لما تطلبها.</p>
+<div class="quote-grid">
+<div class="card est-panel">
+<div class="est-field">
+<label for="ar-q-name">العميل / الشركة <span style="text-transform:none;letter-spacing:0;opacity:.7">(اختياري)</span></label>
+<input id="ar-q-name" type="text" maxlength="80" autocomplete="organization" placeholder="الاسم اللي يظهر على العرض"/>
+</div>
+<div class="est-field">
+<label for="ar-q-voice">الصوت / اللغة</label>
+<select id="ar-q-voice">
+<option value="egyptian">تعليق صوتي مصري</option>
+<option value="english">تعليق صوتي إنجليزي</option>
+<option value="msa">تعليق صوتي عربي فصيح</option>
+</select>
+</div>
+<div class="est-field">
+<label for="ar-q-project">نوع المشروع</label>
+<select id="ar-q-project">
+<option value="commercial">إعلان تليفزيوني / راديو</option>
+<option value="corporate">فيلم شركة / برومو تعريفي</option>
+<option value="social">إعلان سوشيال ميديا / رقمي</option>
+<option value="elearning">محتوى تعليمي / تدريبي</option>
+<option value="documentary">وثائقي / سرد طويل</option>
+<option value="audiobook">كتاب صوتي · بالساعة النهائية</option>
+<option value="character">شخصية في لعبة / أنيميشن · +20%</option>
+<option value="promo">برومو / تريلر · +25%</option>
+<option value="podcast">مقدمة أو خاتمة بودكاست · سعر ثابت</option>
+<option value="other">حاجة تانية / مش موجودة في القائمة</option>
+</select>
+</div>
+<div class="est-field">
+<label for="ar-q-len" id="ar-q-len-label">الدقائق النهائية</label>
+<input id="ar-q-len" min="0.5" step="0.5" type="number" value="1"/>
+</div>
+<div class="est-field">
+<label for="ar-q-lic">ترخيص الاستخدام</label>
+<select id="ar-q-lic">
+<option value="0">رقمي أساسي — مشمول</option>
+<option value="25">إذاعي إقليمي — +25%</option>
+<option value="50">عالمي قياسي — +50%</option>
+<option value="100">عالمي دائم — +100%</option>
+<option value="150">شراء كامل دائم — +150%</option>
+</select>
+</div>
+<div class="est-field">
+<label>إضافات</label>
+<div class="est-checks">
+<label class="est-check"><input id="ar-q-priority" type="checkbox"/> تسليم أولوية / نفس اليوم</label>
+<label class="est-check"><input id="ar-q-source" type="checkbox"/> الملف المصدري / الصوت الخام</label>
+<label class="est-check"><input id="ar-q-proof" type="checkbox"/> تدقيق النص وضبط التوقيت</label>
+<label class="est-check"><input id="ar-q-formats" type="checkbox"/> التسليم بصيغ متعددة</label>
+<label class="est-check"><input id="ar-q-directed" type="checkbox"/> جلسة توجيه مباشر · <input class="est-mini" id="ar-q-dirhours" min="1" step="1" type="number" value="1"/> ساعة</label>
+<label class="est-check"><input id="ar-q-revision" type="checkbox"/> مراجعة إضافية · <input class="est-mini" id="ar-q-rounds" min="1" step="1" type="number" value="1"/> جولة</label>
+<label class="est-check"><input id="ar-q-excl" type="checkbox"/> حصرية الفئة · <input class="est-mini" id="ar-q-exyears" min="1" step="1" type="number" value="1"/> سنة</label>
+<label class="est-check"><input id="ar-q-adapt" type="checkbox"/> تكييف أو تعريب النص · بعرض سعر</label>
+</div>
+</div>
+<div class="est-field">
+<label for="ar-q-email">إيميلك · عشان يوصلك العرض</label>
+<input id="ar-q-email" type="email" maxlength="120" autocomplete="email" placeholder="name@company.com"/>
+<input class="quote-hp" id="ar-q-company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+</div>
+<div class="quote-actions">
+<button class="dlbtn" id="ar-q-mail" type="button">ابعتهولي على الإيميل</button>
+<button class="dlbtn alt" id="ar-q-print" type="button">طباعة / حفظ PDF</button>
+</div>
+<p class="quote-msg" id="ar-q-msg" role="status" aria-live="polite"></p>
+<p class="quote-note">الإيميل بيروح على العنوان اللي تكتبه، وبيوصل Zak Studio نسخة عشان الطلب يبقى مسجّل. الأسعار هي المنشورة على الكارت ده، والعرض بيتأكد عند الاتفاق على الحجز.</p>
+</div>
+<div class="quote-sheet" id="ar-q-sheet"></div>
+</div>
+</section>
+
 <div class="notice reveal">
 <div class="ntitle">تنبيه مهم</div>
 <p>جميع الأسعار المعروضة هي لجلسة التسجيل والترخيص الرقمي الأساسي لمنطقة واحدة فقط، ما لم يُذكر خلاف ذلك. رسوم الاستخدام إضافية وتعتمد على نطاق التوزيع المتفق عليه في موجز المشروع. الأسعار قابلة للتغيير؛ والحجوزات المؤكدة تُحترم بالسعر المتفق عليه وقت الاتفاق. قد تنطبق ضريبة القيمة المضافة/الضرائب حيث يشترط القانون المصري. جميع تحويلات العملة تقريبية وتخضع للأسعار السائدة وقت إصدار الفاتورة.</p>
@@ -1536,5 +1758,336 @@ if(document.readyState==='complete')setTimeout(hide,350);else window.addEventLis
 document.querySelectorAll('.dlbtn').forEach(function(b){var i=document.createElement('img');i.className='zk-load-sm';i.alt='';i.src=sp.querySelector('img').src;b.appendChild(i);b.addEventListener('click',function(){b.classList.add('is-busy');setTimeout(function(){b.classList.remove('is-busy')},2500)})});})();</script>
 <nav aria-label="More" class="foot-more"><a href="/english-commercial-voice-over/"><span class="n-en">English commercials</span><span class="n-ar" dir="rtl" lang="ar">تعليق صوتي للإعلانات</span></a><a href="/male-voice-over/"><span class="n-en">Male voice</span><span class="n-ar" dir="rtl" lang="ar">صوت رجل</span></a><a href="/rates/"><span class="n-en">Rates</span><span class="n-ar" dir="rtl" lang="ar">الأسعار</span></a><a href="/terms/"><span class="n-en">T&amp;C</span><span class="n-ar" dir="rtl" lang="ar">الشروط</span></a><a href="/khaled-zaki/"><span class="n-en">Khaled Zaki</span><span class="n-ar" dir="rtl" lang="ar">خالد زكي</span></a><a href="/mic-check/"><span class="n-en">Mic Check</span><span class="n-ar" dir="rtl" lang="ar">فحص المايك</span></a></nav><script defer="" src="/mast.js?v=24"></script>
 <a aria-label="Book a session" class="btn book-fab" href="/#book"><span>Book a session</span></a><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e8f2c39c4c144ffaa5b95a8a09f5a26c","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>
+(function(){
+  'use strict';
+  /* Instant quotation for the rate card. Every figure below is copied from the
+     published card on this page (base rates, licence tiers, add-ons, audiobook
+     per finished hour, podcast flat, the one-minute minimum). Change a price on
+     the card and change it here; nothing else computes money. */
+  var RATE = { egyptian:{usd:120,egp:6500}, english:{usd:140,egp:7500}, msa:{usd:140,egp:7500} };
+  var PROJ = {
+    commercial:{kind:'min'}, corporate:{kind:'min'}, social:{kind:'min'},
+    elearning:{kind:'min', note:'elearn'}, documentary:{kind:'min', note:'doc'},
+    audiobook:{kind:'hour', usd:400, egp:21600},
+    character:{kind:'min', mult:0.20}, promo:{kind:'min', mult:0.25},
+    podcast:{kind:'flat', usd:120, egp:6500},
+    other:{kind:'byquote'}
+  };
+  var FIXED = { priority:{usd:30,egp:1600}, source:{usd:12,egp:650}, proof:{usd:7,egp:400}, formats:{usd:6,egp:300} };
+  var DIRECTED = { usd:24, egp:1300 };
+
+  var T = {
+    en: {
+      dir:'ltr', doc:'Quotation', no:'Quotation no.', date:'Date', for:'Prepared for',
+      colDesc:'Description', colQty:'Qty', colRate:'Rate', colAmount:'Amount',
+      total:'Total', quoted:'Quoted individually', terms:'Terms that apply',
+      rec:'Recording fee', recUnit:'min', hourUnit:'finished hr', ep:'episode', eps:'episodes',
+      billed:'billed as one full minute', min:'Minimum job', minNote:'Anything under one minute is billed as one full minute.',
+      audiobook:'Audiobook narration · per finished hour',
+      podcast:'Podcast intro / outro · flat rate, under 30 sec',
+      mod:'Character work · +20%', modP:'Promo / trailer · +25%',
+      lic:'Usage licence', licPct:'of the recording fee',
+      excl:'Category exclusivity · 30% per licence year', year:'year', years:'years',
+      rev:'Extra revision · 20% of the session fee', round:'round', rounds:'rounds',
+      dirS:'Online directed session', hr:'hr', hrs:'hrs',
+      priority:'Priority / same-day delivery', source:'Source file / raw audio',
+      proof:'Script proofreading & timing', formats:'Multiple format delivery',
+      adapt:'Translated script adaptation', adaptAmt:'by quote',
+      adaptNote:'Translated script adaptation is quoted separately and is not part of the total above.',
+      noQuote:'This job is quoted individually.',
+      noQuoteBody:'This job does not fit a published price, so it is not given a number here. Send the brief and Zak replies with a quotation for the actual scope.',
+      elearnNote:'Modules over five minutes get volume pricing on request; the total above uses the published per-minute rate.',
+      docNote:'Long-form narration: timelines and scope are confirmed at booking.',
+      broadcastNote:'TV and radio use needs a Regional Broadcast licence or above; Basic Digital covers digital only.',
+      notSent:'Prices from the published rate card. Rates are subject to change; a confirmed booking is honoured at the rate quoted at the time of agreement.',
+      t1:'50% on approval of the final script, 50% on delivery.',
+      t2:'Delivery within 48 hours of script approval and the down payment, Sunday to Thursday.',
+      t3:'One free revision, up to 20% of the script; further rounds are 20% of the session fee.',
+      t4:'Copyright stays with Zak Studio until final payment; the usage licence starts on the delivery date.',
+      t5:'AI training on the delivered audio is prohibited under every licence tier.',
+      t6:'Rates are subject to change; a confirmed booking is honoured at the rate quoted at the time of agreement. VAT or taxes may apply where Egyptian law requires.',
+      foot:'zakvoice.com · @zak_voice',
+      emailBtn:'Email me this quotation', printBtn:'Print / save as PDF',
+      sending:'Sending…', sentTo:'The quotation is on its way to ', sentFail:'It did not send. Check the email address and try again, or write to khaledzaki@zakvoice.com.',
+      needEmail:'Add your email address first.', needQuote:'This job is quoted individually, so there is no fixed-price quotation to send. Use the booking form and Zak will reply with a quote.',
+      badEmail:'That email address does not look complete.'
+    },
+    ar: {
+      dir:'rtl', doc:'عرض سعر', no:'رقم العرض', date:'التاريخ', for:'مُعد لـ',
+      colDesc:'الوصف', colQty:'الكمية', colRate:'السعر', colAmount:'الإجمالي',
+      total:'الإجمالي', quoted:'يُسعَّر على حدة', terms:'الشروط المنطبقة',
+      rec:'أجر التسجيل', recUnit:'دقيقة', hourUnit:'ساعة نهائية', ep:'حلقة', eps:'حلقة',
+      billed:'محسوبة دقيقة كاملة', min:'أقل قيمة للشغل', minNote:'أي مدة أقل من دقيقة تُحسب دقيقة كاملة.',
+      audiobook:'سرد كتاب صوتي · بالساعة النهائية',
+      podcast:'مقدمة أو خاتمة بودكاست · سعر ثابت، أقل من 30 ثانية',
+      mod:'شخصية في لعبة أو أنيميشن · +20%', modP:'برومو أو تريلر · +25%',
+      lic:'ترخيص الاستخدام', licPct:'من أجر التسجيل',
+      excl:'حصرية الفئة · 30% لكل سنة ترخيص', year:'سنة', years:'سنوات',
+      rev:'مراجعة إضافية · 20% من أجر الجلسة', round:'جولة', rounds:'جولات',
+      dirS:'جلسة توجيه مباشر', hr:'ساعة', hrs:'ساعات',
+      priority:'تسليم أولوية / نفس اليوم', source:'الملف المصدري / الصوت الخام',
+      proof:'تدقيق النص وضبط التوقيت', formats:'التسليم بصيغ متعددة',
+      adapt:'تكييف أو تعريب النص', adaptAmt:'بعرض سعر',
+      adaptNote:'تكييف أو تعريب النص يُسعَّر على حدة ومش داخل الإجمالي اللي فوق.',
+      noQuote:'الشغل ده بيتسعّر على حدة.',
+      noQuoteBody:'الشغل ده مش داخل في سعر منشور، فمفيش رقم هنا. ابعت الموجز وهيرد Zak بعرض سعر حسب النطاق الفعلي.',
+      elearnNote:'المحتوى اللي فوق 5 دقايق ليه سعر كمية بالاتفاق؛ الإجمالي فوق محسوب بسعر الدقيقة المنشور.',
+      docNote:'السرد الطويل: المواعيد والنطاق بيتأكدوا عند الحجز.',
+      broadcastNote:'الاستخدام التلفزيوني والإذاعي محتاج ترخيص إذاعي إقليمي أو أعلى؛ الرقمي الأساسي بيغطي الرقمي بس.',
+      notSent:'الأسعار من كارت الأسعار المنشور. الأسعار قابلة للتغيير؛ والحجز المؤكد بيتحاسب بسعر العرض وقت الاتفاق.',
+      t1:'50% عند اعتماد النص النهائي، و50% عند التسليم.',
+      t2:'التسليم خلال 48 ساعة من اعتماد النص واستلام الدفعة المقدمة، من الأحد للخميس.',
+      t3:'مراجعة مجانية واحدة تغطي حتى 20% من النص؛ وأي جولة زيادة بـ20% من أجر الجلسة.',
+      t4:'حقوق النشر تفضل لـ Zak Studio لحد استلام الدفعة النهائية؛ والترخيص بيبدأ من تاريخ التسليم.',
+      t5:'استخدام الصوت المسلَّم في تدريب الذكاء الاصطناعي محظور تحت كل فئات التراخيص.',
+      t6:'الأسعار قابلة للتغيير؛ والحجز المؤكد بيتحاسب بسعر العرض وقت الاتفاق. الضرائب أو الـVAT قد تنطبق حسب ما يقتضيه القانون المصري.',
+      foot:'zakvoice.com · @zak_voice',
+      emailBtn:'ابعتهولي على الإيميل', printBtn:'طباعة / حفظ PDF',
+      sending:'بيتبعت…', sentTo:'العرض في طريقه إلى ', sentFail:'مبعتش. راجع الإيميل وجرب تاني، أو اكتب على khaledzaki@zakvoice.com.',
+      needEmail:'اكتب إيميلك الأول.', needQuote:'الشغل ده بيتسعر على حدة، فمفيش عرض بسعر ثابت يتبعت. استخدم فورم الحجز وZak هيرد بعرض سعر.',
+      badEmail:'الإيميل ده شكله ناقص.'
+    }
+  };
+  function pad(n){ return (n<10?'0':'')+n; }
+  function newNo(){
+    var d = new Date(), A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = '', i, b = [7,19,3,28];
+    try { if (window.crypto && crypto.getRandomValues) { var u = new Uint8Array(4); crypto.getRandomValues(u); b = u; } } catch(e) {}
+    for (i = 0; i < 4; i++) r += A.charAt(b[i] % A.length);
+    return 'ZS-' + String(d.getFullYear()).slice(2) + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + r;
+  }
+  var QNO = newNo();
+  function today(lang){
+    var d = new Date(), s;
+    try {
+      s = d.toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day:'numeric', month:'long', year:'numeric' });
+    } catch(e) {
+      s = d.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+    }
+    return s;
+  }
+  function money(v, cur){
+    var n = Math.round(v * 100) / 100;
+    var s = n.toLocaleString('en-US', { minimumFractionDigits: (n % 1 ? 2 : 0), maximumFractionDigits: 2 });
+    return cur === 'egp' ? s + ' L.E.' : '$' + s;
+  }
+  function compute(st, cur){
+    var p = PROJ[st.project] || PROJ.other;
+    var o = { rows: [], total: 0, notes: [], adapt: !!st.adapt, byquote: p.kind === 'byquote', rec: 0, len: st.len };
+    if (p.kind === 'byquote') return o;
+    var rec = 0, qty, rate;
+    if (p.kind === 'hour') {
+      var h = Math.max(1, st.len);
+      rate = p[cur]; rec = rate * h;
+      o.rows.push({ key:'audiobook', qty: h + ' hr', rate: rate, amt: rec });
+      if (h < 1) o.notes.push('minNote');
+    } else if (p.kind === 'flat') {
+      rate = p[cur]; rec = rate;
+      o.rows.push({ key:'podcast', qty: '1', rate: rate, amt: rec });
+    } else {
+      var mins = Math.max(1, st.len);
+      rate = RATE[st.voice][cur]; rec = rate * mins;
+      o.rows.push({ key:'rec', qty: mins + ' min', rate: rate, amt: rec, min: st.len < 1 });
+      if (st.len < 1) o.notes.push('minNote');
+    }
+    o.rec = rec;
+    if (p.mult) o.rows.push({ key: st.project === 'promo' ? 'modP' : 'mod', qty: '+' + Math.round(p.mult*100) + '%', amt: rec * p.mult });
+    if (st.lic > 0) o.rows.push({ key:'lic', qty: '+' + st.lic + '%', amt: rec * st.lic / 100 });
+    if (st.excl) o.rows.push({ key:'excl', qty: '30% × ' + st.years, amt: rec * 0.30 * st.years });
+    if (st.revision) o.rows.push({ key:'rev', qty: '20% × ' + st.rounds, amt: rec * 0.20 * st.rounds });
+    if (st.directed) o.rows.push({ key:'dirS', qty: st.dirhours + ' hr', rate: DIRECTED[cur], amt: DIRECTED[cur] * st.dirhours });
+    ['priority','source','proof','formats'].forEach(function(k){
+      if (st[k]) o.rows.push({ key:k, qty:'1', rate: FIXED[k][cur], amt: FIXED[k][cur] });
+    });
+    o.rows.forEach(function(r){ o.total += r.amt; });
+    if (p.note) o.notes.push(p.note === 'elearn' ? 'elearnNote' : 'docNote');
+    if (st.project === 'commercial' && st.lic === 0) o.notes.push('broadcastNote');
+    if (st.adapt) o.notes.push('adaptNote');
+    return o;
+  }
+  function readState(root, p){
+    var g = function(id){ return root.querySelector('#' + p + id); };
+    var num = function(id, d){ var v = parseFloat((g(id) || {}).value); return isFinite(v) ? v : d; };
+    return {
+      name: ((g('name') || {}).value || '').trim(),
+      email: ((g('email') || {}).value || '').trim(),
+      company: ((g('company') || {}).value || ''),
+      voice: (g('voice') || {}).value || 'egyptian',
+      project: (g('project') || {}).value || 'commercial',
+      len: num('len', 1),
+      lic: parseInt((g('lic') || {}).value, 10) || 0,
+      priority: !!(g('priority') || {}).checked,
+      source: !!(g('source') || {}).checked,
+      proof: !!(g('proof') || {}).checked,
+      formats: !!(g('formats') || {}).checked,
+      directed: !!(g('directed') || {}).checked,
+      dirhours: Math.max(1, Math.round(num('dirhours', 1))),
+      revision: !!(g('revision') || {}).checked,
+      rounds: Math.max(1, Math.round(num('rounds', 1))),
+      excl: !!(g('excl') || {}).checked,
+      years: Math.max(1, Math.round(num('exyears', 1))),
+      adapt: !!(g('adapt') || {}).checked
+    };
+  }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function curFor(lang){
+    var b = document.getElementById(lang === 'ar' ? 'ar-btn-egp' : 'btn-egp');
+    return (b && b.classList.contains('on')) ? 'egp' : 'usd';
+  }
+  function selText(p, id){
+    var el = document.getElementById(p + id);
+    if (!el || !el.options || el.selectedIndex < 0) return '';
+    return (el.options[el.selectedIndex].textContent || '').split('·')[0].split('—')[0].trim();
+  }
+  function rowDesc(r, st, t){
+    var yrs = function(n){ return n + ' ' + (n > 1 ? t.years : t.year); };
+    switch (r.key) {
+      case 'rec': return t.rec + ' · ' + selText(st.p, 'voice') + (r.min ? '<small>' + t.billed + '</small>' : '');
+      case 'audiobook': return t.audiobook;
+      case 'podcast': return t.podcast;
+      case 'mod': return t.mod;
+      case 'modP': return t.modP;
+      case 'lic': return t.lic + ' · ' + selText(st.p, 'lic') + '<small>' + t.licPct + '</small>';
+      case 'excl': return t.excl + ' · ' + yrs(st.years);
+      case 'rev': return t.rev + ' · ' + st.rounds + ' ' + (st.rounds > 1 ? t.rounds : t.round);
+      case 'dirS': return t.dirS + ' · ' + st.dirhours + ' ' + (st.dirhours > 1 ? t.hrs : t.hr);
+      default: return t[r.key] || '';
+    }
+  }
+  function sheetHTML(st, q, lang, cur){
+    var t = T[lang], h = '';
+    h += '<div class="qs-head"><div class="qs-brand"><img src="/logo-mark.png" alt="Zak Studio"/>'
+       + '<div><b>ZAK STUDIO</b><span>Pro Audio Services</span></div></div>'
+       + '<div class="qs-doc"><h3>' + t.doc + '</h3><div class="qs-no">' + t.no + ' ' + QNO + '</div>'
+       + '<div class="qs-date">' + today(lang) + '</div></div></div>';
+    if (st.name) h += '<p class="qs-for">' + t.for + ': <b>' + esc(st.name) + '</b></p>';
+    if (q.byquote) {
+      h += '<div class="qs-byquote"><b>' + t.noQuote + '</b><br>' + t.noQuoteBody + '</div>';
+    } else {
+      h += '<table class="qs-table"><thead><tr><th>' + t.colDesc + '</th><th class="num">' + t.colQty + '</th>'
+         + '<th class="num">' + t.colRate + '</th><th class="num">' + t.colAmount + '</th></tr></thead><tbody>';
+      q.rows.forEach(function(r){
+        h += '<tr><td class="desc">' + rowDesc(r, st, t) + '</td><td class="num">' + (r.qty || '') + '</td>'
+           + '<td class="num">' + (r.rate != null ? money(r.rate, cur) : '') + '</td>'
+           + '<td class="num">' + money(r.amt, cur) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      h += '<div class="qs-total"><span>' + t.total + '</span><b>' + money(q.total, cur) + '</b></div>';
+    }
+    if (q.notes.length) {
+      h += '<div class="qs-note">' + q.notes.map(function(k){ return t[k]; }).join(' ') + '</div>';
+    }
+    h += '<div class="qs-terms"><h4>' + t.terms + '</h4><ul>'
+       + '<li>' + t.t1 + '</li><li>' + t.t2 + '</li><li>' + t.t3 + '</li>'
+       + '<li>' + t.t4 + '</li><li>' + t.t5 + '</li><li>' + t.t6 + '</li></ul></div>';
+    h += '<div class="qs-foot"><span>' + t.foot + '</span><span>' + QNO + '</span></div>';
+    return h;
+  }
+  var LANGS = [ { lang:'en', p:'q-',  doc:'doc-en' }, { lang:'ar', p:'ar-q-', doc:'doc-ar' } ];
+  function read(cfg){
+    var st = readState(document.getElementById(cfg.doc), cfg.p);
+    st.p = cfg.p;
+    return st;
+  }
+  function setLen(cfg, project){
+    var lab = document.getElementById(cfg.p + 'len-label'), inp = document.getElementById(cfg.p + 'len');
+    if (!lab || !inp) return;
+    var ar = cfg.lang === 'ar';
+    if (project === 'audiobook') {
+      lab.textContent = ar ? 'الساعات النهائية' : 'Finished hours';
+      inp.min = '0.5'; inp.step = '0.5';
+      if (parseFloat(inp.value) < 1) inp.value = '1';
+    } else if (project === 'podcast') {
+      lab.textContent = ar ? 'عدد الحلقات' : 'Episodes';
+      inp.min = '1'; inp.step = '1';
+      inp.value = String(Math.max(1, Math.round(parseFloat(inp.value) || 1)));
+    } else {
+      lab.textContent = ar ? 'الدقائق النهائية' : 'Finished minutes';
+      inp.min = '0.5'; inp.step = '0.5';
+    }
+  }
+  function render(cfg){
+    var st = read(cfg), t = T[cfg.lang], cur = curFor(cfg.lang);
+    var q = compute(st, cur);
+    var sheet = document.getElementById(cfg.p + 'sheet');
+    if (sheet) sheet.innerHTML = sheetHTML(st, q, cfg.lang, cur);
+    var mail = document.getElementById(cfg.p + 'mail');
+    if (mail) {
+      var blocked = q.byquote;
+      mail.disabled = blocked;
+      mail.textContent = t.emailBtn;
+      if (blocked) say(cfg, '', '');
+    }
+  }
+  function renderAll(){
+    LANGS.forEach(function(cfg){ setLen(cfg, (document.getElementById(cfg.p + 'project') || {}).value || 'commercial'); render(cfg); });
+  }
+  function say(cfg, cls, text){
+    var m = document.getElementById(cfg.p + 'msg');
+    if (!m) return;
+    m.className = 'quote-msg' + (cls ? ' ' + cls : '');
+    m.textContent = text;
+  }
+  function send(cfg){
+    var st = read(cfg), t = T[cfg.lang], cur = curFor(cfg.lang);
+    var q = compute(st, cur);
+    if (q.byquote) { say(cfg, 'err', t.needQuote); return; }
+    if (!st.email) { say(cfg, 'err', t.needEmail); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(st.email)) { say(cfg, 'err', t.badEmail); return; }
+    var btn = document.getElementById(cfg.p + 'mail');
+    if (btn) btn.disabled = true;
+    say(cfg, '', t.sending);
+    fetch('/api/quote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: st.name, email: st.email, company: st.company, lang: cfg.lang, quote_no: QNO, cur: cur,
+        voice: st.voice, project: st.project, length: st.len, lic: st.lic,
+        priority: st.priority, source: st.source, proof: st.proof, formats: st.formats,
+        directed: st.directed, dirhours: st.dirhours, revision: st.revision, rounds: st.rounds,
+        excl: st.excl, exyears: st.years, adapt: st.adapt
+      })
+    }).then(function(r){
+      return r.json().catch(function(){ return { ok:false }; }).then(function(j){
+        if (!r.ok || !j.ok) throw new Error((j && j.error) || 'send');
+        return j;
+      });
+    }).then(function(){
+      if (btn) btn.disabled = false;
+      say(cfg, 'ok', t.sentTo + st.email);
+    }).catch(function(){
+      if (btn) btn.disabled = false;
+      say(cfg, 'err', t.sentFail);
+    });
+  }
+  function bind(){
+    LANGS.forEach(function(cfg){
+      var pr = document.getElementById(cfg.p + 'print'), mb = document.getElementById(cfg.p + 'mail');
+      if (pr) pr.addEventListener('click', function(){ window.print(); });
+      if (mb) mb.addEventListener('click', function(){ send(cfg); });
+      var sel = document.getElementById(cfg.p + 'project');
+      if (sel) sel.addEventListener('change', function(){ setLen(cfg, sel.value); render(cfg); });
+    });
+    document.addEventListener('input', function(e){
+      if (e.target && e.target.id && /(^|-)q-(len|dirhours|rounds|exyears|name)$/.test(e.target.id)) { LANGS.forEach(render); }
+    });
+    document.addEventListener('change', function(e){
+      var id = e.target && e.target.id;
+      if (id && (/^q-/.test(id) || /^ar-q-/.test(id))) LANGS.forEach(render);
+    });
+    ['btn-usd','btn-egp','ar-btn-usd','ar-btn-egp'].forEach(function(id){
+      var b = document.getElementById(id);
+      if (b) b.addEventListener('click', function(){ setTimeout(function(){ LANGS.forEach(render); }, 0); });
+    });
+    ['lang-en','lang-ar'].forEach(function(id){
+      var b = document.getElementById(id);
+      if (b) b.addEventListener('click', function(){ setTimeout(function(){ LANGS.forEach(render); }, 0); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ bind(); renderAll(); });
+  else { bind(); renderAll(); }
+})();
+</script>
+
 </body>
 </html>
