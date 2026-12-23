@@ -270,3 +270,61 @@ html[data-lang="ar"] .faq h2 { font-family: var(--ar-display); }
   margin: 12px 0 0; font-size: 15.5px; line-height: 1.62;
   color: rgba(20,20,20,.74); max-width: 62ch;
 }
+/* ---------- Arabic typography (scoped to the Arabic page; English is untouched) ----------
+   Arabic at the Latin scale reads smaller and tighter, and letter-spacing breaks the
+   joining script. These rules set one spacing scale (24 / 40 / 64) and Arabic sizes,
+   line-heights and measures on top of the shared rules. */
+html[data-lang="ar"] .hero { padding-top: 40px; }
+html[data-lang="ar"] .kicker {
+  font-family: var(--ar-text); text-transform: none; letter-spacing: 0;
+  font-size: 14.5px; line-height: 1.7; margin-bottom: 14px;
+}
+html[data-lang="ar"] h1 {
+  font-family: var(--ar-display);
+  font-size: clamp(34px, 8.8vw, 62px);
+  line-height: 1.36; letter-spacing: 0; max-width: 15ch;
+  padding-bottom: .08em; /* room for descenders */
+}
+html[data-lang="ar"] .lede {
+  font-size: clamp(17.5px, 4.4vw, 20.5px);
+  line-height: 1.85; max-width: 32ch; margin-top: 24px;
+}
+html[data-lang="ar"] .console { margin-top: 40px; }
+html[data-lang="ar"] .phase { font-size: clamp(18px, 4.6vw, 20px); line-height: 1.6; margin-top: 24px; }
+html[data-lang="ar"] .alt { font-size: 15.5px; line-height: 1.8; margin-top: 24px; }
+html[data-lang="ar"] .hint { font-size: 15.5px; line-height: 1.85; max-width: 34ch; }
+html[data-lang="ar"] .privacy {
+  font-size: 15.5px; line-height: 1.9; max-width: 34ch;
+  margin-top: 40px; padding: 24px 0;
+}
+html[data-lang="ar"] .results { margin-top: 64px; padding-top: 32px; }
+html[data-lang="ar"] .verdict h2 {
+  font-family: var(--ar-display); font-size: clamp(26px, 6.4vw, 38px); line-height: 1.4;
+}
+html[data-lang="ar"] .verdict p { font-size: 15.5px; line-height: 1.85; margin-top: 14px; }
+html[data-lang="ar"] .finding { padding: 40px 0; }
+html[data-lang="ar"] .f-head { gap: 8px 14px; }
+html[data-lang="ar"] .f-label {
+  font-family: var(--ar-text); text-transform: none; letter-spacing: 0;
+  font-size: 15.5px; font-weight: 700; line-height: 1.6;
+}
+html[data-lang="ar"] .f-value { font-size: 16px; line-height: 1.6; }
+html[data-lang="ar"] .f-body { margin-top: 16px; }
+html[data-lang="ar"] .f-ar p {
+  font-size: 16.5px; line-height: 1.9; margin: 0 0 14px;
+  text-wrap: pretty;
+}
+html[data-lang="ar"] .f-ar .f-fix { margin-bottom: 0; }
+html[data-lang="ar"] .footnote {
+  font-size: 13.5px; line-height: 1.85; max-width: 40ch; margin-top: 24px;
+}
+html[data-lang="ar"] .faq { margin-top: 64px; padding-top: 32px; }
+html[data-lang="ar"] .faq h2 { line-height: 1.45; }
+html[data-lang="ar"] .faq summary { font-size: 17px; line-height: 1.75; }
+html[data-lang="ar"] .faq p { font-size: 16px; line-height: 1.9; max-width: 34ch; }
+html[data-lang="ar"] .close { margin-top: 64px; }
+html[data-lang="ar"] .close p { font-size: 16.5px; line-height: 1.9; }
+html[data-lang="ar"] .foot { font-size: 14px; line-height: 1.7; }
+
+/* a number and its unit stay together and read left-to-right inside an Arabic sentence */
+.num { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-variant-numeric: tabular-nums; }
