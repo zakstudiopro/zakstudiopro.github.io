@@ -356,3 +356,19 @@ html[data-lang="ar"] .close p { text-align: start; max-width: 34ch; margin-inlin
 
 /* a number and its unit stay together and read left-to-right inside an Arabic sentence */
 .num { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ---------- share (only after a completed test) ---------- */
+.share-row { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 22px; }
+.quiet-btn {
+  background: none; border: 0; border-bottom: 1px solid rgba(20,20,20,.28);
+  padding: 0 0 3px; cursor: pointer; text-decoration: none;
+  font-family: var(--gothic); text-transform: uppercase;
+  font-size: 13px; letter-spacing: .16em; color: rgba(20,20,20,.72);
+}
+.quiet-btn:hover { color: var(--ink); border-bottom-color: var(--ink); }
+a.quiet-btn { text-decoration: none; display: inline-block; }
+.share-panel a.quiet-btn { min-width: 3ch; text-align: center; }
+html[data-lang="ar"] .quiet-btn { font-family: var(--ar-text); text-transform: none; letter-spacing: 0; font-size: 14.5px; }
+.share-panel { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 16px; }
+.share-note { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: rgba(20,20,20,.62); max-width: 46ch; }
+html[data-lang="ar"] .share-row, html[data-lang="ar"] .share-panel { justify-content: flex-start; }
