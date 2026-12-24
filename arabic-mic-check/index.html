@@ -23,7 +23,7 @@
 <link rel="icon" href="/logo.png">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/alfa-slab-one-400-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/league-gothic-400-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/mic-check/styles.css?v=6">
+<link rel="stylesheet" href="/mic-check/styles.css?v=8">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -124,7 +124,7 @@
       </p>
     </section>
 
-    <section class="console" id="console">
+    <section class="console" id="console" data-state="idle">
       <div class="dial-wrap">
         <span class="halo" aria-hidden="true"></span>
         <button class="dial" id="rec" type="button" aria-label="Start the mic check">
@@ -132,12 +132,51 @@
         </button>
       </div>
 
-      <p class="phase" id="phase" aria-live="polite">
-        <span data-l="en">Press to start the check.</span>
-        <span data-l="ar" lang="ar" dir="rtl">اضغط لبدء الفحص.</span>
+      <p class="say" id="say" aria-live="polite">
+        <span data-l="en">Press the dial, then say &ldquo;mic check, one two&rdquo;.</span>
+        <span data-l="ar" lang="ar" dir="rtl">دوس على الدايرة وقول &laquo;مايك تشيك، وان تو&raquo;.</span>
       </p>
+      <p class="say-sub" id="saySub" hidden></p>
 
-      <div class="meter" aria-hidden="true"><i id="meterfill"></i></div>
+      <div class="sweet">
+        <div class="sweet-track" aria-hidden="true">
+          <span class="sweet-band" id="sweetBand"></span>
+          <span class="sweet-gap" id="sweetGap" hidden></span>
+          <span class="sweet-needle" id="sweetNeedle" hidden></span>
+        </div>
+        <div class="sweet-scale" aria-hidden="true">
+          <span style="left:18.75%">&minus;30</span>
+          <span style="left:50%">&minus;20</span>
+          <span style="left:81.25%">&minus;10</span>
+        </div>
+        <p class="sweet-read" id="sweetRead">
+          <span data-l="en">level, in LUFS</span>
+          <span data-l="ar" lang="ar" dir="rtl">المستوى، بالـLUFS</span>
+        </p>
+      </div>
+
+      <ul class="gauges" id="gauges" hidden>
+        <li class="gauge" data-k="noise">
+          <span class="g-label"><span data-l="en">Room noise</span><span data-l="ar" lang="ar" dir="rtl">ضجيج الغرفة</span></span>
+          <span class="g-track" aria-hidden="true"><i class="g-band"></i><b class="g-needle"></b></span>
+          <span class="g-value" data-v="noise">&hellip;</span>
+        </li>
+        <li class="gauge" data-k="echo">
+          <span class="g-label"><span data-l="en">Echo</span><span data-l="ar" lang="ar" dir="rtl">الصدى</span></span>
+          <span class="g-track" aria-hidden="true"><i class="g-band"></i><b class="g-needle"></b></span>
+          <span class="g-value" data-v="echo">&hellip;</span>
+        </li>
+        <li class="gauge" data-k="esses">
+          <span class="g-label"><span data-l="en">Esses</span><span data-l="ar" lang="ar" dir="rtl">حروف السين</span></span>
+          <span class="g-track" aria-hidden="true"><i class="g-band"></i><b class="g-needle"></b></span>
+          <span class="g-value" data-v="esses">&hellip;</span>
+        </li>
+        <li class="gauge" data-k="distance">
+          <span class="g-label"><span data-l="en">Distance</span><span data-l="ar" lang="ar" dir="rtl">المسافة</span></span>
+          <span class="g-track" aria-hidden="true"><i class="g-band"></i><b class="g-needle"></b></span>
+          <span class="g-value" data-v="distance">&hellip;</span>
+        </li>
+      </ul>
 
       <div class="alt">
         <span data-l="en">Or check a take you already have:</span>
@@ -149,6 +188,9 @@
         <input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac,.webm" hidden>
       </div>
       <p class="hint" id="hint" hidden></p>
+
+      <div class="share" id="share"></div>
+      <p class="footnote" id="footnote"></p>
     </section>
 
     <p class="privacy">
@@ -156,11 +198,6 @@
       <span data-l="ar" lang="ar" dir="rtl"><b>صوتك يبقى على جهازك.</b> التسجيل يُقاس داخل هذه الصفحة، بمتصفحك أنت. لا يُرفع شيء ولا يُخزَّن ولا يُرسل إلينا أو إلى أي جهة. لا حساب ولا بريد. أغلق الصفحة ويختفي كل شيء.</span>
     </p>
 
-    <section class="results" id="results" hidden aria-live="polite">
-      <div class="verdict" id="verdict"></div>
-      <div id="findings"></div>
-      <p class="footnote" id="footnote"></p>
-    </section>
 
     <section class="faq">
       <h2>
@@ -275,6 +312,6 @@
 
 </div>
 
-<script type="module" src="/mic-check/app.js?v=7"></script>
+<script type="module" src="/mic-check/app.js?v=8"></script>
 </body>
 </html>
