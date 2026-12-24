@@ -629,6 +629,13 @@ async function mountShare(vc, list, ar) {
   dl.addEventListener('click', () => download(1080, 1350, 'zak-studio-mic-check.png'));
   dlSquare.addEventListener('click', () => download(1080, 1080, 'zak-studio-mic-check-square.png'));
 
+  // A phone is a device whose primary pointer is coarse and which has no fine
+  // pointer at all. A touchscreen laptop with a mouse is a desktop, however
+  // many fingers its screen accepts, and keeps the panel.
+  const mq = (q) => (window.matchMedia ? window.matchMedia(q).matches : false);
+  const phone = mq('(pointer: coarse)') && !mq('(any-pointer: fine)');
+  const keepPanel = () => { if (!phone) panel.hidden = false; };
+
   share.addEventListener('click', async () => {
     noteEl.hidden = true;
     let file = null;
@@ -637,11 +644,13 @@ async function mountShare(vc, list, ar) {
     // 1. a phone that can share a file: the card and one line
     if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], text }); } catch (e) {}
+      keepPanel();
       return;
     }
     // 2. a phone that shares without files: the page and one line
     if (navigator.share) {
       try { await navigator.share({ title: 'Zak Studio — mic check', text, url: PAGE_URL }); } catch (e) {}
+      keepPanel();
       return;
     }
     // 3. a desktop: copy the link, offer the card and the two sites
