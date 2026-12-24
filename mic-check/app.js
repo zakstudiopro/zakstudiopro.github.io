@@ -3,6 +3,7 @@
    with miccheck-engine.js, and says what to change. Nothing leaves the page. */
 
 import { analyse, classify } from './miccheck-engine.js';
+import { drawCard, ensureFonts } from './card.js';
 
 const $ = (sel) => document.querySelector(sel);
 const dial = $('#rec');
@@ -472,6 +473,7 @@ function render(r, v, trimmed, fileName) {
   `;
 
   const list = findingsFor(r, v);
+  mountShare(vc, list, ar);
   findingsEl.innerHTML = '';
   list.forEach((f, i) => {
     const el = document.createElement('article');
@@ -509,6 +511,161 @@ function render(r, v, trimmed, fileName) {
     ? 'المستوى بـ LUFS وهو نفس المقياس الذي يعرضه البلاجن. الصدى هو زمن سقوط الغرفة إلى الصمت. حروف السين نسبة إلى الصوت. المسافة من توازن الترددات المنخفضة.'
     : 'Level is LUFS, the same scale the plugin’s meter shows. Echo is how long the room takes to fall silent. Esses are measured against the voice. Distance comes from the balance of low end to voice.');
   footnoteEl.textContent = bits.join(' ');
+}
+
+
+/* ------------------------------------------------------------------ share
+ * Everything here is local: the card is drawn on a canvas from the numbers
+ * already on screen, and the only network traffic is a page the visitor
+ * chooses to open. No analytics, no image upload, no third party.
+ */
+const PAGE_URL = location.origin + location.pathname;
+
+function cardRows(list, ar) {
+  return list.map((f) => ({
+    label: ar ? f.labelAr : f.labelEn,
+    value: f.value,
+    tone: f.tone === 'good' || f.tone === 'normal' ? 'good' : f.tone,
+  }));
+}
+
+async function cardBlob(w, h, vc, list, ar) {
+  await ensureFonts();
+  const canvas = document.createElement('canvas');
+  drawCard(canvas, {
+    w,
+    h,
+    lang: ar ? 'ar' : 'en',
+    verdict: ar ? vc.ar : vc.en,
+    sub: ar ? vc.subAr : vc.subEn,
+    rows: cardRows(list, ar),
+    url: 'zakvoice.com' + location.pathname.replace(/index\.html$/, ''),
+  });
+  return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+}
+
+/* Fixed for everyone. A share intent or a URL is not the place for a result:
+   the verdict and the numbers only ever travel inside the card image the
+   visitor chooses to send. */
+function shareLine(ar) {
+  return ar
+    ? 'فحص مايك مجاني في المتصفح: ثماني ثوانٍ، ولا شيء يُرفع.'
+    : 'A free mic check in the browser: eight seconds, nothing uploaded.';
+}
+
+function note(text) {
+  const el = document.getElementById('sharenote');
+  if (!el) return;
+  el.textContent = text;
+  el.hidden = false;
+}
+
+async function mountShare(vc, list, ar) {
+  verdictEl.querySelectorAll('.share-row, .share-panel, .share-note').forEach((n) => n.remove());
+
+  const row = document.createElement('div');
+  row.className = 'share-row';
+
+  const again = document.createElement('button');
+  again.type = 'button';
+  again.className = 'quiet-btn';
+  again.textContent = ar ? 'افحص مرة أخرى' : 'Check again';
+  again.addEventListener('click', () => { if (state !== 'rec' && state !== 'busy') startRecording(); });
+
+  const share = document.createElement('button');
+  share.type = 'button';
+  share.className = 'quiet-btn';
+  share.textContent = ar ? 'شارك النتيجة' : 'Share result';
+
+  const panel = document.createElement('div');
+  panel.className = 'share-panel';
+  panel.hidden = true;
+
+  const noteEl = document.createElement('p');
+  noteEl.className = 'share-note';
+  noteEl.id = 'sharenote';
+  noteEl.hidden = true;
+
+  const dl = document.createElement('button');
+  dl.type = 'button';
+  dl.className = 'quiet-btn';
+  dl.textContent = ar ? 'نزّل البطاقة ٤:٥' : 'Download 4:5';
+
+  const dlSquare = document.createElement('button');
+  dlSquare.type = 'button';
+  dlSquare.className = 'quiet-btn';
+  dlSquare.textContent = ar ? 'نزّل المربّع ١:١' : 'Download 1:1';
+
+  const x = document.createElement('a');
+  x.className = 'quiet-btn';
+  x.target = '_blank';
+  x.rel = 'noopener';
+  x.textContent = 'X';
+
+  const wa = document.createElement('a');
+  wa.className = 'quiet-btn';
+  wa.target = '_blank';
+  wa.rel = 'noopener';
+  wa.textContent = 'WhatsApp';
+
+  panel.append(dl, dlSquare, x, wa);
+  row.append(again, share);
+  verdictEl.append(row, noteEl, panel);
+
+  const text = shareLine(ar);
+  x.href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(PAGE_URL);
+  wa.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + PAGE_URL);
+
+  const download = async (w, h, name) => {
+    const blob = await cardBlob(w, h, vc, list, ar);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 20000);
+  };
+  dl.addEventListener('click', () => download(1080, 1350, 'zak-studio-mic-check.png'));
+  dlSquare.addEventListener('click', () => download(1080, 1080, 'zak-studio-mic-check-square.png'));
+
+  share.addEventListener('click', async () => {
+    noteEl.hidden = true;
+    let file = null;
+    try { file = new File([await cardBlob(1080, 1350, vc, list, ar)], 'zak-studio-mic-check.png', { type: 'image/png' }); } catch (e) {}
+
+    // 1. a phone that can share a file: the card and one line
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], text }); } catch (e) {}
+      return;
+    }
+    // 2. a phone that shares without files: the page and one line
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Zak Studio — mic check', text, url: PAGE_URL }); } catch (e) {}
+      return;
+    }
+    // 3. a desktop: copy the link, offer the card and the two sites
+    let copied = false;
+    try { await navigator.clipboard.writeText(PAGE_URL); copied = true; } catch (e) {}
+    if (!copied) {
+      // older browsers without the clipboard API
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = PAGE_URL;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand('copy');
+        ta.remove();
+      } catch (e) {}
+    }
+    note(copied
+      ? (ar ? 'تم نسخ الرابط. البطاقة تحت، مع أزرار X وواتساب.' : 'Link copied. The card is below, with buttons for X and WhatsApp.')
+      : (ar ? 'الرابط في شريط العنوان. البطاقة تحت.' : 'The link is in the address bar. The card is below.'));
+    panel.hidden = false;
+  });
 }
 
 /* ---------------------------------------------------------------- wire */
