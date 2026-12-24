@@ -370,5 +370,6 @@ a.quiet-btn { text-decoration: none; display: inline-block; }
 .share-panel a.quiet-btn { min-width: 3ch; text-align: center; }
 html[data-lang="ar"] .quiet-btn { font-family: var(--ar-text); text-transform: none; letter-spacing: 0; font-size: 14.5px; }
 .share-panel { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 16px; }
+.share-panel[hidden] { display: none; }
 .share-note { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: rgba(20,20,20,.62); max-width: 46ch; }
 html[data-lang="ar"] .share-row, html[data-lang="ar"] .share-panel { justify-content: flex-start; }
