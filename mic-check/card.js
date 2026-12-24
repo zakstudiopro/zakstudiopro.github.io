@@ -188,10 +188,13 @@ export function drawCard(canvas, o) {
   ctx.fillStyle = 'rgba(20,20,20,.18)';
   ctx.fillRect(m, footY - (compact ? 26 : 44), w - m * 2, 1);
 
+  ctx.save();
+  ctx.direction = 'ltr';                        // a URL keeps its own order
   ctx.font = `500 ${compact ? 17 : 23}px ${TEXT}`;
   ctx.textAlign = ar ? 'right' : 'left';
   ctx.fillStyle = 'rgba(20,20,20,.62)';
   ctx.fillText(o.url, ar ? right : m, footY);
+  ctx.restore();
 
   if (o.showMark !== false) {
     ctx.font = `400 ${compact ? 17 : 23}px ${ar ? AR_DISPLAY : GOTHIC}`;
