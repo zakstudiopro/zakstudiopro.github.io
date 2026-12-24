@@ -3,7 +3,7 @@
    with miccheck-engine.js, and says what to change. Nothing leaves the page. */
 
 import { analyse, classify } from './miccheck-engine.js';
-import { drawCard, ensureFonts } from './card.js';
+import { drawCard, ensureFonts } from './card.js?v=6';
 
 const $ = (sel) => document.querySelector(sel);
 const dial = $('#rec');
