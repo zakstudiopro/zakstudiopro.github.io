@@ -6,3 +6,6 @@
 /ivr-voice-over  /english-commercial-voice-over/  301
 /arabic-ivr-voice-over/  /arabic-voice-over/  301
 /arabic-ivr-voice-over  /arabic-voice-over/  301
+# /zakstudiocard/ 404s on zakvoice.com. The interactive rate card lives at /rates/.
+/zakstudiocard/  /rates/  301
+/zakstudiocard  /rates/  301
