@@ -476,3 +476,65 @@ export function classify(r) {
   out.overall = { status: faults > 0 ? 'fix' : watches > 0 ? 'watch' : 'clean', faults, watches };
   return out;
 }
+
+/* ------------------------------------------------------------- live meter
+ * The needle while the visitor is still speaking. Same K-weighting as
+ * integratedLoudness(), run frame by frame with state carried between
+ * chunks, so the live needle and the final reading sit on one scale.
+ * Nothing here decides anything: the reading that is shown at the end always
+ * comes from analyse().
+ */
+export function createLiveMeter(fs) {
+  const shelf = highShelf(fs, 1500, Math.SQRT1_2, 4.0);
+  const hp = highPass(fs, 38, 0.5);
+  const st1 = { x1: 0, x2: 0, y1: 0, y2: 0 };
+  const st2 = { x1: 0, x2: 0, y1: 0, y2: 0 };
+  const step = (st, co, v) => {
+    const [b0, b1, b2, a1, a2] = co;
+    const y = b0 * v + b1 * st.x1 + b2 * st.x2 - a1 * st.y1 - a2 * st.y2;
+    st.x2 = st.x1; st.x1 = v; st.y2 = st.y1; st.y1 = y;
+    return y;
+  };
+
+  const win = Math.round(0.4 * fs);
+  const ring = new Float32Array(win);
+  let i = 0;
+  let filled = 0;
+  let sum = 0;
+  const chunkDb = [];
+
+  return {
+    push(chunk) {
+      let peak = 0;
+      let sq = 0;
+      for (let k = 0; k < chunk.length; k++) {
+        const v = chunk[k];
+        const y = step(st2, hp, step(st1, shelf, v));
+        sum += y * y - ring[i] * ring[i];
+        ring[i] = y;
+        i = (i + 1) % win;
+        if (filled < win) filled++;
+        const a = Math.abs(v);
+        if (a > peak) peak = a;
+        sq += v * v;
+      }
+      const db = sq > 0 ? 10 * Math.log10(sq / chunk.length + 1e-20) : -120;
+      chunkDb.push(db);
+      if (chunkDb.length > 600) chunkDb.shift();
+      return {
+        lufs: filled >= win / 2 && sum > 0 ? -0.691 + 10 * Math.log10(sum / filled) : null,
+        db,
+        peakDb: peak > 0 ? 20 * Math.log10(peak) : -120,
+      };
+    },
+    /* The floor under the voice, taken from the quiet part of the take: the
+       tenth percentile of the chunk levels seen so far, the same percentile
+       analyse() uses on its frames. */
+    floor() {
+      if (!chunkDb.length) return null;
+      const a = chunkDb.slice().sort((x, y) => x - y);
+      const v = a[Math.min(a.length - 1, Math.floor(a.length * 0.1))];
+      return Math.max(v, -110);
+    },
+  };
+}
