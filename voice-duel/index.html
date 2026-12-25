@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice Duel — Say the Line, Beat the Score | Zak Studio</title>
+<meta name="description" content="A voice game with no download and no account: one line, said once, scored on your room, your mic and your delivery. The link carries your score, not your voice. Nothing is uploaded.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://zakvoice.com/voice-duel/">
+<link rel="alternate" hreflang="en" href="https://zakvoice.com/voice-duel/">
+<link rel="alternate" hreflang="ar" href="https://zakvoice.com/voice-duel/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://zakvoice.com/voice-duel/">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voice Duel — Say the Line, Beat the Score">
+<meta property="og:description" content="One line, said once. Eight readings, one score, and a link that carries it. Nothing uploaded, nobody hears the take.">
+<meta property="og:url" content="https://zakvoice.com/voice-duel/">
+<meta property="og:image" content="https://zakvoice.com/zak-sticker.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/alfa-slab-one-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/league-gothic-400-latin.woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Voice Duel",
+      "url": "https://zakvoice.com/voice-duel/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any browser",
+      "inLanguage": ["en", "ar"],
+      "isAccessibleForFree": true,
+      "browserRequirements": "Requires a browser with microphone access (Web Audio).",
+      "description": "A voice game in the browser: one line, said once, scored on room noise, level, echo, sibilance, distance, pace, beats and energy. The challenge link carries the score, never the audio.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Zak Studio", "url": "https://zakvoice.com/" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="page">
+
+  <header class="mast">
+    <a class="brand" href="/" aria-label="Zak Studio">
+      <img src="logo.png" alt="" width="44" height="44">
+      <span>Zak Studio</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-set="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-set="ar" aria-pressed="false" lang="ar">عربي</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <p class="kicker">
+        <span data-l="en">Voice Duel · one line · two voices · nothing uploaded</span>
+        <span data-l="ar" lang="ar" dir="rtl">تحدي الصوت · سطر واحد · صوتين · مفيش حاجة بتترفع</span>
+      </p>
+      <h1>
+        <span data-l="en">Say the line. Beat the score.</span>
+        <span data-l="ar" lang="ar" dir="rtl">قول السطر. واكسر الرقم.</span>
+      </h1>
+      <p class="lede">
+        <span data-l="en">One line, said once. Eight readings come back: five on your room and your mic, three on how you said it. Then a link carries your score, so someone else can try to beat it. Nothing is uploaded, and nobody hears the take.</span>
+        <span data-l="ar" lang="ar" dir="rtl">سطر واحد، بيتقال مرة واحدة. ترجعلك تمان قراءات: خمسة عن أوضتك ومايكك، وتلاتة عن إنت قلته إزاي. وبعدها لينك شايل درجتك عشان حد تاني يحاول يكسرها. مفيش حاجة بتترفع، ومحدش بيسمع التسجيل.</span>
+      </p>
+    </section>
+
+    <section class="sheet" id="sheet" data-state="idle">
+      <div class="sheet-top">
+        <span class="tag" id="tag"></span>
+        <span class="tag-quiet">
+          <span data-l="en">The line</span>
+          <span data-l="ar" lang="ar" dir="rtl">السطر</span>
+        </span>
+      </div>
+
+      <p class="line" id="line" aria-live="polite"></p>
+
+      <div class="challenge" id="challenge" hidden>
+        <span class="challenge-label">
+          <span data-l="en">To beat</span>
+          <span data-l="ar" lang="ar" dir="rtl">المطلوب تكسره</span>
+        </span>
+        <span class="challenge-score" id="challenge-score">0</span>
+        <span class="challenge-note" id="challenge-note"></span>
+      </div>
+
+      <div class="console">
+        <div class="dial-wrap">
+          <span class="halo" aria-hidden="true"></span>
+          <button class="dial" id="rec" type="button" aria-label="Start your take">
+            <span class="dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="phase" id="phase" aria-live="polite"></p>
+        <div class="meter" aria-hidden="true"><i id="meterfill"></i></div>
+        <p class="hint" id="hint" hidden></p>
+      </div>
+    </section>
+
+    <section class="results" id="results" hidden aria-live="polite">
+      <div class="score-head">
+        <div class="score-figure">
+          <span class="score-num" id="score-num">0</span>
+          <span class="score-of">/ 100</span>
+        </div>
+        <div class="score-copy">
+          <h2 id="verdict"></h2>
+          <p id="verdict-sub"></p>
+        </div>
+      </div>
+
+      <div class="readings" id="readings"></div>
+
+      <div class="duel" id="duel" hidden>
+        <span class="duel-line" id="duel-line"></span>
+      </div>
+
+      <div class="share" id="share" hidden>
+        <h3>
+          <span data-l="en">Send the duel</span>
+          <span data-l="ar" lang="ar" dir="rtl">ابعت التحدي</span>
+        </h3>
+        <p>
+          <span data-l="en">This link carries your score, not your voice. Whoever opens it gets the same line and has to beat you.</span>
+          <span data-l="ar" lang="ar" dir="rtl">اللينك ده شايل درجتك، مش صوتك. اللي يفتحه بياخد نفس السطر، ولازم يكسر رقمك.</span>
+        </p>
+        <div class="linkrow">
+          <input class="linkbox" id="linkbox" type="text" readonly aria-label="Challenge link">
+          <button class="btn btn-copy" id="copy" type="button">
+            <span data-l="en">Copy link</span>
+            <span data-l="ar" lang="ar" dir="rtl">انسخ اللينك</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="again">
+        <button class="btn-quiet" id="retry" type="button">
+          <span data-l="en">Say it again</span>
+          <span data-l="ar" lang="ar" dir="rtl">قولها تاني</span>
+        </button>
+        <button class="btn-quiet" id="next" type="button">
+          <span data-l="en">Another line</span>
+          <span data-l="ar" lang="ar" dir="rtl">سطر تاني</span>
+        </button>
+      </div>
+    </section>
+
+    <p class="privacy">
+      <span data-l="en"><b>Your voice stays on your machine.</b> The take is measured inside this page, by your own browser, and never sent anywhere. The link carries four numbers. There is no account, no email and nothing stored. Close the tab and it is gone.</span>
+      <span data-l="ar" lang="ar" dir="rtl"><b>صوتك يبقى على جهازك.</b> التسجيل بيتقاس جوه الصفحة دي، بمتصفحك أنت، ومايتبعتش لأي مكان. واللينك شايل أربع أرقام وبس. مفيش حساب ولا بريد ولا تخزين. اقفل الصفحة ويختفي كل حاجة.</span>
+    </p>
+
+    <section class="explain">
+      <h2>
+        <span data-l="en">The eight readings</span>
+        <span data-l="ar" lang="ar" dir="rtl">التمان قراءات</span>
+      </h2>
+      <p>
+        <span data-l="en">Five of them are the mic check, unchanged: the same thresholds the studio's plugin uses on every take. Three are the performance, measured from the same samples.</span>
+        <span data-l="ar" lang="ar" dir="rtl">خمسة منهم هما المايك تشيك نفسه، من غير أي تغيير: نفس الحدود اللي البلاجن بتاع الاستوديو بيقيس بيها كل تسجيل. وتلاتة عن الأداء، ومقيسة من نفس التسجيل.</span>
+      </p>
+      <div class="explain-cols">
+        <div>
+          <h3><span data-l="en">The room, 40 points</span><span data-l="ar" lang="ar" dir="rtl">الأوضة، 40 نقطة</span></h3>
+          <ul>
+            <li><span data-l="en"><b>Room noise</b> — the floor under your voice, in dBFS.</span><span data-l="ar" lang="ar" dir="rtl"><b>ضجيج الغرفة</b> — الأرضية اللي تحت صوتك بالـdBFS.</span></li>
+            <li><span data-l="en"><b>Level</b> — where the voice lands, in LUFS.</span><span data-l="ar" lang="ar" dir="rtl"><b>المستوى</b> — صوتك بيوصل فين بالـLUFS.</span></li>
+            <li><span data-l="en"><b>Echo</b> — how long the room takes to fall silent.</span><span data-l="ar" lang="ar" dir="rtl"><b>الصدى</b> — الأوضة بتاخد قد إيه عشان تسكت.</span></li>
+            <li><span data-l="en"><b>Esses</b> — the harsh S sounds against the voice.</span><span data-l="ar" lang="ar" dir="rtl"><b>حروف السين</b> — السين الحادة مقابل الصوت.</span></li>
+            <li><span data-l="en"><b>Distance</b> — how far you are from the capsule.</span><span data-l="ar" lang="ar" dir="rtl"><b>المسافة</b> — بُعدك عن المايك.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3><span data-l="en">The delivery, 60 points</span><span data-l="ar" lang="ar" dir="rtl">الأداء، 60 نقطة</span></h3>
+          <ul>
+            <li><span data-l="en"><b>Pace</b> — the line timed against the read it deserves.</span><span data-l="ar" lang="ar" dir="rtl"><b>السرعة</b> — السطر مقابل الوقت اللي يستحقه.</span></li>
+            <li><span data-l="en"><b>Beats</b> — the air inside the line: not flat, not chopped.</span><span data-l="ar" lang="ar" dir="rtl"><b>الوقفات</b> — النفس اللي جوه السطر: مش مسطح ولا مقطّع.</span></li>
+            <li><span data-l="en"><b>Energy</b> — how far the level travels with the meaning.</span><span data-l="ar" lang="ar" dir="rtl"><b>الطاقة</b> — المستوى بيتحرك مع المعنى قد إيه.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="close">
+      <p>
+        <span data-l="en">The five room readings are the same measurement the coach inside Zak Vocal Chain makes on every take. When you want the room gone and the voice placed, that is what the plugin is for.</span>
+        <span data-l="ar" lang="ar" dir="rtl">الخمس قراءات بتاعة الأوضة هي نفس القياس اللي الكوتش جوه Zak Vocal Chain بيعمله في كل تسجيل. ولما تكون عايز الأوضة تختفي والصوت يستقر، ده شغل البلاجن.</span>
+      </p>
+      <div class="close-btns">
+        <a class="btn" href="/products/zak-vocal-chain/">
+          <span data-l="en">Zak Vocal Chain</span>
+          <span data-l="ar" lang="ar" dir="rtl">Zak Vocal Chain</span>
+        </a>
+        <a class="btn btn-ghost" href="/mic-check/">
+          <span data-l="en">The mic check</span>
+          <span data-l="ar" lang="ar" dir="rtl">المايك تشيك</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>
+      <span data-l="en">Zak Studio, Egypt.</span>
+      <span data-l="ar" lang="ar" dir="rtl">Zak Studio، مصر.</span>
+    </p>
+    <nav>
+      <a href="/products/"><span data-l="en">Plugins</span><span data-l="ar" lang="ar" dir="rtl">البرامج</span></a>
+      <a href="/rates/"><span data-l="en">Rates</span><span data-l="ar" lang="ar" dir="rtl">الأسعار</span></a>
+      <a href="/mic-check/"><span data-l="en">Mic check</span><span data-l="ar" lang="ar" dir="rtl">مايك تشيك</span></a>
+      <a href="/"><span data-l="en">Portfolio</span><span data-l="ar" lang="ar" dir="rtl">الأعمال</span></a>
+    </nav>
+  </footer>
+
+</div>
+
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
