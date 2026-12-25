@@ -53,3 +53,16 @@
 
 /*.svg
   Cache-Control: public, max-age=604800
+
+# Two files whose contents changed without a new URL: the badge WebP and the analytics script.
+# Everything above gives a year to files that carry a version in the URL, which is what makes a
+# same-URL change invisible to returning visitors. These two keep their URL, so they get an hour
+# and revalidate after that. Same file-order rule as the detaches above: these sit below
+# /*.js and /*.webp so they win for exactly these two paths and nothing else changes.
+/zak-sticker.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/track.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
