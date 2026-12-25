@@ -11,8 +11,17 @@ const RETIRED = {
   '/zakstudiocard': '/rates/'
 };
 
+// www.zakvoice.com is an alias of the apex on this Pages project. Khaled asked for it
+// to forward (D4, 24 Dec 2026): one 301 hop, path and query kept, apex untouched.
+const HOST = 'zakvoice.com';
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  if (url.hostname !== HOST && url.hostname.endsWith('.' + HOST)) {
+    const to = new URL(url.toString());
+    to.hostname = HOST;
+    return Response.redirect(to.toString(), 301);
+  }
   const path = url.pathname.replace(/\/+$/, '');
   const to = RETIRED[path];
   if (to) {

@@ -354,6 +354,11 @@ html[data-lang="ar"] .faq p { margin-inline: auto; }
 html[data-lang="ar"] .close { margin-inline: auto; }
 html[data-lang="ar"] .close p { text-align: start; max-width: 34ch; margin-inline: auto; }
 
+/* Arabic FAQ lists: the marker follows the Arabic reading direction, so the bullet sits
+   with the line it belongs to instead of at the far left of an LTR list box. */
+html[data-lang="ar"] .faq ul,
+html[data-lang="ar"] .faq ol { direction: rtl; }
+
 /* a number and its unit stay together and read left-to-right inside an Arabic sentence */
 .num { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
