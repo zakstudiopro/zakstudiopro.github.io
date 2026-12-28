@@ -3,8 +3,8 @@
    numbers, emails and phone numbers never leave the page. */
 (function () {
   var PRODUCTS = {
-    'Zak VO Chain':    { version: '1.5.0', price: 23.5 },
-    'Zak Vocal Chain': { version: '1.0.4', price: 23.5 },
+    'Zak VO Chain':    { version: '1.5.0', price: 47 },
+    'Zak Vocal Chain': { version: '1.0.4', price: 47 },
     'Zak Reverb':      { version: '1.0.0', price: 23.5 },
     'Zak Live Voice':  { version: '1.0.4', price: 9 }
   };
