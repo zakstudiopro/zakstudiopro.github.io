@@ -1,8 +1,8 @@
 // Instant quotation email for /rates/.
 // The page sends the job's choices; this function prices them itself from the published
-// rate card and emails the quotation to the address the visitor typed, with a blind copy
-// to the studio so the lead is on record. Nothing here trusts a price from the page.
-const TO_STUDIO = ['zakstudioassistant@gmail.com', 'snake.bdf@gmail.com'];
+// rate card and emails the quotation to the address the visitor typed, then sends the
+// studio its own copy so the lead is on record. Nothing here trusts a price from the page.
+const TO_STUDIO = 'zakstudioassistant@gmail.com';
 const REPLY_TO = 'khaledzaki@zakvoice.com';
 const FROM = 'Zak Studio <quotes@zakvoice.com>';
 const LIMIT_PER_HOUR = 6;
@@ -84,6 +84,9 @@ const LICNAME = {
 };
 
 const s = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+// Anything a visitor types can reach an email. Escape it for HTML, and strip what a header must not carry.
+const escHtml = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const hdrSafe = v => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
 const pad = n => (n < 10 ? '0' : '') + n;
 function money(v, cur) {
   const n = Math.round(v * 100) / 100;
@@ -200,22 +203,47 @@ function out(obj, status) {
   });
 }
 export async function onRequestGet() { return out({ ok: false, error: 'post-only' }, 405); }
+// One send, one result. Callers decide what a mixed result means.
+async function sendMail(env, msg) {
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify(Object.assign({ from: FROM, reply_to: REPLY_TO }, msg))
+    });
+    if (!res.ok) {
+      // Log the outcome and a code only: provider text can carry the recipient's address.
+      console.log('send failed: provider status ' + res.status);
+      return { ok: false, id: '' };
+    }
+    let id = '';
+    try { const j = await res.json(); id = (j && j.id) || ''; } catch (e) {}
+    return { ok: true, id: id };
+  } catch (e) {
+    console.log('send failed: network error');
+    return { ok: false, id: '' };
+  }
+}
 export async function onRequestPost(context) {
   const { request, env } = context;
   let d;
   try { d = await request.json(); } catch (e) { return out({ ok: false, error: 'bad-request' }, 400); }
 
-  // honeypot: bots fill it, people never see it
-  if (s(d.company, 40)) return out({ ok: true });
+  // honeypot: a field no person and no autofill reaches. A caught post is told the truth.
+  if (s(d.zx_q7, 40) || s(d.company, 40)) return out({ ok: false, error: 'blocked' }, 400);
 
   const lang = d.lang === 'ar' ? 'ar' : 'en';
   const email = s(d.email, 160);
   if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) return out({ ok: false, error: 'email' }, 400);
   if (!RATE[d.voice] || !PROJ[d.project]) return out({ ok: false, error: 'job' }, 400);
-  if (PROJ[d.project].kind === 'byquote') return out({ ok: false, error: 'by-quote' }, 400);
+  // A job quoted individually has no price to send. It can still be sent to the studio as an
+  // enquiry, which carries no price and no quotation number.
+  const byQuote = PROJ[d.project].kind === 'byquote';
+  const enquiry = byQuote && !!d.enquiry;
+  if (byQuote && !enquiry) return out({ ok: false, error: 'by-quote' }, 400);
 
   const len = Number(d.length);
-  if (!isFinite(len) || len <= 0 || len > 600) return out({ ok: false, error: 'length' }, 400);
+  if (!enquiry && (!isFinite(len) || len <= 0 || len > 600)) return out({ ok: false, error: 'length' }, 400);
   const lic = LIC_PCT.indexOf(Number(d.lic)) >= 0 ? Number(d.lic) : 0;
   const int = (v, max) => { const n = Math.round(Number(v)); return isFinite(n) && n >= 1 ? Math.min(n, max) : 1; };
   const job = {
@@ -224,7 +252,6 @@ export async function onRequestPost(context) {
     directed: !!d.directed, dirhours: int(d.dirhours, 12), revision: !!d.revision, rounds: int(d.rounds, 10),
     excl: !!d.excl, exyears: int(d.exyears, 10), adapt: !!d.adapt, name: s(d.name, 80), email
   };
-  const qno = /^ZS-\d{6}-[A-Z0-9]{4}$/.test(String(d.quote_no || '')) ? String(d.quote_no) : 'ZS-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
 
   // a public page must not become a mail relay: cap sends per address and per client
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -234,37 +261,64 @@ export async function onRequestPost(context) {
       const seen = parseInt((await env.ORDERS.get(hourKey)) || '0', 10) || 0;
       if (seen >= LIMIT_PER_HOUR) return out({ ok: false, error: 'rate' }, 429);
       await env.ORDERS.put(hourKey, String(seen + 1), { expirationTtl: 3600 });
-    } catch (e) { console.log('rate limit skipped: ' + (e && e.message)); }
+    } catch (e) { console.log('rate limit skipped'); }
   }
 
+  if (enquiry) {
+    const opts = [];
+    if (job.priority) opts.push('priority / same-day');
+    if (job.source) opts.push('source file');
+    if (job.proof) opts.push('script proofreading');
+    if (job.formats) opts.push('multiple formats');
+    if (job.directed) opts.push('directed session (' + job.dirhours + 'h)');
+    if (job.revision) opts.push('extra revisions (' + job.rounds + ')');
+    if (job.excl) opts.push('exclusivity (' + job.exyears + 'y)');
+    if (job.adapt) opts.push('script adaptation');
+    const lines = [
+      'Quote enquiry from the rates page.', '',
+      'Name: ' + (hdrSafe(job.name) || '(not given)'),
+      'Email: ' + hdrSafe(email),
+      'Page language: ' + lang,
+      'Voice: ' + job.voice,
+      'Project: ' + job.project,
+      'Length given: ' + (isFinite(len) && len > 0 ? len : '(not given)'),
+      'Usage licence: ' + (lic ? lic + '%' : 'none'),
+      'Options: ' + (opts.length ? opts.join(', ') : 'none'), '',
+      'This job is quoted individually. No price was generated and no quotation was sent to the visitor.'
+    ];
+    const sent = await sendMail(env, {
+      to: [TO_STUDIO],
+      subject: 'Quote enquiry · ' + hdrSafe(job.name || 'no name') + ' · ' + hdrSafe(email),
+      text: lines.join('\n')
+    });
+    if (!sent.ok) return out({ ok: false, error: 'send' }, 502);
+    return out({ ok: true, enquiry: true });
+  }
+
+  const qno = /^ZS-\d{6}-[A-Z0-9]{4}$/.test(String(d.quote_no || '')) ? String(d.quote_no) : 'ZS-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   const cur = d.cur === 'usd' ? 'usd' : 'egp';
   const q = priceQuote(job, cur, lang);
   const mail = buildEmail(job, q, qno, lang, cur);
-  try {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
-      body: JSON.stringify({
-        from: FROM, to: [email], bcc: TO_STUDIO, reply_to: REPLY_TO,
-        subject: mail.subject, html: mail.html, text: mail.text
-      })
-    });
-    if (!res.ok) {
-      let why = '';
-      try { why = (await res.text()).slice(0, 300); } catch (e) {}
-      console.log('resend rejected: ' + res.status + ' ' + why);
-      return out({ ok: false, error: 'send' }, 502);
-    }
-    let id = '';
-    try { const j = await res.json(); id = (j && j.id) || ''; } catch (e) {}
+
+  // The visitor's copy and the studio's copy are two sends, so each has its own result.
+  const visitor = await sendMail(env, { to: [email], subject: mail.subject, html: mail.html, text: mail.text });
+  const studio = await sendMail(env, {
+    to: [TO_STUDIO],
+    subject: 'Quote ' + qno + ' · ' + hdrSafe(job.name || 'no name') + ' · ' + hdrSafe(email),
+    html: '<div style="font:13px system-ui,sans-serif;padding:0 0 10px;border-bottom:1px solid #ccc">Prepared for ' +
+      escHtml(email) + ' · visitor copy: ' + (visitor.ok ? 'sent (provider accepted)' : 'not sent (our send failed)') + '</div>' + mail.html,
+    text: mail.text + '\n\nVisitor email: ' + email + '\nVisitor copy: ' + (visitor.ok ? 'sent (provider accepted)' : 'not sent (our send failed)')
+  });
+
+  if (visitor.ok && studio.ok) {
     if (env && env.ORDERS) {
       try {
-        await env.ORDERS.put('quote:' + qno, JSON.stringify({ quote_no: qno, email, name: job.name, project: job.project, voice: job.voice, length: len, lic, total: q.total, cur, at: new Date().toISOString(), resend_id: id }));
-      } catch (e) { console.log('kv write failed: ' + (e && e.message)); }
+        await env.ORDERS.put('quote:' + qno, JSON.stringify({ quote_no: qno, email, name: job.name, project: job.project, voice: job.voice, length: len, lic, total: q.total, cur, at: new Date().toISOString(), resend_id: visitor.id }));
+      } catch (e) { console.log('kv write failed'); }
     }
     return out({ ok: true, quote_no: qno });
-  } catch (e) {
-    console.log('resend threw: ' + (e && e.message));
-    return out({ ok: false, error: 'send' }, 502);
   }
+  if (!visitor.ok && studio.ok) return out({ ok: false, error: 'visitor', quote_no: qno }, 502);
+  if (visitor.ok && !studio.ok) return out({ ok: false, error: 'studio', quote_no: qno }, 502);
+  return out({ ok: false, error: 'send' }, 502);
 }
