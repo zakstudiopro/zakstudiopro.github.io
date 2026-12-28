@@ -3,7 +3,7 @@
 // rate card and emails the quotation to the address the visitor typed, then sends the
 // studio its own copy so the lead is on record. Nothing here trusts a price from the page.
 const TO_STUDIO = 'zakstudioassistant@gmail.com';
-const CC_STUDIO = ['snake.bdf@gmail.com'];
+const BCC_STUDIO = ['snake.bdf@gmail.com'];
 const REPLY_TO = 'khaledzaki@zakvoice.com';
 const FROM = 'Zak Studio <quotes@zakvoice.com>';
 const LIMIT_PER_HOUR = 6;
@@ -85,6 +85,9 @@ const LICNAME = {
 };
 
 const s = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+// Anything a visitor types can reach an email. Escape it for HTML, and strip what a header must not carry.
+const escHtml = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const hdrSafe = v => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
 const pad = n => (n < 10 ? '0' : '') + n;
 function money(v, cur) {
   const n = Math.round(v * 100) / 100;
@@ -210,16 +213,15 @@ async function sendMail(env, msg) {
       body: JSON.stringify(Object.assign({ from: FROM, reply_to: REPLY_TO }, msg))
     });
     if (!res.ok) {
-      let why = '';
-      try { why = (await res.text()).slice(0, 300); } catch (e) {}
-      console.log('resend rejected: ' + res.status + ' ' + why);
+      // Log the outcome and a code only: provider text can carry the recipient's address.
+      console.log('send failed: provider status ' + res.status);
       return { ok: false, id: '' };
     }
     let id = '';
     try { const j = await res.json(); id = (j && j.id) || ''; } catch (e) {}
     return { ok: true, id: id };
   } catch (e) {
-    console.log('resend threw: ' + (e && e.message));
+    console.log('send failed: network error');
     return { ok: false, id: '' };
   }
 }
@@ -260,7 +262,7 @@ export async function onRequestPost(context) {
       const seen = parseInt((await env.ORDERS.get(hourKey)) || '0', 10) || 0;
       if (seen >= LIMIT_PER_HOUR) return out({ ok: false, error: 'rate' }, 429);
       await env.ORDERS.put(hourKey, String(seen + 1), { expirationTtl: 3600 });
-    } catch (e) { console.log('rate limit skipped: ' + (e && e.message)); }
+    } catch (e) { console.log('rate limit skipped'); }
   }
 
   if (enquiry) {
@@ -275,8 +277,8 @@ export async function onRequestPost(context) {
     if (job.adapt) opts.push('script adaptation');
     const lines = [
       'Quote enquiry from the rates page.', '',
-      'Name: ' + (job.name || '(not given)'),
-      'Email: ' + email,
+      'Name: ' + (hdrSafe(job.name) || '(not given)'),
+      'Email: ' + hdrSafe(email),
       'Page language: ' + lang,
       'Voice: ' + job.voice,
       'Project: ' + job.project,
@@ -286,8 +288,8 @@ export async function onRequestPost(context) {
       'This job is quoted individually. No price was generated and no quotation was sent to the visitor.'
     ];
     const sent = await sendMail(env, {
-      to: [TO_STUDIO], cc: CC_STUDIO,
-      subject: 'Quote enquiry · ' + (job.name || 'no name') + ' · ' + email,
+      to: [TO_STUDIO],
+      subject: 'Quote enquiry · ' + hdrSafe(job.name || 'no name') + ' · ' + hdrSafe(email),
       text: lines.join('\n')
     });
     if (!sent.ok) return out({ ok: false, error: 'send' }, 502);
@@ -302,10 +304,10 @@ export async function onRequestPost(context) {
   // The visitor's copy and the studio's copy are two sends, so each has its own result.
   const visitor = await sendMail(env, { to: [email], subject: mail.subject, html: mail.html, text: mail.text });
   const studio = await sendMail(env, {
-    to: [TO_STUDIO], cc: CC_STUDIO,
-    subject: 'Quote ' + qno + ' · ' + (job.name || 'no name') + ' · ' + email,
+    to: [TO_STUDIO], bcc: BCC_STUDIO,
+    subject: 'Quote ' + qno + ' · ' + hdrSafe(job.name || 'no name') + ' · ' + hdrSafe(email),
     html: '<div style="font:13px system-ui,sans-serif;padding:0 0 10px;border-bottom:1px solid #ccc">Prepared for ' +
-      email + ' · visitor copy: ' + (visitor.ok ? 'sent (provider accepted)' : 'not sent (our send failed)') + '</div>' + mail.html,
+      escHtml(email) + ' · visitor copy: ' + (visitor.ok ? 'sent (provider accepted)' : 'not sent (our send failed)') + '</div>' + mail.html,
     text: mail.text + '\n\nVisitor email: ' + email + '\nVisitor copy: ' + (visitor.ok ? 'sent (provider accepted)' : 'not sent (our send failed)')
   });
 
@@ -313,7 +315,7 @@ export async function onRequestPost(context) {
     if (env && env.ORDERS) {
       try {
         await env.ORDERS.put('quote:' + qno, JSON.stringify({ quote_no: qno, email, name: job.name, project: job.project, voice: job.voice, length: len, lic, total: q.total, cur, at: new Date().toISOString(), resend_id: visitor.id }));
-      } catch (e) { console.log('kv write failed: ' + (e && e.message)); }
+      } catch (e) { console.log('kv write failed'); }
     }
     return out({ ok: true, quote_no: qno });
   }
