@@ -54,8 +54,15 @@ export async function onRequestPost(context) {
   let d;
   try { d = await request.json(); } catch (e) { return out({ ok: false, error: 'bad-request' }, 400); }
 
-  // honeypot: bots fill it, humans never see it
-  if (s(d.company, 40) || s(d.botcheck, 10)) return out({ ok: true, order_no: s(d.order_no, 40) || undefined });
+  // honeypot: a field no person and no autofill reaches (renamed off 'company'),
+  // plus a minimum time on the page. Anything caught is still recorded, never dropped silently.
+  const hpFilled = s(d.zx_q7, 40) || s(d.botcheck, 10);
+  const elapsed = Number(d.elapsed_ms);
+  const tooFast = isFinite(elapsed) && elapsed >= 0 && elapsed < 1500;
+  if (hpFilled || tooFast) {
+    await recordBrief(env, d, hpFilled ? 'blocked-honeypot' : 'blocked-fast', '');
+    return out({ ok: true, order_no: s(d.order_no, 40) || undefined });
+  }
 
   if (d && (d.order_no || d.method || d.product)) return order(env, d);
   return brief(env, d);
@@ -97,6 +104,26 @@ async function order(env, d) {
   return out({ ok: true, order_no: orderNo });
 }
 
+// A brief is recorded before anything is sent, so a lead cannot vanish: the record carries the
+// fields, the time, the outcome and the Resend message id the webhook later matches.
+async function recordBrief(env, d, status, resendId) {
+  if (!env || !env.ORDERS) { console.log('ORDERS binding missing, brief not recorded'); return ''; }
+  const at = new Date().toISOString();
+  const key = 'brief:' + at + '-' + Math.random().toString(36).slice(2, 8);
+  const rec = {
+    ref: key, kind: d.order_no ? 'order' : 'brief', status: status, at: at,
+    name: s(d.name, 120), phone: s(d.phone, 40), language: s(d.language, 40),
+    type: s(d.kind, 40), length: s(d.length, 80), deadline: s(d.deadline, 60),
+    notes: s(d.notes, 4000), company: s(d.company, 120),
+    elapsed_ms: Number(d.elapsed_ms) || 0, resend_id: resendId || ''
+  };
+  try {
+    await env.ORDERS.put(key, JSON.stringify(rec));
+    if (resendId) await env.ORDERS.put('msg:' + resendId, key);
+  } catch (e) { console.log('kv write failed: ' + (e && e.message)); return ''; }
+  return key;
+}
+
 async function brief(env, d) {
   const name = s(d.name, 120);
   const phone = s(d.phone, 40);
@@ -114,8 +141,20 @@ async function brief(env, d) {
   if (length) lines.push('Script length: ' + length);
   if (deadline) lines.push('Deadline: ' + deadline);
   if (notes) lines.push('', notes);
+  if (d.company) lines.push('', 'Company: ' + s(d.company, 120));
 
+  const ref = await recordBrief(env, d, 'pending', '');
   const sent = await send(env, { subject: 'Session booking: ' + name, text: lines.join('\n') });
-  if (!sent.ok) return out({ ok: false, error: 'send' }, 502);
-  return out({ ok: true });
+  if (!sent.ok) {
+    await recordBrief(env, d, 'send-failed', '');
+    return out({ ok: false, error: 'send' }, 502);
+  }
+  if (ref && env.ORDERS) {
+    try {
+      const rec = JSON.parse(await env.ORDERS.get(ref) || 'null');
+      if (rec) { rec.status = 'sent'; rec.resend_id = sent.id || ''; await env.ORDERS.put(ref, JSON.stringify(rec)); }
+      if (sent.id) await env.ORDERS.put('msg:' + sent.id, ref);
+    } catch (e) { console.log('kv update failed: ' + (e && e.message)); }
+  }
+  return out({ ok: true, ref: ref || '' });
 }
