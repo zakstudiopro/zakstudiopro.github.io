@@ -1062,7 +1062,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="est-field">
 <label for="q-email">Your email · to receive the quotation</label>
 <input id="q-email" type="email" maxlength="120" autocomplete="email" placeholder="name@company.com"/>
-<input class="quote-hp" id="q-company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+<input class="quote-hp" id="q-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
 </div>
 <div class="quote-actions">
 <button class="dlbtn" id="q-mail" type="button">Email me this quotation</button>
@@ -1446,7 +1446,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="est-field">
 <label for="ar-q-email">إيميلك · عشان يوصلك العرض</label>
 <input id="ar-q-email" type="email" maxlength="120" autocomplete="email" placeholder="name@company.com"/>
-<input class="quote-hp" id="ar-q-company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+<input class="quote-hp" id="ar-q-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
 </div>
 <div class="quote-actions">
 <button class="dlbtn" id="ar-q-mail" type="button">ابعتهولي على الإيميل</button>
@@ -1812,7 +1812,11 @@ document.querySelectorAll('.dlbtn').forEach(function(b){var i=document.createEle
       emailBtn:'Email me this quotation', printBtn:'Print / save as PDF',
       sending:'Sending…', sentTo:'The quotation is on its way to ', sentFail:'It did not send. Check the email address and try again, or write to khaledzaki@zakvoice.com.',
       needEmail:'Add your email address first.', needQuote:'This job is quoted individually, so there is no fixed-price quotation to send. Use the booking form and Zak will reply with a quote.',
-      badEmail:'That email address does not look complete.'
+      badEmail:'That email address does not look complete.',
+      sentNoVisitor:'We could not send the quotation to that address. Write to khaledzaki@zakvoice.com and Zak will send it to you.',
+      sentNoStudio:'Your quotation was sent. Our copy to Zak did not go through, so please write to khaledzaki@zakvoice.com with your details.',
+      enquiryBtn:'Send this enquiry to Zak',
+      enquirySent:'Sent to Zak.'
     },
     ar: {
       dir:'rtl', doc:'عرض سعر', no:'رقم العرض', date:'التاريخ', for:'مُعد لـ',
@@ -1847,7 +1851,11 @@ document.querySelectorAll('.dlbtn').forEach(function(b){var i=document.createEle
       emailBtn:'ابعتهولي على الإيميل', printBtn:'طباعة / حفظ PDF',
       sending:'بيتبعت…', sentTo:'العرض في طريقه إلى ', sentFail:'مبعتش. راجع الإيميل وجرب تاني، أو اكتب على khaledzaki@zakvoice.com.',
       needEmail:'اكتب إيميلك الأول.', needQuote:'الشغل ده بيتسعر على حدة، فمفيش عرض بسعر ثابت يتبعت. استخدم فورم الحجز وZak هيرد بعرض سعر.',
-      badEmail:'الإيميل ده شكله ناقص.'
+      badEmail:'الإيميل ده شكله ناقص.',
+      sentNoVisitor:'مقدرناش نبعت العرض على الإيميل ده. اكتب على khaledzaki@zakvoice.com وZak هيبعتهولك.',
+      sentNoStudio:'العرض اتبعتلك. بس نسختنا لـZak مبعتتش، فاكتب على khaledzaki@zakvoice.com بتفاصيلك.',
+      enquiryBtn:'ابعت الاستفسار لـ Zak',
+      enquirySent:'اتبعتت لـZak.'
     }
   };
   function pad(n){ return (n<10?'0':'')+n; }
@@ -1913,7 +1921,7 @@ document.querySelectorAll('.dlbtn').forEach(function(b){var i=document.createEle
     return {
       name: ((g('name') || {}).value || '').trim(),
       email: ((g('email') || {}).value || '').trim(),
-      company: ((g('company') || {}).value || ''),
+      hp: ((g('hp') || {}).value || ''),
       voice: (g('voice') || {}).value || 'egyptian',
       project: (g('project') || {}).value || 'commercial',
       len: num('len', 1),
@@ -2015,10 +2023,8 @@ document.querySelectorAll('.dlbtn').forEach(function(b){var i=document.createEle
     if (sheet) sheet.innerHTML = sheetHTML(st, q, cfg.lang, cur);
     var mail = document.getElementById(cfg.p + 'mail');
     if (mail) {
-      var blocked = q.byquote;
-      mail.disabled = blocked;
-      mail.textContent = t.emailBtn;
-      if (blocked) say(cfg, '', '');
+      mail.disabled = false;
+      mail.textContent = q.byquote ? t.enquiryBtn : t.emailBtn;
     }
   }
   function renderAll(){
@@ -2033,7 +2039,6 @@ document.querySelectorAll('.dlbtn').forEach(function(b){var i=document.createEle
   function send(cfg){
     var st = read(cfg), t = T[cfg.lang], cur = curFor(cfg.lang);
     var q = compute(st, cur, cfg.lang);
-    if (q.byquote) { say(cfg, 'err', t.needQuote); return; }
     if (!st.email) { say(cfg, 'err', t.needEmail); return; }
     if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(st.email)) { say(cfg, 'err', t.badEmail); return; }
     var btn = document.getElementById(cfg.p + 'mail');
@@ -2043,20 +2048,21 @@ document.querySelectorAll('.dlbtn').forEach(function(b){var i=document.createEle
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        name: st.name, email: st.email, company: st.company, lang: cfg.lang, quote_no: QNO, cur: cur,
+        name: st.name, email: st.email, zx_q7: st.hp, lang: cfg.lang, quote_no: QNO, cur: cur,
+        enquiry: !!q.byquote,
         voice: st.voice, project: st.project, length: st.len, lic: st.lic,
         priority: st.priority, source: st.source, proof: st.proof, formats: st.formats,
         directed: st.directed, dirhours: st.dirhours, revision: st.revision, rounds: st.rounds,
         excl: st.excl, exyears: st.years, adapt: st.adapt
       })
     }).then(function(r){
-      return r.json().catch(function(){ return { ok:false }; }).then(function(j){
-        if (!r.ok || !j.ok) throw new Error((j && j.error) || 'send');
-        return j;
-      });
-    }).then(function(){
+      return r.json().catch(function(){ return {}; }).then(function(j){ return { r: r, j: j || {} }; });
+    }).then(function(x){
       if (btn) btn.disabled = false;
-      say(cfg, 'ok', t.sentTo + st.email);
+      if (x.r.ok && x.j.ok) { say(cfg, 'ok', x.j.enquiry ? t.enquirySent : (t.sentTo + st.email)); return; }
+      if (x.j.error === 'visitor') { say(cfg, 'err', t.sentNoVisitor); return; }
+      if (x.j.error === 'studio') { say(cfg, 'err', t.sentNoStudio); return; }
+      say(cfg, 'err', t.sentFail);
     }).catch(function(){
       if (btn) btn.disabled = false;
       say(cfg, 'err', t.sentFail);
