@@ -205,8 +205,9 @@ export async function onRequestPost(context) {
   let d;
   try { d = await request.json(); } catch (e) { return out({ ok: false, error: 'bad-request' }, 400); }
 
-  // honeypot: bots fill it, people never see it
-  if (s(d.company, 40)) return out({ ok: true });
+  // honeypot: a field no person and no autofill reaches, and a caught post is told the truth.
+  // The old field name is still caught, so a page served from cache is not a way through.
+  if (s(d.zx_q7, 40) || s(d.company, 40)) return out({ ok: false, error: 'blocked' }, 400);
 
   const lang = d.lang === 'ar' ? 'ar' : 'en';
   const email = s(d.email, 160);
