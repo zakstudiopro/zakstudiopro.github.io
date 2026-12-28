@@ -41,6 +41,32 @@ async function validSignature(secret, headers, raw) {
 
 async function alert(env, rec, type) {
   if (!env.RESEND_API_KEY) return;
+  if (rec.kind === 'brief') {
+    const bl = [
+      type === 'email.complained' ? 'The studio mailbox marked a booking brief as spam.' : 'A booking brief email bounced, so it did not reach the inbox.',
+      '',
+      'Ref: ' + (rec.ref || ''),
+      'Name: ' + (rec.name || ''),
+      'Phone: ' + (rec.phone || ''),
+      'Language: ' + (rec.language || ''),
+      'Type: ' + (rec.type || ''),
+      'Deadline: ' + (rec.deadline || ''),
+      'Company: ' + (rec.company || ''),
+      'Notes: ' + (rec.notes || ''),
+      'Received: ' + (rec.at || ''),
+      'Resend message id: ' + (rec.resend_id || ''),
+      '',
+      'The brief is stored under that ref, so nothing is lost: call Zak back on the number above.'
+    ];
+    try {
+      await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ from: FROM, to: [TO], cc: CC, subject: 'BOUNCE: booking brief ' + (rec.ref || '') + ' did not reach the inbox', text: bl.join('\n') })
+      });
+    } catch (e) { console.log('brief alert send failed: ' + (e && e.message)); }
+    return;
+  }
   const lines = [
     type === 'email.complained' ? 'A buyer marked this order email as spam.' : 'This order email bounced, so it did not reach the inbox.',
     '',
@@ -88,13 +114,17 @@ export async function onRequestPost(context) {
   if (!emailId) return out({ ok: true, note: 'no-email-id' });
   if (!env.ORDERS) { console.log('ORDERS binding missing, event dropped'); return out({ ok: true, note: 'no-store' }); }
 
-  let orderNo = '';
-  try { orderNo = await env.ORDERS.get('msg:' + emailId) || ''; } catch (e) {}
-  if (!orderNo) return out({ ok: true, note: 'not-an-order' });
+  let mapped = '';
+  try { mapped = await env.ORDERS.get('msg:' + emailId) || ''; } catch (e) {}
+  if (!mapped) return out({ ok: true, note: 'not-recorded' });
+
+  // msg:<id> now holds the record key; older rows hold a bare order number.
+  const key = mapped.indexOf('brief:') === 0 || mapped.indexOf('order:') === 0 ? mapped : 'order:' + mapped;
+  const isBrief = key.indexOf('brief:') === 0;
 
   let rec = null;
-  try { rec = JSON.parse(await env.ORDERS.get('order:' + orderNo) || 'null'); } catch (e) {}
-  if (!rec) return out({ ok: true, note: 'order-missing' });
+  try { rec = JSON.parse(await env.ORDERS.get(key) || 'null'); } catch (e) {}
+  if (!rec) return out({ ok: true, note: 'record-missing' });
 
   const map = { 'email.sent': 'sent', 'email.delivered': 'delivered', 'email.delivery_delayed': 'delayed', 'email.bounced': 'bounced', 'email.complained': 'complained' };
   const status = map[type];
@@ -104,11 +134,13 @@ export async function onRequestPost(context) {
   rec.status_at = new Date().toISOString();
   rec.last_event = type;
   try {
-    await env.ORDERS.put('order:' + orderNo, JSON.stringify(rec));
+    await env.ORDERS.put(key, JSON.stringify(rec));
     if (status === 'bounced' || status === 'complained') {
-      await env.ORDERS.put('bounce:' + orderNo, JSON.stringify({
-        order_no: orderNo, status: status, at: rec.status_at, email: rec.email, phone: rec.phone,
-        product: rec.product, resend_id: rec.resend_id
+      await env.ORDERS.put('bounce:' + (isBrief ? rec.ref : rec.order_no), JSON.stringify({
+        kind: isBrief ? 'brief' : 'order', ref: isBrief ? rec.ref : rec.order_no,
+        order_no: rec.order_no || '', status: status, at: rec.status_at,
+        email: rec.email || '', phone: rec.phone || '', name: rec.name || '',
+        product: rec.product || '', resend_id: rec.resend_id || ''
       }));
       await alert(env, rec, type);
     }
@@ -116,5 +148,5 @@ export async function onRequestPost(context) {
     console.log('kv update failed: ' + (e && e.message));
     return out({ ok: false, error: 'store' }, 500);
   }
-  return out({ ok: true, order_no: orderNo, status: status });
+  return out({ ok: true, kind: isBrief ? 'brief' : 'order', ref: isBrief ? rec.ref : rec.order_no, status: status });
 }
