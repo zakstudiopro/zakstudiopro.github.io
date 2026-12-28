@@ -4,7 +4,7 @@
    the take landed against the sweet spot, one message that says what to do
    about it, and the four readings underneath. Nothing leaves the page. */
 
-import { analyse, createLiveMeter, THRESHOLDS } from './miccheck-engine.js';
+import { analyse, createLiveMeter, THRESHOLDS } from './miccheck-engine.js?v=2';
 import { drawCard, ensureFonts } from './card.js?v=6';
 
 const $ = (sel) => document.querySelector(sel);
@@ -50,7 +50,7 @@ const TARGETS = {
   noise:    { max: THRESHOLDS.noise.good,          scale: [-80, -30], unit: 'dBFS' },
   echo:     { max: THRESHOLDS.reverb.good,         scale: [0, 0.8],   unit: 's' },
   esses:    { max: THRESHOLDS.sibilance.medianFix, scale: [-40, -2],  unit: 'dB' },
-  distance: { min: THRESHOLDS.distance.far, max: THRESHOLDS.distance.close, scale: [-30, -10], unit: 'dB' },
+  distance: { min: THRESHOLDS.distance.far, max: THRESHOLDS.distance.close, scale: [-14, 8], unit: 'dB' },
 };
 
 const GAUGES = ['noise', 'echo', 'esses', 'distance'];
@@ -315,14 +315,14 @@ function message(m) {
   }
   if (m.distance.state === 'close') {
     return {
-      en: 'You are right against the mic. Move back a hand’s width.',
-      ar: 'إنت لازق في المايك. ابعد مسافة كف.',
+      en: 'The low end is heavy: the mic is close. Move back a hand’s width, then say it again.',
+      ar: 'البيس تقيل: المايك قريب. ابعد مسافة كف وقول تاني.',
     };
   }
   if (m.distance.state === 'far') {
     return {
-      en: 'You are far from the mic. Come in a hand’s width.',
-      ar: 'إنت بعيد عن المايك. اقرب مسافة كف.',
+      en: 'The low end is thin: you are far from the mic. Come in a hand’s width, then say it again.',
+      ar: 'البيس خفيف: إنت بعيد عن المايك. اقرب مسافة كف وقول تاني.',
     };
   }
   if (L_.state === 'unknown') {
@@ -639,8 +639,8 @@ function render(r, trimmed, fileName) {
 
   const dState = m.distance.state;
   setGauge('distance', m.distance.value, dState === 'in' ? 'in' : dState === 'unknown' ? 'unknown' : 'off',
-    dState === 'in' ? 'about right' : dState === 'close' ? 'too close' : dState === 'far' ? 'too far' : 'not measured',
-    dState === 'in' ? 'طبيعية' : dState === 'close' ? 'قريبة جدًا' : dState === 'far' ? 'بعيدة' : 'لم تُقَس');
+    dState === 'in' ? 'about right' : dState === 'close' ? 'close to mic' : dState === 'far' ? 'far from mic' : 'not measured',
+    dState === 'in' ? 'طبيعية' : dState === 'close' ? 'قريبة' : dState === 'far' ? 'بعيدة' : 'لم تُقَس');
 
   // the line under the meters: what the numbers were measured on
   const spoken = r.speechSeconds.toFixed(1);
@@ -669,7 +669,7 @@ function cardRows(m) {
     { label: a ? 'ضجيج الغرفة' : 'Room noise', value: `${db(m.noise.value)} dBFS`, tone: m.noise.state === 'in' ? 'good' : 'fix' },
     { label: a ? 'الصدى' : 'Echo', value: m.echo.value == null ? '—' : (m.echo.state === 'in' ? (a ? 'بلا ذيل' : 'dry') : secs(m.echo.value)), tone: m.echo.state === 'in' ? 'good' : m.echo.state === 'unknown' ? 'unknown' : 'fix' },
     { label: a ? 'حروف السين' : 'Esses', value: m.esses.value == null ? '—' : `${db(m.esses.value, 1)} dB`, tone: m.esses.state === 'in' ? 'good' : m.esses.state === 'unknown' ? 'unknown' : 'fix' },
-    { label: a ? 'المسافة' : 'Distance', value: m.distance.state === 'in' ? (a ? 'طبيعية' : 'about right') : m.distance.state === 'close' ? (a ? 'قريبة جدًا' : 'too close') : m.distance.state === 'far' ? (a ? 'بعيدة' : 'too far') : '—', tone: m.distance.state === 'in' ? 'good' : m.distance.state === 'unknown' ? 'unknown' : 'fix' },
+    { label: a ? 'المسافة' : 'Distance', value: m.distance.state === 'in' ? (a ? 'طبيعية' : 'about right') : m.distance.state === 'close' ? (a ? 'قريبة' : 'close') : m.distance.state === 'far' ? (a ? 'بعيدة' : 'far') : '—', tone: m.distance.state === 'in' ? 'good' : m.distance.state === 'unknown' ? 'unknown' : 'fix' },
   ];
 }
 
@@ -684,8 +684,8 @@ function cardVerdict(m) {
   if (m.noise.state === 'off') return { verdict: a ? 'الأوضة فيها دوشة' : 'The room is loud', sub: '' };
   if (m.echo.state === 'off') return { verdict: a ? 'الأوضة فيها صدى' : 'The room is live', sub: '' };
   if (m.esses.state === 'off') return { verdict: a ? 'حروف السين حادة' : 'Sharp esses', sub: '' };
-  if (m.distance.state === 'close') return { verdict: a ? 'قريب جدًا من المايك' : 'Too close to the mic', sub: '' };
-  if (m.distance.state === 'far') return { verdict: a ? 'بعيد عن المايك' : 'Too far from the mic', sub: '' };
+  if (m.distance.state === 'close') return { verdict: a ? 'قريب من المايك' : 'Close to the mic', sub: '' };
+  if (m.distance.state === 'far') return { verdict: a ? 'بعيد عن المايك' : 'Far from the mic', sub: '' };
   return { verdict: a ? 'في المكان المظبوط' : 'In the sweet spot', sub: a ? 'مفيش حاجة تتغير' : 'nothing to change' };
 }
 
