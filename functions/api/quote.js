@@ -1,7 +1,7 @@
 // Instant quotation email for /rates/.
 // The page sends the job's choices; this function prices them itself from the published
-// rate card and emails the quotation to the address the visitor typed, with a blind copy
-// to the studio so the lead is on record. Nothing here trusts a price from the page.
+// rate card and emails the quotation to the address the visitor typed, then sends the
+// studio its own copy so the lead is on record. Nothing here trusts a price from the page.
 const TO_STUDIO = 'zakstudioassistant@gmail.com';
 const CC_STUDIO = ['snake.bdf@gmail.com'];
 const REPLY_TO = 'khaledzaki@zakvoice.com';
