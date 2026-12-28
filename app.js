@@ -305,7 +305,8 @@
   function sendBrief() {
     var text = brief(); if (!text) return false;
     var el = form.elements;
-    var hp = el.namedItem('company');
+    var hp = el.namedItem('zx_q7') || el.namedItem('company');
+    if (hp && hp.name !== 'zx_q7') hp.name = 'zx_q7';
     var pick = function (n) { var x = form.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ''; };
     if (sendBtn) sendBtn.disabled = true;
     say('note', 'Sending your brief\u2026');
@@ -320,7 +321,8 @@
         length: (el.namedItem('length') || { value: '' }).value.trim(),
         deadline: el.namedItem('deadline').value,
         notes: el.namedItem('notes').value.trim(),
-        company: hp ? hp.value : ''
+        zx_q7: hp ? hp.value : '',
+        elapsed_ms: Math.round(performance.now())
       })
     }).then(function (r) {
       return r.json().catch(function () { return { ok: false }; }).then(function (j) {
