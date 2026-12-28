@@ -3,7 +3,6 @@
 // rate card and emails the quotation to the address the visitor typed, then sends the
 // studio its own copy so the lead is on record. Nothing here trusts a price from the page.
 const TO_STUDIO = 'zakstudioassistant@gmail.com';
-const BCC_STUDIO = ['snake.bdf@gmail.com'];
 const REPLY_TO = 'khaledzaki@zakvoice.com';
 const FROM = 'Zak Studio <quotes@zakvoice.com>';
 const LIMIT_PER_HOUR = 6;
@@ -304,7 +303,7 @@ export async function onRequestPost(context) {
   // The visitor's copy and the studio's copy are two sends, so each has its own result.
   const visitor = await sendMail(env, { to: [email], subject: mail.subject, html: mail.html, text: mail.text });
   const studio = await sendMail(env, {
-    to: [TO_STUDIO], bcc: BCC_STUDIO,
+    to: [TO_STUDIO],
     subject: 'Quote ' + qno + ' · ' + hdrSafe(job.name || 'no name') + ' · ' + hdrSafe(email),
     html: '<div style="font:13px system-ui,sans-serif;padding:0 0 10px;border-bottom:1px solid #ccc">Prepared for ' +
       escHtml(email) + ' · visitor copy: ' + (visitor.ok ? 'sent (provider accepted)' : 'not sent (our send failed)') + '</div>' + mail.html,
