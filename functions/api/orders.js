@@ -16,7 +16,8 @@ export async function onRequestGet(context) {
   if (!env.ORDERS) return out({ ok: false, error: 'no-store' }, 503);
 
   const wantStatus = url.searchParams.get('status') || '';
-  const prefix = wantStatus === 'bounced' ? 'bounce:' : 'order:';
+  const kind = url.searchParams.get('kind') || '';
+  const prefix = kind === 'brief' ? 'brief:' : (wantStatus === 'bounced' ? 'bounce:' : 'order:');
   const list = await env.ORDERS.list({ prefix: prefix, limit: 200 });
   const rows = [];
   for (const k of list.keys) {
@@ -25,5 +26,5 @@ export async function onRequestGet(context) {
     try { rows.push(JSON.parse(v)); } catch (e) {}
   }
   rows.sort(function (a, b) { return String(b.at || b.status_at || '').localeCompare(String(a.at || a.status_at || '')); });
-  return out({ ok: true, count: rows.length, truncated: !list.list_complete, orders: rows });
+  return out({ ok: true, kind: kind || 'order', count: rows.length, truncated: !list.list_complete, orders: rows });
 }
