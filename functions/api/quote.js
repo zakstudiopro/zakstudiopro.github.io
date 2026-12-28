@@ -3,7 +3,7 @@
 // rate card and emails the quotation to the address the visitor typed, with a blind copy
 // to the studio so the lead is on record. Nothing here trusts a price from the page.
 const TO_STUDIO = 'zakstudioassistant@gmail.com';
-const CC_STUDIO = ['snake.bdf@gmail.com', 'zakcloud001@gmail.com'];
+const CC_STUDIO = ['snake.bdf@gmail.com'];
 const REPLY_TO = 'khaledzaki@zakvoice.com';
 const FROM = 'Zak Studio <quotes@zakvoice.com>';
 const LIMIT_PER_HOUR = 6;
@@ -305,8 +305,8 @@ export async function onRequestPost(context) {
     to: [TO_STUDIO], cc: CC_STUDIO,
     subject: 'Quote ' + qno + ' · ' + (job.name || 'no name') + ' · ' + email,
     html: '<div style="font:13px system-ui,sans-serif;padding:0 0 10px;border-bottom:1px solid #ccc">Prepared for ' +
-      email + ' · visitor copy ' + (visitor.ok ? 'sent' : 'NOT sent') + '</div>' + mail.html,
-    text: mail.text + '\n\nVisitor email: ' + email + '\nVisitor copy: ' + (visitor.ok ? 'sent' : 'NOT sent')
+      email + ' · visitor copy: ' + (visitor.ok ? 'sent (provider accepted)' : 'not sent (our send failed)') + '</div>' + mail.html,
+    text: mail.text + '\n\nVisitor email: ' + email + '\nVisitor copy: ' + (visitor.ok ? 'sent (provider accepted)' : 'not sent (our send failed)')
   });
 
   if (visitor.ok && studio.ok) {
