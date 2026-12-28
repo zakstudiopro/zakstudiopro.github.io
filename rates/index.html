@@ -1062,7 +1062,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="est-field">
 <label for="q-email">Your email · to receive the quotation</label>
 <input id="q-email" type="email" maxlength="120" autocomplete="email" placeholder="name@company.com"/>
-<input class="quote-hp" id="q-company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+<input class="quote-hp" id="q-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
 </div>
 <div class="quote-actions">
 <button class="dlbtn" id="q-mail" type="button">Email me this quotation</button>
@@ -1446,7 +1446,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="est-field">
 <label for="ar-q-email">إيميلك · عشان يوصلك العرض</label>
 <input id="ar-q-email" type="email" maxlength="120" autocomplete="email" placeholder="name@company.com"/>
-<input class="quote-hp" id="ar-q-company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+<input class="quote-hp" id="ar-q-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
 </div>
 <div class="quote-actions">
 <button class="dlbtn" id="ar-q-mail" type="button">ابعتهولي على الإيميل</button>
@@ -1810,7 +1810,7 @@ document.querySelectorAll('.dlbtn').forEach(function(b){var i=document.createEle
       t6:'Rates are subject to change; a confirmed booking is honoured at the rate quoted at the time of agreement. VAT or taxes may apply where Egyptian law requires.',
       foot:'zakvoice.com · @zak_voice',
       emailBtn:'Email me this quotation', printBtn:'Print / save as PDF',
-      sending:'Sending…', sentTo:'The quotation is on its way to ', sentFail:'It did not send. Check the email address and try again, or write to khaledzaki@zakvoice.com.',
+      sending:'Sending…', sentTo:'We sent the quotation to ', sentFail:'It did not send. Check the email address and try again, or write to khaledzaki@zakvoice.com.',
       needEmail:'Add your email address first.', needQuote:'This job is quoted individually, so there is no fixed-price quotation to send. Use the booking form and Zak will reply with a quote.',
       badEmail:'That email address does not look complete.'
     },
@@ -1845,7 +1845,7 @@ document.querySelectorAll('.dlbtn').forEach(function(b){var i=document.createEle
       t6:'الأسعار قابلة للتغيير؛ والحجز المؤكد بيتحاسب بسعر العرض وقت الاتفاق. الضرائب أو الـVAT قد تنطبق حسب ما يقتضيه القانون المصري.',
       foot:'zakvoice.com · @zak_voice',
       emailBtn:'ابعتهولي على الإيميل', printBtn:'طباعة / حفظ PDF',
-      sending:'بيتبعت…', sentTo:'العرض في طريقه إلى ', sentFail:'مبعتش. راجع الإيميل وجرب تاني، أو اكتب على khaledzaki@zakvoice.com.',
+      sending:'بيتبعت…', sentTo:'بعتنا العرض على ', sentFail:'مبعتش. راجع الإيميل وجرب تاني، أو اكتب على khaledzaki@zakvoice.com.',
       needEmail:'اكتب إيميلك الأول.', needQuote:'الشغل ده بيتسعر على حدة، فمفيش عرض بسعر ثابت يتبعت. استخدم فورم الحجز وZak هيرد بعرض سعر.',
       badEmail:'الإيميل ده شكله ناقص.'
     }
@@ -1913,7 +1913,7 @@ document.querySelectorAll('.dlbtn').forEach(function(b){var i=document.createEle
     return {
       name: ((g('name') || {}).value || '').trim(),
       email: ((g('email') || {}).value || '').trim(),
-      company: ((g('company') || {}).value || ''),
+      hp: ((g('hp') || {}).value || ''),
       voice: (g('voice') || {}).value || 'egyptian',
       project: (g('project') || {}).value || 'commercial',
       len: num('len', 1),
@@ -2043,7 +2043,7 @@ document.querySelectorAll('.dlbtn').forEach(function(b){var i=document.createEle
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        name: st.name, email: st.email, company: st.company, lang: cfg.lang, quote_no: QNO, cur: cur,
+        name: st.name, email: st.email, zx_q7: st.hp, lang: cfg.lang, quote_no: QNO, cur: cur,
         voice: st.voice, project: st.project, length: st.len, lic: st.lic,
         priority: st.priority, source: st.source, proof: st.proof, formats: st.formats,
         directed: st.directed, dirhours: st.dirhours, revision: st.revision, rounds: st.rounds,
