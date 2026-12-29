@@ -17,7 +17,7 @@ export async function onRequestGet(context) {
 
   const wantStatus = url.searchParams.get('status') || '';
   const kind = url.searchParams.get('kind') || '';
-  const prefix = kind === 'brief' ? 'brief:' : (wantStatus === 'bounced' ? 'bounce:' : 'order:');
+  const prefix = kind === 'brief' ? 'brief:' : (kind === 'reject' ? 'reject:' : (wantStatus === 'bounced' ? 'bounce:' : 'order:'));
   const list = await env.ORDERS.list({ prefix: prefix, limit: 200 });
   const rows = [];
   for (const k of list.keys) {
