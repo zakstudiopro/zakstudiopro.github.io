@@ -51,7 +51,7 @@ async function alert(env, reason, subject, lines) {
   } catch (e) { console.log('alert bucket failed: ' + (e && e.message)); }
   const body = ['A form submission on zakvoice.com did not go through.', '', 'Reason: ' + reason]
     .concat(lines)
-    .concat(['', 'No visitor details are in this alert; the attempt is stored in the order store.',
+    .concat(['', 'Contact details are included so you can reach the buyer; nothing else from their submission is.',
       'Time: ' + new Date().toISOString()]);
   try {
     const res = await fetch('https://api.resend.com/emails', {
@@ -82,6 +82,7 @@ async function rejectOrder(env, o, code, reason) {
     try {
       await env.ORDERS.put('reject:' + o.orderNo, JSON.stringify({
         order_no: o.orderNo, product: o.product, method: o.method,
+        email: o.email, phone: o.phone,
         at: new Date().toISOString(), status: 'rejected', reason: code
       }), { expirationTtl: 2592000 });
     } catch (e) { console.log('kv reject write failed: ' + (e && e.message)); }
@@ -91,6 +92,8 @@ async function rejectOrder(env, o, code, reason) {
     'Product: ' + o.product,
     'Order number: ' + o.orderNo,
     'Payment method: ' + (o.method || '(none)'),
+    'Buyer email: ' + (o.email || '(none given)'),
+    'Buyer WhatsApp: ' + (o.phone || '(none given)'),
     'Rejected before any email was sent: ' + reason
   ]);
   return out({ ok: false, error: code }, 400);
@@ -126,7 +129,7 @@ async function order(env, d) {
   const email = s(d.email, 160);
   const phone = s(d.phone, 40);
   const method = s(d.method, 60);
-  const o = { orderNo: orderNo, product: product, price: price, method: method };
+  const o = { orderNo: orderNo, product: product, price: price, method: method, email: email, phone: phone };
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) return rejectOrder(env, o, 'email', 'buyer email missing or not valid');
   if (!phone || !/^[+0-9][0-9 ()-]{5,24}$/.test(phone)) return rejectOrder(env, o, 'phone', 'WhatsApp number missing or not valid');
@@ -164,6 +167,8 @@ async function order(env, d) {
       'Product: ' + product,
       'Order number: ' + orderNo,
       'Payment method: ' + method,
+      'Buyer email: ' + (email || '(none given)'),
+      'Buyer WhatsApp: ' + (phone || '(none given)'),
       'The order email could not be sent (Resend status ' + (sent.status || 'network error') + ').',
       'The buyer saw the failure message on the page, not a confirmation.'
     ]);
@@ -209,6 +214,8 @@ async function brief(env, d) {
     await recordBrief(env, d, 'rejected-missing', '');
     await alert(env, 'brief-rejected', 'ALERT: booking brief rejected - missing fields', [
       'Form: booking brief',
+      'Name: ' + (name || '(none given)'),
+      'Phone: ' + (phone || '(none given)'),
       'Rejected before any email was sent: name, phone or language missing'
     ]);
     return out({ ok: false, error: 'missing' }, 400);
@@ -217,6 +224,8 @@ async function brief(env, d) {
     await recordBrief(env, d, 'rejected-phone', '');
     await alert(env, 'brief-rejected-phone', 'ALERT: booking brief rejected - phone not valid', [
       'Form: booking brief',
+      'Name: ' + (name || '(none given)'),
+      'Phone: ' + (phone || '(none given)'),
       'Rejected before any email was sent: phone number not valid'
     ]);
     return out({ ok: false, error: 'phone' }, 400);
@@ -235,6 +244,8 @@ async function brief(env, d) {
     await recordBrief(env, d, 'send-failed', '');
     await alert(env, 'brief-send-failed', 'ALERT: a booking brief did not reach the inbox', [
       'Form: booking brief',
+      'Name: ' + name,
+      'Phone: ' + phone,
       'The brief email could not be sent (Resend status ' + (sent.status || 'network error') + ').',
       'The visitor saw the failure message on the page, not a confirmation.'
     ]);
