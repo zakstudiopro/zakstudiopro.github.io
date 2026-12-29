@@ -26,15 +26,41 @@ async function send(env, msg) {
       let why = '';
       try { why = (await res.text()).slice(0, 300); } catch (e) {}
       console.log('resend rejected: ' + res.status + ' ' + why);
-      return { ok: false };
+      return { ok: false, status: res.status };
     }
     let id = '';
     try { const j = await res.json(); id = (j && j.id) || ''; } catch (e) {}
     return { ok: true, id: id };
   } catch (e) {
     console.log('resend threw: ' + (e && e.message));
-    return { ok: false };
+    return { ok: false, status: 0 };
   }
+}
+
+// Owner alert for an attempt that did not become an order email. Deliberately short: the reason,
+// the product and the method, never the visitor's address, number or words. Throttled per reason
+// so a burst of junk submissions cannot flood the inbox; the attempt itself is always recorded.
+async function alert(env, reason, subject, lines) {
+  const bucket = 'alert:' + reason + ':' + Math.floor(Date.now() / 900000);
+  try {
+    if (env && env.ORDERS) {
+      const seen = await env.ORDERS.get(bucket);
+      if (seen) return;
+      await env.ORDERS.put(bucket, '1', { expirationTtl: 3600 });
+    }
+  } catch (e) { console.log('alert bucket failed: ' + (e && e.message)); }
+  const body = ['A form submission on zakvoice.com did not go through.', '', 'Reason: ' + reason]
+    .concat(lines)
+    .concat(['', 'No visitor details are in this alert; the attempt is stored in the order store.',
+      'Time: ' + new Date().toISOString()]);
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: FROM, to: [TO], cc: CC, subject: subject, text: body.join('\n') })
+    });
+    if (!res.ok) console.log('alert rejected: ' + res.status);
+  } catch (e) { console.log('alert threw: ' + (e && e.message)); }
 }
 
 // Every accepted order is written to the ORDERS KV namespace before the page is told ok, so an
@@ -49,13 +75,38 @@ async function record(env, rec) {
   }
 }
 
+// A rejected order is stored and the owner is told, so a failed attempt never dies silently.
+// Kept under reject: (30 days) so junk attempts never crowd the real orders in /api/orders.
+async function rejectOrder(env, o, code, reason) {
+  if (env && env.ORDERS) {
+    try {
+      await env.ORDERS.put('reject:' + o.orderNo, JSON.stringify({
+        order_no: o.orderNo, product: o.product, method: o.method,
+        at: new Date().toISOString(), status: 'rejected', reason: code
+      }), { expirationTtl: 2592000 });
+    } catch (e) { console.log('kv reject write failed: ' + (e && e.message)); }
+  }
+  await alert(env, 'rejected-' + code, 'ALERT: order attempt rejected - ' + reason, [
+    'Form: order page',
+    'Product: ' + o.product,
+    'Order number: ' + o.orderNo,
+    'Payment method: ' + (o.method || '(none)'),
+    'Rejected before any email was sent: ' + reason
+  ]);
+  return out({ ok: false, error: code }, 400);
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   let d;
-  try { d = await request.json(); } catch (e) { return out({ ok: false, error: 'bad-request' }, 400); }
+  try { d = await request.json(); } catch (e) {
+    await alert(env, 'bad-request', 'ALERT: a form submission could not be read', ['Form: unreadable body']);
+    return out({ ok: false, error: 'bad-request' }, 400);
+  }
 
   // honeypot: a field no person and no autofill reaches (renamed off 'company'),
   // plus a minimum time on the page. Anything caught is still recorded, never dropped silently.
+  // No email for these: they are bots, and alerting on each one would flood the inbox.
   const hpFilled = s(d.zx_q7, 40) || s(d.botcheck, 10);
   const elapsed = Number(d.elapsed_ms);
   const tooFast = isFinite(elapsed) && elapsed >= 0 && elapsed < 1500;
@@ -75,10 +126,11 @@ async function order(env, d) {
   const email = s(d.email, 160);
   const phone = s(d.phone, 40);
   const method = s(d.method, 60);
+  const o = { orderNo: orderNo, product: product, price: price, method: method };
 
-  if (!email || !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) return out({ ok: false, error: 'email' }, 400);
-  if (!phone || !/^[+0-9][0-9 ()-]{5,24}$/.test(phone)) return out({ ok: false, error: 'phone' }, 400);
-  if (METHODS.indexOf(method) < 0) return out({ ok: false, error: 'method' }, 400);
+  if (!email || !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) return rejectOrder(env, o, 'email', 'buyer email missing or not valid');
+  if (!phone || !/^[+0-9][0-9 ()-]{5,24}$/.test(phone)) return rejectOrder(env, o, 'phone', 'WhatsApp number missing or not valid');
+  if (METHODS.indexOf(method) < 0) return rejectOrder(env, o, 'method', 'payment method not one we accept');
 
   const lines = [
     'Hi Zak, I would like to order ' + product + '.', '',
@@ -91,12 +143,32 @@ async function order(env, d) {
     'Reply-To is the buyer\'s address.'
   ];
 
+  // Recorded before sending, so an order that never leaves still leaves a trace.
+  await record(env, {
+    order_no: orderNo, product: product, price: price, email: email, phone: phone,
+    method: method, at: new Date().toISOString(), resend_id: '', status: 'pending'
+  });
+
   const sent = await send(env, {
     to: [TO], cc: CC, reply_to: email,
     subject: 'Order ' + orderNo + ' - ' + product,
     text: lines.join('\n')
   });
-  if (!sent.ok) return out({ ok: false, error: 'send' }, 502);
+  if (!sent.ok) {
+    await record(env, {
+      order_no: orderNo, product: product, price: price, email: email, phone: phone,
+      method: method, at: new Date().toISOString(), resend_id: '', status: 'send-failed'
+    });
+    await alert(env, 'order-send-failed', 'ALERT: order ' + orderNo + ' did not reach the inbox', [
+      'Form: order page',
+      'Product: ' + product,
+      'Order number: ' + orderNo,
+      'Payment method: ' + method,
+      'The order email could not be sent (Resend status ' + (sent.status || 'network error') + ').',
+      'The buyer saw the failure message on the page, not a confirmation.'
+    ]);
+    return out({ ok: false, error: 'send' }, 502);
+  }
   await record(env, {
     order_no: orderNo, product: product, price: price, email: email, phone: phone,
     method: method, at: new Date().toISOString(), resend_id: sent.id || '', status: 'accepted'
@@ -133,8 +205,22 @@ async function brief(env, d) {
   const deadline = s(d.deadline, 60);
   const notes = s(d.notes, 4000);
 
-  if (!name || !phone || !language) return out({ ok: false, error: 'missing' }, 400);
-  if (!/^[+0-9][0-9 ()-]{5,24}$/.test(phone)) return out({ ok: false, error: 'phone' }, 400);
+  if (!name || !phone || !language) {
+    await recordBrief(env, d, 'rejected-missing', '');
+    await alert(env, 'brief-rejected', 'ALERT: booking brief rejected - missing fields', [
+      'Form: booking brief',
+      'Rejected before any email was sent: name, phone or language missing'
+    ]);
+    return out({ ok: false, error: 'missing' }, 400);
+  }
+  if (!/^[+0-9][0-9 ()-]{5,24}$/.test(phone)) {
+    await recordBrief(env, d, 'rejected-phone', '');
+    await alert(env, 'brief-rejected-phone', 'ALERT: booking brief rejected - phone not valid', [
+      'Form: booking brief',
+      'Rejected before any email was sent: phone number not valid'
+    ]);
+    return out({ ok: false, error: 'phone' }, 400);
+  }
 
   const lines = ['Hi Zak, I would like to book a session.', '', 'Name: ' + name, 'Phone: ' + phone, 'Language: ' + language];
   if (kind) lines.push('Type: ' + kind);
@@ -147,6 +233,11 @@ async function brief(env, d) {
   const sent = await send(env, { subject: 'Session booking: ' + name, text: lines.join('\n') });
   if (!sent.ok) {
     await recordBrief(env, d, 'send-failed', '');
+    await alert(env, 'brief-send-failed', 'ALERT: a booking brief did not reach the inbox', [
+      'Form: booking brief',
+      'The brief email could not be sent (Resend status ' + (sent.status || 'network error') + ').',
+      'The visitor saw the failure message on the page, not a confirmation.'
+    ]);
     return out({ ok: false, error: 'send' }, 502);
   }
   if (ref && env.ORDERS) {
