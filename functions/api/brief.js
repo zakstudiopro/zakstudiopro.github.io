@@ -4,6 +4,9 @@ const TO = 'zakstudioassistant@gmail.com';
 const CC = ['snake.bdf@gmail.com', 'zakcloud001@gmail.com'];
 const FROM = 'Zak Studio site <brief@zakvoice.com>';
 const METHODS = ['InstaPay', 'Mobile wallet', 'USDT', 'Binance Pay'];
+const MAX_BODY = 100000;   // a form body is a few KB; anything bigger is not one of ours
+const RAW_KEEP = 400;      // characters of an unreadable body kept for the alert
+const PROBE_HEADER = 'x-zs-probe'; // a request carrying this header is the uptime probe; see badRequest()
 
 function out(obj, status) {
   return new Response(JSON.stringify(obj), {
@@ -12,6 +15,8 @@ function out(obj, status) {
   });
 }
 const s = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+// Anything taken off the request goes into an email, so keep it to one printable line.
+const oneLine = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
 async function send(env, msg) {
   // Any failure - network error, missing key, rejected sender, rate limit - must reach the page as
@@ -37,9 +42,10 @@ async function send(env, msg) {
   }
 }
 
-// Owner alert for an attempt that did not become an order email. Deliberately short: the reason,
-// the product and the method, never the visitor's address, number or words. Throttled per reason
-// so a burst of junk submissions cannot flood the inbox; the attempt itself is always recorded.
+// Owner alert for an attempt that did not become an order email. Each caller passes exactly what it
+// knows: a rejected order or brief carries the fields the visitor typed, an unreadable body carries
+// only what the request itself shows. Throttled per reason so a burst of junk submissions cannot
+// flood the inbox; the attempt itself is recorded in the store before this is called.
 async function alert(env, reason, subject, lines) {
   const bucket = 'alert:' + reason + ':' + Math.floor(Date.now() / 900000);
   try {
@@ -51,8 +57,7 @@ async function alert(env, reason, subject, lines) {
   } catch (e) { console.log('alert bucket failed: ' + (e && e.message)); }
   const body = ['A form submission on zakvoice.com did not go through.', '', 'Reason: ' + reason]
     .concat(lines)
-    .concat(['', 'Contact details are included so you can reach the buyer; nothing else from their submission is.',
-      'Time: ' + new Date().toISOString()]);
+    .concat(['', 'Time: ' + new Date().toISOString()]);
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -99,13 +104,73 @@ async function rejectOrder(env, o, code, reason) {
   return out({ ok: false, error: code }, 400);
 }
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
-  let d;
-  try { d = await request.json(); } catch (e) {
-    await alert(env, 'bad-request', 'ALERT: a form submission could not be read', ['Form: unreadable body']);
+// A body we could not turn into fields. Nothing was written as an order or a brief, so the alert
+// carries the request itself: without that the email says nothing anyone can act on.
+async function badRequest(env, request, raw, ct) {
+  const path = new URL(request.url).pathname;
+  const ua = oneLine(request.headers.get('user-agent'), 200);
+  const referer = oneLine(request.headers.get('referer'), 200);
+  const ray = oneLine(request.headers.get('cf-ray'), 60);
+  const country = oneLine(request.headers.get('cf-ipcountry'), 8);
+  const len = oneLine(request.headers.get('content-length'), 20) || String(raw ? raw.length : 0);
+  const sample = oneLine(raw, RAW_KEEP);
+  const at = new Date().toISOString();
+
+  // The uptime heartbeat is the site's own traffic: it proves the endpoint answers, and once it says
+  // so with this header it stops putting an ALERT in the inbox every morning. Everything else is
+  // reported, including a probe that has not been changed yet.
+  if (oneLine(request.headers.get(PROBE_HEADER), 10) === '1') {
+    console.log('probe suppressed: bad-request, ' + len + ' bytes');
     return out({ ok: false, error: 'bad-request' }, 400);
   }
+
+  // Recorded before the alert, so an attempt the email throttles away is still in the store.
+  if (env && env.ORDERS) {
+    try {
+      await env.ORDERS.put('badreq:' + at + '-' + Math.random().toString(36).slice(2, 8), JSON.stringify({
+        at: at, path: path, method: request.method, content_type: ct, content_length: len,
+        user_agent: ua, referer: referer, cf_ray: ray, country: country, raw: sample
+      }), { expirationTtl: 2592000 });
+    } catch (e) { console.log('badreq kv write failed: ' + (e && e.message)); }
+  }
+
+  await alert(env, 'bad-request', 'ALERT: a form submission could not be read', [
+    'Form: ' + path + ' - the body could not be read as JSON or as a form, so no field was recovered',
+    'Content type: ' + (ct || '(none sent)'),
+    'Content length: ' + len + ' bytes',
+    'User agent: ' + (ua || '(none sent)'),
+    'Referer: ' + (referer || '(none sent)'),
+    'Request id: ' + (ray || '(none)') + (country ? ', country ' + country : ''),
+    'Raw body, first ' + RAW_KEEP + ' characters: ' + (sample || '(empty body)'),
+    'Nothing reached the order store as an order or a brief, and there are no contact details to give.'
+  ]);
+  return out({ ok: false, error: 'bad-request' }, 400);
+}
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
+  const ct = (request.headers.get('content-type') || '').toLowerCase();
+  let raw = '';
+  try { raw = await request.text(); } catch (e) { raw = ''; }
+  if (raw.length > MAX_BODY) raw = raw.slice(0, MAX_BODY);
+  const trimmed = raw.trim();
+
+  let d = null;
+  if (trimmed) {
+    try { d = JSON.parse(trimmed); } catch (e) { d = null; }
+    // A browser that posts the form natively, with no JavaScript to send JSON, sends the same
+    // fields urlencoded. That is a real submission, so read it rather than call it unreadable.
+    if (!d && (ct.indexOf('application/x-www-form-urlencoded') >= 0 || /^[^=&\s]+=[^&]*(&|$)/.test(trimmed))) {
+      try {
+        const p = new URLSearchParams(trimmed);
+        const o = {};
+        let n = 0;
+        p.forEach(function (v, k) { if (!(k in o)) { o[k] = v; n++; } });
+        if (n) d = o;
+      } catch (e) { d = null; }
+    }
+  }
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return badRequest(env, request, raw, ct);
 
   // honeypot: a field no person and no autofill reaches (renamed off 'company'),
   // plus a minimum time on the page. Anything caught is still recorded, never dropped silently.
