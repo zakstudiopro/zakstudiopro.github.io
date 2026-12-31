@@ -325,7 +325,8 @@ html[lang="ar"] .qs-terms h4{font-family:var(--ar-display);font-size:13px}
 .est-field input[type=text],.est-field input[type=email]{width:100%;background:#f3ecdb;border:2px solid var(--ink);border-radius:0;color:var(--ink);font-family:inherit;font-size:var(--fs-16);padding:10px 12px;outline:none}
 .est-field input[type=text]:focus,.est-field input[type=email]:focus{border-color:var(--blue);box-shadow:3px 3px 0 var(--blue)}
 html[data-theme="dark"] .est-field input[type=text],html[data-theme="dark"] .est-field input[type=email]{background:#f3ecdb;color:#141414}
-.quote-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.quote-hp{position:absolute!important;left:0!important;top:0!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important;overflow:hidden!important}
+html,body{overflow-x:clip}
 @media print{.quote-hp{display:none!important}}
 .qs-note{margin:10px 0 0;font-size:12.5px;line-height:1.55}
 .qs-note:empty{display:none}
