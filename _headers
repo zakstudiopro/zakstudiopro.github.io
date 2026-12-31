@@ -66,3 +66,13 @@
 /track.js
   ! Cache-Control
   Cache-Control: public, max-age=3600
+
+# Binaries and API endpoints are not pages. Google crawls them and reports them in the Pages
+# report as "Crawled - currently not indexed" and "Blocked due to other 4xx issue" because they
+# answer with a crawlable content type, so these two rules keep them out of the index. No page,
+# no content and no cache rule changes: no other rule in this file matches these paths.
+/products/apps/files/*
+  X-Robots-Tag: noindex
+
+/api/*
+  X-Robots-Tag: noindex
