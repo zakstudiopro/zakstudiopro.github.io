@@ -27,5 +27,14 @@ export async function onRequest(context) {
   if (to) {
     return Response.redirect(new URL(to, url).toString(), 301);
   }
-  return context.next();
+  const res = await context.next();
+  // API endpoints are not pages. _headers cannot reach them because a Pages Function's own
+  // response bypasses the static header rules, so the tag is set here instead. GET on these
+  // paths answers 4xx by design, and Google was reporting them as pages in the Pages report.
+  if (path === '/api' || path.startsWith('/api/')) {
+    const tagged = new Response(res.body, res);
+    tagged.headers.set('X-Robots-Tag', 'noindex');
+    return tagged;
+  }
+  return res;
 }
