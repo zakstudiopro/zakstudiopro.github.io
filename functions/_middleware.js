@@ -8,7 +8,11 @@ const RETIRED = {
   '/about': '/khaled-zaki/',
   '/ivr-voice-over': '/english-commercial-voice-over/',
   '/arabic-ivr-voice-over': '/arabic-voice-over/',
-  '/zakstudiocard': '/rates/'
+  '/zakstudiocard': '/rates/',
+  // Two buy addresses that never had a page of their own. Nothing on the site links to
+  // them; old links and bookmarks land on the nearest live page instead of a 404.
+  '/buy/zak-vo-chain': '/buy/',
+  '/buy/zak-live-voice': '/products/zak-live-voice/'
 };
 
 // www.zakvoice.com is an alias of the apex on this Pages project. Khaled asked for it
