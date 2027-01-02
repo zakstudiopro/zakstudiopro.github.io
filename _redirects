@@ -6,3 +6,9 @@
 /ivr-voice-over  /english-commercial-voice-over/  301
 /arabic-ivr-voice-over/  /arabic-voice-over/  301
 /arabic-ivr-voice-over  /arabic-voice-over/  301
+# Buy pages for plugins that never had one of their own. Nothing on the site links to either;
+# old links and bookmarks land on the nearest live page instead of a 404.
+/buy/zak-vo-chain/  /buy/  301
+/buy/zak-vo-chain  /buy/  301
+/buy/zak-live-voice/  /products/zak-live-voice/  301
+/buy/zak-live-voice  /products/zak-live-voice/  301
