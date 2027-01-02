@@ -720,8 +720,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="nl" href="#quote">07 Quotation</a>
 <span class="spacer"></span>
 <div class="cur-toggle">
-<button id="btn-usd">$ USD</button>
-<button class="on" id="btn-egp">L.E. EGP</button>
+<button id="btn-usd" aria-pressed="false">$ USD</button>
+<button class="on" id="btn-egp" aria-pressed="true">L.E. EGP</button>
 </div>
 </nav>
 <section id="base">
@@ -1106,8 +1106,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="nl" href="#ar-quote">07 عرض سعر</a>
 <span class="spacer"></span>
 <div class="cur-toggle">
-<button id="ar-btn-usd">$ دولار</button>
-<button class="on" id="ar-btn-egp">ج.م EGP</button>
+<button id="ar-btn-usd" aria-pressed="false">$ دولار</button>
+<button class="on" id="ar-btn-egp" aria-pressed="true">ج.م EGP</button>
 </div>
 </nav>
 <section id="ar-base">
@@ -1477,7 +1477,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 (function(){
   var ENROOT = document.getElementById('doc-en');
   var params = new URLSearchParams(location.search);
-  var cur = params.get('cur') === 'usd' ? 'usd' : 'egp';
+  var storedCur = 'egp';
+  try { if (localStorage.getItem('zs-cur') === 'usd') storedCur = 'usd'; } catch (e) {}
+  var cur = params.get('cur') === 'usd' ? 'usd' : params.get('cur') === 'egp' ? 'egp' : storedCur;
   var btnUsd = document.getElementById('btn-usd');
   var btnEgp = document.getElementById('btn-egp');
   function setCur(c) {
@@ -1487,6 +1489,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
     btnUsd.classList.toggle('on', c === 'usd');
     btnEgp.classList.toggle('on', c === 'egp');
+    try { localStorage.setItem('zs-cur', c); } catch (e) {}
+    btnUsd.setAttribute('aria-pressed', c === 'usd' ? 'true' : 'false');
+    btnEgp.setAttribute('aria-pressed', c === 'egp' ? 'true' : 'false');
   }
   btnUsd.addEventListener('click', function(){ setCur('usd'); });
   btnEgp.addEventListener('click', function(){ setCur('egp'); });
@@ -1597,7 +1602,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 (function(){
   var ARROOT = document.getElementById('doc-ar');
   var params = new URLSearchParams(location.search);
-  var cur = params.get('cur') === 'usd' ? 'usd' : 'egp';
+  var storedCur = 'egp';
+  try { if (localStorage.getItem('zs-cur') === 'usd') storedCur = 'usd'; } catch (e) {}
+  var cur = params.get('cur') === 'usd' ? 'usd' : params.get('cur') === 'egp' ? 'egp' : storedCur;
   var btnUsd = document.getElementById('ar-btn-usd');
   var btnEgp = document.getElementById('ar-btn-egp');
   function setCur(c) {
@@ -1607,6 +1614,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
     btnUsd.classList.toggle('on', c === 'usd');
     btnEgp.classList.toggle('on', c === 'egp');
+    try { localStorage.setItem('zs-cur', c); } catch (e) {}
+    btnUsd.setAttribute('aria-pressed', c === 'usd' ? 'true' : 'false');
+    btnEgp.setAttribute('aria-pressed', c === 'egp' ? 'true' : 'false');
   }
   btnUsd.addEventListener('click', function(){ setCur('usd'); });
   btnEgp.addEventListener('click', function(){ setCur('egp'); });
